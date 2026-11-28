@@ -135,8 +135,11 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   **2.4c done** (2026-11-27, the milestone, T21), designed in four parts (T32, its step entry):
   tools 0.7.0 (#12, `2df05aa`); `direct-technical-solutions/dts-site-starter`, public, a
   template, protected, its full tests passing locally and on GitHub, tag `v0.1.0` on `cbac7c1`;
-  this site without `starter/`, on 0.7.0, #129 (`adc7db3`); no deploy needed. **Next: 2.4d,**
-  the guides, then handbook chapter 7's wording proposed (designed with the user first). **The user, about
+  this site without `starter/`, on 0.7.0, #129 (`adc7db3`); no deploy needed. **Now: 2.4d,**
+  designed with the user 2026-11-28 (its step entry): the guides and the plan references done in
+  the starter, **0.2.0** (#1, `4e4fdb5`, tag `v0.2.0`); this site's copy on
+  `docs/starter-0.2.0` (local), then its deploy (comments only, theme `Version` 0.2.2); then
+  handbook chapter 7's wording proposed. **The user, about
   2026-12-04:** delete `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
   (the global `WORKING_STYLE.md`, the user, 2026-11-26).
@@ -190,7 +193,14 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   (LOW): the tools' documents and comments still give `SITE_DIR=starter` and `starter/` as the
   example of a second site in one repository (`docs/TOOLS.md`, `tools/site-packages.sh`,
   `tools/site-settings.sh`), which no longer exists; reworded at the next tools release, with
-  whether `SITE_DIR` stays at all now that no site uses it (T17 kept it).
+  whether `SITE_DIR` stays at all now that no site uses it (T17 kept it); (10) found while
+  writing 2.4d's guides (LOW, a tools release): `tools/site-settings.md`'s `slug` entry still
+  says the theme's PHP constants are named after the slug, fixed as `DTSTHEME_` since 2.4a; the
+  tools' `README.md` example pins `0.3.0`; the shared `check.yml` the tools write says
+  "cancelled" (American spelling: "canceled"); (11) from 2.4d (LOW, the starter's next change):
+  `docs/GITHUB_SETTINGS.md` says every new site sets the settings in `STARTING_A_SITE.md`, and
+  its commands start from `direct-technical-solutions/<name>`, neither true of this site (its
+  copy is kept identical; the commands work with `REPO` set to this repository).
 - **Then, in order:** 2.4 and 2.5 (stage 2, the shared repositories). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
@@ -1390,6 +1400,34 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
     `.github/dependabot.yml`, `site-packages/composer.json`, `records/README.md` and three theme
     files), which a new site does not have; the developer guide says where those reasons live,
     or each place states its reason, with the copies kept identical between sites.
+    **Designed with the user 2026-11-28,** in the starter first (T29), then copied here:
+    - [x] **2.4d-1** the starter's 0.2.0. **Done** 2026-11-28: four guides in its `docs/`, each
+      read and reworded with the user for plain reading (short sentences, the point first):
+      `STARTING_A_SITE.md` (steps marked "(developer)" need a person; Claude does the rest with
+      the developer's yes), `GITHUB_SETTINGS.md` (the user: Claude sets the settings with `gh`,
+      reads each back as passed or failed, and tests that `main` refuses a direct push; a
+      website checklist kept for anyone who wants to look), `DEVELOPER_GUIDE.md` (with what the
+      dev site is: built from the repository, only test content, so a rebuild loses nothing),
+      `FIRST_CONTENT.md` (the user chose: built on the future live site behind a password for a
+      new address, on a temporary preview with export and import for a site replacing one
+      already live). The plan references gone: 67 replacements in 25 files, the reason in plain
+      words where needed; six references to `docs/SITE_CHECKLIST.md` (a file only this site
+      has) now name the handbook's chapter 12 item. From the review (all fixed, the user's
+      choice): "the user" in about 20 shared comments, this site's pages named, 23 British
+      spellings, short lines rewrapped. README lists the guides; the starter's `CLAUDE.md`
+      names them (the start guide first on a new site) and the shared ports. Theme `Version`
+      0.1.1. Proof: `bin/check` 30 of 30 before and after the fixes; #1 squash `4e4fdb5`, both
+      required checks passing; tag `v0.2.0`.
+    - [ ] **2.4d-2** this site: the 25 changed shared files and `DEVELOPER_GUIDE.md` and
+      `GITHUB_SETTINGS.md` copied unchanged (the user: the two guides for creating a site stay
+      in the starter), each identical to the starter's `4e4fdb5`; theme `Version` 0.2.2; the
+      project's `CLAUDE.md` names the two guides. `bin/check` 30 of 30. Then the deploy.
+    - [ ] **2.4d-3** handbook chapter 7's wording, proposed to the user in full, nothing written
+      before the user's approval: Composer by tag instead of zips and checksums (T8), the full
+      child theme as the shared files' master copy (T29), "When this is built" now done, the
+      starter version in `records/starter.md`, the guides; T5's and T6's open wording.
+    - Still to do in the starter, kept for 2.5: `docs/ROUTINES.md` still tells some of the first
+      site's history (Brevo's setup, Wordfence 9.1.1, dates of the user's choices).
 
   What 2.4 holds (from the plan's review, 2026-11-21):
   - a developer guide: how to run the site's tools, what each does, how a change goes from the
@@ -1418,6 +1456,12 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
     proposed to the user once the starter exists and written only with the user's approval.
 - [ ] **2.5 The second site** started from the starter; the template adjusted along the way
   (H29: what is truly shared is only known with a second site in view).
+  **How Claude knows what to do on a new site** (the user, 2026-11-28): while building the site,
+  note every gap: what the user or Claude had to work out, a question the files did not answer,
+  a step nobody wrote down. Then decide from that list whether Claude needs instructions beyond
+  the guides (a skill, a blank site plan in the starter, or nothing more); maybe none are
+  needed. First real runs here: `GITHUB_SETTINGS.md`'s setting commands and push test, and
+  `FIRST_CONTENT.md`'s way for a new address, if nothing is live at DTS's address yet.
   The second site (the user, 2026-11-21): DTS's own website, a new WordPress build, the user's own
   site (no separate type; the user is its customer). The organization's `website` repository
   holds an earlier Hugo version that is only a shell; only its logo is kept. At this step: the

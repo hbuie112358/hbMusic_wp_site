@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 // The site's own facts (its old addresses, organization, areas served and outside sources) are
 // settings in the theme's site-facts.json, and its own translated text (the guide's link example)
-// is in includes/site-text.php: the parts a new site replaces (template plan 1.6b, 2.4b-2, T31).
+// is in includes/site-text.php: the parts a new site replaces.
 require_once __DIR__ . '/includes/class-dtstheme-site-facts-error.php';
 require_once __DIR__ . '/includes/class-dtstheme-site-facts.php';
 require_once __DIR__ . '/includes/class-dtstheme-site-facts-hooks.php';
@@ -25,7 +25,7 @@ require_once __DIR__ . '/includes/video-facade.php';
 const DTSTHEME_HEADING_TAGS = array( 'H1', 'H2', 'H3', 'H4', 'H5', 'H6' );
 
 /**
- * The theme's component stylesheets (assets/css/components/, plan D29), listed under the block
+ * The theme's component stylesheets (assets/css/components/), listed under the block
  * whose appearance on a page loads them. WordPress then adds a component's styles only to pages
  * that have that block, and inlines them, so a page costs no extra request. A new component is
  * one file and its name here.
@@ -47,7 +47,7 @@ const DTSTHEME_COMPONENT_STYLES = array(
 const DTSTHEME_FORM_STYLESHEET = 'assets/css/components/form.css';
 
 /**
- * The script that pauses embedded YouTube players so only one plays at a time (plan D29), loaded
+ * The script that pauses embedded YouTube players so only one plays at a time, loaded
  * with the click-to-load videos on pages that have one (includes/video-facade.php); its handle; and
  * the addresses that count as a player.
  */
@@ -56,23 +56,22 @@ const DTSTHEME_VIDEO_PAUSE_HANDLE   = 'dtstheme-video-pause';
 const DTSTHEME_YOUTUBE_PLAYER_HOSTS = array( 'www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com' );
 
 /**
- * What the two video scripts share (template plan 1.7): a script module both import by this name,
- * which WordPress's import map turns into the file's versioned address. Named for DTS's shared
- * theme code (once for a components plugin, template plan T5, not built for now, T29), not for
- * this site: the scripts' import lines and the type check's settings in tools/ repeat the name,
+ * What the two video scripts share: a script module both import by this name, which WordPress's
+ * import map turns into the file's versioned address. Named for DTS's shared theme code, not for
+ * one site: the scripts' import lines and the type check's settings in tools/ repeat the name,
  * and the tools name no site.
  */
 const DTSTHEME_VIDEO_SHARED_SCRIPT = 'assets/js/video-shared.js';
 const DTSTHEME_VIDEO_SHARED_MODULE = '@dts-theme/video-shared';
 
 /**
- * The theme's scripts load as script modules at the end of the page (template plan 1.7): modules
+ * The theme's scripts load as script modules at the end of the page: modules
  * are strict, run once, and wait for the page to be read, as the deferred classic scripts did.
  */
 const DTSTHEME_SCRIPT_MODULE_ARGS = array( 'in_footer' => true );
 
 /**
- * The script that closes the open hamburger menu on a tap outside it (plan 9t-5), loaded only
+ * The script that closes the open hamburger menu on a tap outside it, loaded only
  * where a navigation block is rendered, and its handle.
  */
 const DTSTHEME_MENU_CLOSE_SCRIPT = 'assets/js/menu-close-outside.js';
@@ -137,10 +136,10 @@ add_action( 'wp_enqueue_scripts', 'dtstheme_enqueue_form_style' );
 /**
  * A theme asset's version for its address (stylesheets, the video script): a fingerprint of its
  * contents, so a changed file gets a new address and reaches browsers and caches that kept the old
- * one, with no version number to remember to raise. The theme's own version once labelled them all and stayed the same through
+ * one, with no version number to remember to raise. The theme's own version once labeled them all and stayed the same through
  * many changes, so the Site Editor, which loads these files by address, showed an old look until
- * the browser's copy was bypassed (the user found it, 2026-11-12). Reading a small file on each
- * request costs far less than serving a stale look; a stylesheet that cannot be read is labelled
+ * the browser's copy was bypassed (found 2026-11-12). Reading a small file on each
+ * request costs far less than serving a stale look; a stylesheet that cannot be read is labeled
  * with the theme's version instead.
  *
  * @param string $asset The file's path within the theme.
@@ -157,8 +156,8 @@ function dtstheme_asset_version( string $asset ): string {
 
 /**
  * Marks the menu link to the page being shown as the current page (aria-current="page"), which
- * the header underlines and screen readers announce (plan D29). WordPress marks only links that
- * point to a page by its ID; this site's menu links are addresses, so they are compared by path.
+ * the header underlines and screen readers announce. WordPress marks only links that
+ * point to a page by its ID; the header's menu links are addresses, so they are compared by path.
  *
  * @param string               $block_content The menu link's HTML.
  * @param array<string, mixed> $block         The menu link block, with its "url" attribute.
@@ -199,11 +198,11 @@ add_filter( 'render_block_core/group', 'dtstheme_make_carousel_focusable' );
 
 /**
  * Names each carousel after a heading directly above it, so screen readers announce "Rock" or
- * "Country" instead of the same "Videos" for every carousel on the page (the user: one carousel
+ * "Country" instead of the same "Videos" for every carousel on the page (one carousel
  * needs no heading, several may each have one). The carousel is linked to the heading
  * (aria-labelledby), which takes precedence over its own label; a carousel without a heading above
  * it keeps that label. Applied to the page's content as rendered, since a block does not know its
- * neighbours.
+ * neighbors.
  *
  * @param string $block_content The page content's HTML.
  * @return string The HTML, with carousels after a heading linked to it.
@@ -312,9 +311,8 @@ function dtstheme_requested_path(): string {
 
 /**
  * Adds the outside sources the site's pages need (site-facts.json's outsideSources, each with its
- * reason there) to the Site Hardening plugin's Content-Security-Policy (plan D26;
- * docs/SITE_CHECKLIST.md 3.2), keeping the sources other code added before. Hooked by
- * Dtstheme_Site_Facts_Hooks.
+ * reason there) to the Site Hardening plugin's Content-Security-Policy (handbook 12, 3.2),
+ * keeping the sources other code added before. Hooked by Dtstheme_Site_Facts_Hooks.
  *
  * @param array<string, list<string>> $outside_sources The sources added so far, by directive.
  * @param array<string, list<string>> $site_sources    The site's own, by directive.
@@ -331,7 +329,7 @@ function dtstheme_add_outside_sources( array $outside_sources, array $site_sourc
  * Tells whether the page being shown has the booking form.
  *
  * Contact Form 7 and Cloudflare's script otherwise load on every page, which slows pages without a
- * form and sends visitors who never see one to Cloudflare (docs/SITE_CHECKLIST.md 8.4, 10.2).
+ * form and sends visitors who never see one to Cloudflare (handbook 12, 8.4, 10.2).
  *
  * @return bool True on a page with the form.
  */
@@ -362,7 +360,8 @@ add_action( 'wp_enqueue_scripts', 'dtstheme_remove_turnstile_script_without_form
  * (redirect_canonical() and wp_old_slug_redirect(), both at 10 in wp-includes/default-filters.php):
  * an old page left in the database must not be shown instead. WordPress's request
  * path is relative to the site's address, and home_url() builds the target, so the theme names no
- * domain (plan D7). Hooked by Dtstheme_Site_Facts_Hooks.
+ * domain: the same theme runs on the dev site, staging and live. Hooked by
+ * Dtstheme_Site_Facts_Hooks.
  *
  * @param array<string, string> $old_addresses Each old path and the path that replaced it (site-facts.json's oldAddresses).
  */
@@ -379,7 +378,7 @@ function dtstheme_redirect_old_address( array $old_addresses ): void {
 
 /**
  * Describes the site's organization in Yoast SEO's page data with its own types and the towns it
- * serves (site-facts.json's organizationTypes and areasServed; plan 8h), so search engines read
+ * serves (site-facts.json's organizationTypes and areasServed), so search engines read
  * the same facts as the page text. Hooked by Dtstheme_Site_Facts_Hooks. Yoast's Local SEO add-on
  * would do this for a fee.
  *
@@ -422,12 +421,12 @@ function dtstheme_add_areas_served( array $organization, array $towns ): array {
 
 /**
  * Decodes an embedded video's title before WordPress escapes it for the player's title attribute,
- * which screen readers announce as the video's name (docs/SITE_CHECKLIST.md 7.4).
+ * which screen readers announce as the video's name (handbook 12, 7.4).
  *
  * WordPress 7.1 reads the title from the provider's player code still escaped (YouTube sends
  * "80&#39;s rock"), turns the apostrophe's entity into "&apos;", which its own escaping does not
- * recognise, and escapes it again (wp_filter_oembed_iframe_title_attribute()), so browsers read
- * "80&apos;s rock" (found on the Music page, 2026-11-12). Ampersands and quotation marks were not
+ * recognize, and escapes it again (wp_filter_oembed_iframe_title_attribute()), so browsers read
+ * "80&apos;s rock" (found 2026-11-12). Ampersands and quotation marks were not
  * affected. Decoded here, WordPress escapes the title once, as it should.
  *
  * @param string $title The title as WordPress read it from the player code.
@@ -441,8 +440,8 @@ add_filter( 'oembed_iframe_title_attribute', 'dtstheme_decode_embed_title' );
 /**
  * Lazy-loads every embedded player in a page's content (videos, maps), the first ones included, so
  * one hidden in a carousel or further down the page loads only as the visitor nears it
- * (docs/SITE_CHECKLIST.md 8.5). WordPress leaves the first images and embeds of a page eager,
- * assuming they show at once, which on the Music page was every video. Pictures keep WordPress's
+ * (handbook 12, 8.5). WordPress leaves the first images and embeds of a page eager,
+ * assuming they show at once, which on a page of videos is every video. Pictures keep WordPress's
  * own choice, so the first one, usually the largest at the top, still loads at once.
  *
  * @return string The loading value for every embedded frame.
@@ -455,7 +454,7 @@ add_filter( 'wp_iframe_tag_add_loading_attr', 'dtstheme_lazy_load_embeds' );
 /**
  * Leaves a heading without text out of the page. An empty heading takes up space as a blank gap
  * and is announced by screen readers as a heading with nothing in it (an accessibility error).
- * The video carousel pattern starts with an empty, optional heading (the user: invisible when
+ * The video carousel pattern starts with an empty, optional heading (invisible when
  * unused), which the editor shows only as its hint text. Removed before the page's content is
  * rendered as a whole, so a carousel below it keeps its own name.
  *
@@ -470,7 +469,7 @@ add_filter( 'render_block_core/heading', 'dtstheme_drop_empty_heading' );
 
 /**
  * Points the marked Privacy Policy link at the page chosen in Settings → Privacy, whatever that
- * page's address (plan 1b; a fixed /privacy-policy/ once opened WordPress's old draft on staging).
+ * page's address (a fixed /privacy-policy/ once opened WordPress's old draft on staging).
  * Without a chosen, published privacy page, WordPress gives no address, and the paragraph holding
  * the link is left out, so the footer never links to a missing page. Done while the page is
  * rendered, so a footer edited in the Site Editor still follows the setting as long as the link
@@ -518,8 +517,8 @@ function dtstheme_find_privacy_link( string $block_content ): ?WP_HTML_Tag_Proce
 
 /**
  * Describes a carousel the way the W3C's carousel pattern does (WAI-ARIA Authoring Practices), so
- * screen readers announce "Videos, carousel" and, for each slide, "slide 2 of 3" (the user asked
- * for the carousel to say what it is). Each direct child of the carousel is a slide; a slide that
+ * screen readers announce "Videos, carousel" and, for each slide, "slide 2 of 3" (so the carousel
+ * says what it is). Each direct child of the carousel is a slide; a slide that
  * is a bare video frame keeps its own role, since a frame cannot take another. Markup the HTML
  * processor cannot parse is left as it is.
  *
@@ -599,7 +598,7 @@ function dtstheme_is_youtube_player( string $address ): bool {
 }
 
 /**
- * Registers the module the two video scripts share, labelled by its contents' fingerprint. Each
+ * Registers the module the two video scripts share, labeled by its contents' fingerprint. Each
  * script that imports it registers it first, so it is read only on pages with a video; WordPress
  * ignores a second registration.
  */
@@ -614,7 +613,7 @@ function dtstheme_register_video_shared_module(): void {
 }
 
 /**
- * Loads the video script as a module at the end of the page, labelled by its contents' fingerprint.
+ * Loads the video script as a module at the end of the page, labeled by its contents' fingerprint.
  */
 function dtstheme_enqueue_video_pause_script(): void {
 	dtstheme_register_video_shared_module();
@@ -629,7 +628,7 @@ function dtstheme_enqueue_video_pause_script(): void {
 
 /**
  * Loads the menu's close-on-tap script with the first navigation block on the page, as a module at
- * the end of the page, labelled by its contents' fingerprint; the block's markup passes unchanged.
+ * the end of the page, labeled by its contents' fingerprint; the block's markup passes unchanged.
  * A block theme draws the page's blocks before printing its head, so a module queued here is
  * still printed.
  *
@@ -651,7 +650,7 @@ add_filter( 'render_block_core/navigation', 'dtstheme_enqueue_menu_close_script'
 /**
  * What each page template does, for the Editing Help plugin's guide (handbook H89): theme.json can
  * name a template but not describe it, so the lines come from here, keyed by the template's slug
- * ("page" is WordPress's default page template). Wording agreed with the user, 2026-11-14.
+ * ("page" is WordPress's default page template).
  *
  * @param mixed $descriptions The descriptions so far (an array of slug => line).
  * @return array<mixed> The descriptions, with this theme's.

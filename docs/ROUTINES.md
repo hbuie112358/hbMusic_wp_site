@@ -3,8 +3,7 @@
 *In this file "the user" is the person Claude works with, and "Claude" is the assistant.*
 
 The recurring care a DTS site needs, with what each step protects, the same for every site
-(the handbook's chapters 2, 4, 5, 6 and 10; agreed with the user on 2026-11-10, rebuild plan step
-8, and made generic at template plan 1.5c). Each site's own places, accounts, addresses, plugins
+(the handbook's chapters 2, 4, 5, 6 and 10). Each site's own places, accounts, addresses, plugins
 and theme are in [`SITE_SPECIFIC_ROUTINES.md`](SITE_SPECIFIC_ROUTINES.md), linked below as "site
 details"; `bin/check` fails if a link finds no heading there, or a heading there has no link here.
 The tools named without a link (Brevo with FluentSMTP, Contact Form 7 with Turnstile, HetrixTools,
@@ -16,8 +15,7 @@ a monthly calendar reminder: "Monthly site check, see docs/ROUTINES.md".
 The site lives in three places (the project's `CLAUDE.md`, Terms; site details:
 [Places](SITE_SPECIFIC_ROUTINES.md#places)). In the terms of a company's environments: the
 **dev site** with GitHub's checks is development and integration testing, **staging** is
-pre-production, where changes are accepted, and **live** is production. Agreed with the user on
-2026-11-12 (rebuild plan D31, 9q).
+pre-production, where changes are accepted, and **live** is production.
 
 **Code moves up; content is edited in production.** Code (the theme, the site's own plugins) never
 changes on live: it is tried on the dev site, merged into `main`, deployed to staging by the
@@ -44,7 +42,7 @@ live" below.
 
 ## Deploying (`bin/deploy`)
 
-From the user's computer, in the project's folder (template plan 1.4, the handbook's chapter 2).
+From the user's computer, in the project's folder (the handbook's chapter 2).
 After logging in to the computer, the deploy keys are unlocked once, with the passphrases from
 the user's password notes (site details: [Deploy keys](SITE_SPECIFIC_ROUTINES.md#deploy-keys)).
 Without that, `bin/deploy` stops at its first server step; it never asks for the server's password.
@@ -73,7 +71,7 @@ When: once right after go-live, before a major change to the look, and whenever 
 drifted far enough to mislead. It copies content only; staging keeps its own settings (the
 site-wide password, mail, spam-protection keys, admin accounts, Wordfence). A copy of live's whole
 database is deliberately not used: it would overwrite all of those and carry visitors' data into a
-test site (the reasons of rebuild plan D30, the other way round). Site details:
+test site. Site details:
 [Staging content refresh](SITE_SPECIFIC_ROUTINES.md#staging-content-refresh).
 
 1. **Live:** Tools → Export → All content → Download Export File, into `data/exports/` named with
@@ -98,9 +96,8 @@ Steps 1-3 run on live (on a site not yet live, on staging).
 2. **It arrives:** within a few minutes, in the inbox the form sends to (site details:
    [Mail](SITE_SPECIFIC_ROUTINES.md#mail)). If not, see "If the test fails" below.
 3. **Delete the test email.** Never click its "Unsubscribe" link or "Report spam": either one puts
-   the address on Brevo's blocked list, and every request after that is dropped without any alert
-   (rebuild plan step 8, "Brevo setup, where it stands").
-4. **Content export (rebuild plan D27):** in the live site's admin, Tools → Export → All content →
+   the address on Brevo's blocked list, and every request after that is dropped without any alert.
+4. **Content export:** in the live site's admin, Tools → Export → All content →
    Download Export File. The file goes into the project's `data/exports/`, named with the date
    (for example `2026-12-01-content.xml`). The originals of new photos go into `data/photos/`.
 5. **The data folder's off-computer copy** is brought up to date.
@@ -112,14 +109,14 @@ Steps 1-3 run on live (on a site not yet live, on staging).
    that installs WordPress.org's newest release, untested here, and the next deploy then refuses
    to lower it until it is looked at with Claude.
 
-   **Then the other updates (rebuild plan 8j):** live's Plugins page (and Appearance → Themes, and
+   **Then the other updates:** live's Plugins page (and Appearance → Themes, and
    Dashboard → Updates for WordPress itself), for what `bin/deploy` does not bring. The host
    installs only security updates (site details: [Host](SITE_SPECIFIC_ROUTINES.md#host)); anything
    else waiting is installed by hand, **on staging first**: update there, open the pages and log in
    (with two-factor), and only then update live the same way and look at its pages. Both in the
    same sitting, and before updating live, its waiting version is checked to be the one staging
    just got: "Update now" always installs the newest release, so one published in between would
-   reach live untried (it happened with Wordfence 9.1.1, rebuild plan 8j). A site without staging
+   reach live untried (it happened once, with Wordfence 9.1.1). A site without staging
    updates live after the dev site has run the same version, or after Claude has looked at it.
 
    **Has the dev site tested it?** The versions the dev site's tests ran are in
@@ -145,7 +142,7 @@ Steps 1-3 run on live (on a site not yet live, on staging).
    is a request (or other site email) that never arrived; see "A Pushover alert came" below,
    resend it, and delete the entry. FluentSMTP deletes failed entries by itself after 60 days (its
    Delete Logs setting), and the privacy policy says so.
-9. **No saved copies of the frame (rebuild plan 1e):** in the admin, Appearance → Editor. Under
+9. **No saved copies of the frame:** in the admin, Appearance → Editor. Under
    Templates, and under Patterns → Template parts, open each one's ⋮ menu (site details:
    [Theme frame](SITE_SPECIFIC_ROUTINES.md#theme-frame)): only Edit and Duplicate is right.
    "Reset" or "Clear customizations" means a copy was saved in the Site Editor, which overrides
@@ -179,7 +176,7 @@ Steps 1-3 run on live (on a site not yet live, on staging).
   inbox), which a failure alert alone cannot: a request Brevo accepts but does not deliver raises
   no alert.
 - The test also uses Brevo's API key every month. The key expires after 90 days without use.
-- Step 4 is the off-site copy rebuild plan D27 chose instead of a backup plugin: the content holds
+- Step 4 is the off-site copy, chosen instead of a backup plugin: the content holds
   no keys or passwords, and the code is on GitHub.
 - Step 6 keeps the site from falling behind: an old version stops getting fixes, and a later
   security fix may then come only in a newer version that "security updates only" skips.
@@ -190,8 +187,8 @@ Steps 1-3 run on live (on a site not yet live, on staging).
   store messages, and the email never arrived. Delete Logs is 60 days, not 30, so the entry is
   still there when a monthly check comes a week or two late (the user, 2026-11-15).
 - Step 9 catches a copy of the frame saved by an Administrator in the Site Editor: without it, a
-  later theme change deployed for that part silently does not appear, as happened with the
-  call-to-action panel on staging (rebuild plan 1e, 2026-11-16).
+  later theme change deployed for that part silently does not appear, as happened once with
+  the call-to-action panel on staging.
 - Step 11 catches what WordPress itself sees going wrong (an outdated PHP, a failing scheduled
   task, a missing module) before it breaks a page.
 - Step 12 catches a break-in that left a way back in: an extra Administrator, plugin or key is
@@ -258,7 +255,7 @@ The privacy policy promises a reply within 30 days, usually within a few days.
 ## When GitHub proposes a new plugin version
 
 Every Monday Dependabot compares the dev site's plugins (`site-packages/composer.json`) with
-WordPress.org (template plan T8, T9). Releases at least a week old arrive together in one pull
+WordPress.org. Releases at least a week old arrive together in one pull
 request, such as "Bump the site-plugins group in /site-packages". Only WordPress.org's plugins
 merge themselves: an update to `composer/installers` (the helper that places them, and runs code
 as it does) arrives in a pull request of its own and is reviewed like the tools'. **Normally nothing
@@ -284,8 +281,8 @@ emails, titled "Plugin update #… is waiting: …":
 An issue titled "Dependabot has not proposed …" means a plugin's release is 14 days old with no
 update proposed: Dependabot's run may have failed. Ask Claude in a session.
 
-**An issue about the parent theme**, from the weekly versions check (`bin/versions-check`, rebuild
-plan 8j), instead of a pull request: the theme's pin includes a fingerprint taken by hand, so a
+**An issue about the parent theme**, from the weekly versions check (`bin/versions-check`),
+instead of a pull request: the theme's pin includes a fingerprint taken by hand, so a
 new theme version is raised in a session with Claude, who also carries over any change the child
 theme depends on (site details: [Plugins and theme](SITE_SPECIFIC_ROUTINES.md#plugins-and-theme)).
 
@@ -303,7 +300,7 @@ Claude helps with any of these when the user brings the symptom to a session.
 
 Videos are added as a YouTube link pasted into a video block, or with the "Video carousel"
 pattern. The site shows each video as its picture with a play button, and loads YouTube only when
-a visitor plays it (rebuild plan 9v). The picture is fetched from YouTube's image server when the
+a visitor plays it. The picture is fetched from YouTube's image server when the
 page is saved (Update or Publish), and kept in the uploads folder (site details:
 [Video pictures](SITE_SPECIFIC_ROUTINES.md#video-pictures)).
 

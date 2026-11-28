@@ -1,10 +1,10 @@
 /**
- * Pauses embedded YouTube players so that only one plays at a time (plan D29; the user found a
- * carousel's first video still playing after moving to the second):
+ * Pauses embedded YouTube players so that only one plays at a time (a carousel's first video
+ * once kept playing after moving to the second):
  *
  * - a player moved out of its carousel's view is paused: by the carousel's arrows, dots, swipe or
  *   keyboard;
- * - scrolling the page never pauses a player, in a carousel or not (the user: music keeps playing
+ * - scrolling the page never pauses a player, in a carousel or not (music keeps playing
  *   while the visitor reads on, down to the call to action);
  * - when the visitor clicks or tabs into a player, every other player on the page is paused, so
  *   only one ever plays.
@@ -12,12 +12,12 @@
  * YouTube's player runs in its own frame, which the page cannot reach or see into; it accepts
  * commands sent as messages when its address carries enablejsapi=1 (the theme adds it), and only
  * its documented pause command is used. Players created later, when the visitor plays a
- * click-to-load video (video-facade.js, plan 9v), are announced and join in. Which player the
- * visitor starts is seen from the browser's focus, not asked of YouTube (the user: no reliance on
+ * click-to-load video (video-facade.js), are announced and join in. Which player the
+ * visitor starts is seen from the browser's focus, not asked of YouTube (no reliance on
  * YouTube's less documented reports), so any click into a player counts as moving to it. Without
  * this script everything still works; the players just do not pause by themselves.
  *
- * A script module (template plan 1.7); what changes while the page is open (the players, the one
+ * A script module; what changes while the page is open (the players, the one
  * the visitor is in, the focus check) is held by one OnePlayerAtATime, built with its settings.
  */
 
@@ -36,7 +36,7 @@ import { PLAYER_ADDED_EVENT, originOf } from '@dts-theme/video-shared';
 const SETTINGS = Object.freeze( {
 	playerSelector: 'iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]',
 	carouselSelector: '.site-carousel',
-	// A carousel's neighbours peek in at much less than half.
+	// A carousel's neighbors peek in at much less than half.
 	visibleShare: 0.5,
 	// The page is told only when the focus first leaves it for a player, not when it moves on.
 	focusCheckMs: 250,

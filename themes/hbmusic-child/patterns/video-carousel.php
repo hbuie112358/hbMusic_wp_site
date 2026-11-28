@@ -7,7 +7,7 @@
  * Description: A row of videos that scrolls sideways, with an optional name above it. Type a name (for example "Rock") or leave it empty, and it stays off the page. Paste a YouTube link into each video; add or remove videos as needed. Each video must be public or unlisted on YouTube, with embedding allowed.
  *
  * An optional heading directly above the carousel (site-carousel.css), which holds three empty
- * YouTube embeds, each showing the editor's box for a link (plan D29; the user wanted carousels
+ * YouTube embeds, each showing the editor's box for a link (so carousels are
  * added like any block, several per page, a name only when wanted). The heading starts empty, with
  * hint text in the editor only: left empty, it is dropped from the page (dtstheme_drop_empty_
  * heading()) and the carousel keeps its label "Videos"; given text, it names the carousel for

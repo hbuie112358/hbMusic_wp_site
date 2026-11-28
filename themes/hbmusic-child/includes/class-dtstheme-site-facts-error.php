@@ -1,7 +1,7 @@
 <?php
 /**
- * The problem raised when the theme's site-facts.json, or one fact in it, cannot be used (template
- * plan 2.4b-2, T31). In a file of its own: the coding standards keep one type per file.
+ * The problem raised when the theme's site-facts.json, or one fact in it, cannot be used.
+ * In a file of its own: the coding standards keep one type per file.
  *
  * @package dts-theme
  */

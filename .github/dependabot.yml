@@ -1,15 +1,15 @@
 # Dependabot proposes updates as pull requests: the tools (dts-site-tools, through composer.json)
 # wait for the user's review; the site's WordPress.org plugins merge themselves once their checks
-# pass (plugin-updates.yml, template plan T9).
+# pass (plugin-updates.yml).
 # Not here: the tools' own packages, images and actions are updated in dts-site-tools; the site's
 # workflows call its shared ones by commit, which bin/tools-pin raises, so Dependabot has no
-# actions to update here (it would raise that commit apart from composer.lock, template plan T18).
+# actions to update here (it would raise that commit apart from composer.lock).
 version: 2
 
 updates:
   # The tools (composer.json, composer.lock), at the release composer.json names; the PHP checkers
   # come with them at the versions the tools require, so only the tools themselves are proposed.
-  # A tools update fails bin/check's pin check until bin/tools-pin has run on its branch (T18).
+  # A tools update fails bin/check's pin check until bin/tools-pin has run on its branch.
   - package-ecosystem: "composer"
     directory: "/"
     schedule:
@@ -27,7 +27,7 @@ updates:
       prefix: "build"
       include: "scope"
 
-  # The downloaded plugins the site runs (site-packages/, template plan T8, T9): WordPress.org's
+  # The downloaded plugins the site runs (site-packages/): WordPress.org's
   # plugins through WPackagist, each at an exact version. All in one weekly pull request, which
   # merges itself once its checks pass (plugin-updates.yml): two pull requests merging on their
   # own would leave the second behind main, where it waits, since Dependabot rebases only on a

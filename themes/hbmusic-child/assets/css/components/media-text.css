@@ -1,6 +1,6 @@
 /*
  * Media & Text (WordPress's picture-beside-text block): its text lines up with the page's own text
- * and title (the user, plan 9t-3). Loaded with the block.
+ * and title. Loaded with the block.
  *
  * WordPress pads the text 8% on both sides, so beside a picture the text started 42px inside the
  * page's edge on a computer and 27px on a phone, out of line with the title above it. The side
