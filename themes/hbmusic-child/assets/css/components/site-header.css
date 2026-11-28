@@ -20,7 +20,7 @@
 }
 
 /*
- * Phones: a smaller logo and less padding (the user's choice B), so the header takes less of a
+ * Phones: a smaller logo and less padding, so the header takes less of a
  * small screen. 600px is where WordPress's navigation turns into its menu button.
  */
 @media (width < 600px) {
@@ -69,7 +69,7 @@ header.wp-block-template-part:has(> .site-header) {
 }
 
 /*
- * The frosted background, on a layer of its own behind the header's content (plan 9t). A
+ * The frosted background, on a layer of its own behind the header's content. A
  * backdrop-filter on the header itself would make the header the frame of everything fixed inside
  * it (CSS Filter Effects), and WordPress's open menu panel on a phone is fixed to the window: it
  * was trapped in the header strip, showing only its first link.
@@ -91,15 +91,15 @@ header.wp-block-template-part:has(> .site-header) {
 
 /*
  * The hamburger menu on a phone drops down from under the header, only as tall as its links, with
- * the page still visible below (the user, plan 9t). WordPress's open panel is fixed to the whole
+ * the page still visible below. WordPress's open panel is fixed to the whole
  * window by default; here its top edge moves to the header's bottom and its bottom edge lets go.
  */
 
 @media (width < 600px) {
 	/*
 	 * A panel at the right, as wide as its longest link plus the header's side spacing, so the
-	 * page stays visible beside it as well as below (the user: only "a little bit wider than the
-	 * widest word"). It fits its content, so a renamed or added page still fits.
+	 * page stays visible beside it as well as below (only a little wider than the
+	 * widest word). It fits its content, so a renamed or added page still fits.
 	 */
 	.site-header .wp-block-navigation__responsive-container.is-menu-open {
 		inset: var(--site-header-height) 0 auto auto;
@@ -174,7 +174,7 @@ header.wp-block-template-part:has(> .site-header) {
 }
 
 /*
- * The menu: links a little bolder, with an underline in the accent colour for the page being
+ * The menu: links a little bolder, with an underline in the accent color for the page being
  * shown (marked by functions.php) and for a link pointed at.
  */
 .site-header .wp-block-navigation-item__content {

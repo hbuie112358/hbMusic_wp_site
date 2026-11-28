@@ -1,5 +1,5 @@
 /*
- * Click-to-load videos (plan 9v; includes/video-facade.php): the video's picture with a play
+ * Click-to-load videos (includes/video-facade.php): the video's picture with a play
  * button, in the box the player will fill, and the player that replaces it when played. Loaded only
  * on pages that have a video.
  *

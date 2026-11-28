@@ -3,7 +3,7 @@
  * the page's layout is already the final one.
  */
 
-/* Named with its element, so it outranks theme.json's colour for all paragraphs. */
+/* Named with its element, so it outranks theme.json's color for all paragraphs. */
 p.site-media-placeholder {
 	box-sizing: border-box;
 	display: flex;

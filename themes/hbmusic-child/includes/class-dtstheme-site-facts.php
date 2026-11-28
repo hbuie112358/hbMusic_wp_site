@@ -1,6 +1,6 @@
 <?php
 /**
- * The site's facts, read from the theme's site-facts.json (template plan 2.4b-2, T31).
+ * The site's facts, read from the theme's site-facts.json.
  *
  * Why a settings file and not PHP: these facts (old addresses, the organization's types, the towns
  * served, the outside sources the security policy allows) are settings, not logic. A site changes

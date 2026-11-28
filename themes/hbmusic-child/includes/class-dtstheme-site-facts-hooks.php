@@ -1,7 +1,7 @@
 <?php
 /**
  * Hands the site's facts to the functions that use them, each hooked where WordPress, Yoast SEO and
- * the Site Hardening plugin ask for it (template plan 2.4b-2, T31). In a file of its own: the
+ * the Site Hardening plugin ask for it. In a file of its own: the
  * coding standards keep one type per file.
  *
  * @package dts-theme

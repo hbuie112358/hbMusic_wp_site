@@ -1,4 +1,4 @@
-# Static analysis of the project's PHP (plan step 3d), at the strictest level.
+# Static analysis of the project's PHP, at the strictest level.
 includes:
     # WordPress-aware rules and the WordPress 7.1 function signatures (php-stubs/wordpress-stubs).
     - vendor/szepeviktor/phpstan-wordpress/extension.neon

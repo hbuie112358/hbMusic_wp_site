@@ -1,6 +1,6 @@
 <?php
 /**
- * Click-to-load videos (plan 9v; handbook 12, 8.5): each YouTube player in a page's content is
+ * Click-to-load videos (handbook 12, 8.5): each YouTube player in a page's content is
  * shown as a picture of the video with a play button, served from the site, and YouTube's player
  * loads only when the visitor plays it, from its privacy-enhanced address (assets/js/video-facade.js).
  *
@@ -8,9 +8,9 @@
  * appear after 8.3 s on a phone and Music's after 14.2 s (PageSpeed, 2026-11-17), against 1.5 s on a
  * page without one; and nothing about a visitor reaches YouTube unless they press play.
  *
- * The picture is fetched once from YouTube's image server when a page is saved (the user approved
- * that outgoing request, 2026-11-17) and kept in the uploads folder; showing a page never fetches
- * anything. A video whose picture is missing shows a dark box with the play button, and plays.
+ * The picture is fetched once from YouTube's image server when a page is saved (a request from the
+ * server, never from the visitor's browser) and kept in the uploads folder; showing a page never
+ * fetches anything. A video whose picture is missing shows a dark box with the play button, and plays.
  *
  * @package dts-theme
  */
@@ -47,13 +47,13 @@ const DTSTHEME_VIDEO_FACADE_SCRIPT     = 'assets/js/video-facade.js';
 const DTSTHEME_VIDEO_FACADE_HANDLE     = 'dtstheme-video-facade';
 
 // The origin of the player the facade script builds (YouTube's privacy-enhanced player), which
-// the page's Content-Security-Policy must allow as a frame. Its one home (template plan 1.7): each
+// the page's Content-Security-Policy must allow as a frame. Its one home: each
 // facade carries it to the script (data-player-origin).
 const DTSTHEME_VIDEO_PLAYER_ORIGIN = 'https://www.youtube-nocookie.com';
 
 /**
- * Allows the click-to-load player's frame in the Site Hardening plugin's Content-Security-Policy
- * (template plan 1.6c-2, T14): the player is this code's, so its address comes with it, and every
+ * Allows the click-to-load player's frame in the Site Hardening plugin's Content-Security-Policy:
+ * the player is this code's, so its address comes with it, and every
  * site using these videos gets it without listing it among its own facts. The header is sent
  * before the page is built, so it cannot depend on whether this page has a video; a frame from
  * this origin cannot run script in the page. Players pasted into content (youtube.com) stay a

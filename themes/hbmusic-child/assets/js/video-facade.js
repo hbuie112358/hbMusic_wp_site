@@ -1,5 +1,5 @@
 /**
- * Turns a click-to-load video into YouTube's player when the visitor plays it (plan 9v; the
+ * Turns a click-to-load video into YouTube's player when the visitor plays it (the
  * facades are drawn by includes/video-facade.php). Until then the page loads nothing from YouTube.
  *
  * The player comes from YouTube's privacy-enhanced address, set to start playing, since the visitor
@@ -9,7 +9,7 @@
  *
  * Each facade is a link to the video on YouTube: without this script, or for a facade it cannot
  * turn into a named player (no valid video ID, no title, no valid player origin), following the
- * link plays the video there. A script module (template plan 1.7).
+ * link plays the video there. A script module.
  */
 
 import { PLAYER_ADDED_EVENT, originOf } from '@dts-theme/video-shared';

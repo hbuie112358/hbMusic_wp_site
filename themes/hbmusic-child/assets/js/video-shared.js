@@ -1,5 +1,5 @@
 /**
- * What the theme's two video scripts share (template plan 1.7), in one home that both import:
+ * What the theme's two video scripts share, in one home that both import:
  * the event the click-to-load videos announce a new player with (video-facade.js to
  * video-pause.js), and reading an address's origin. Loaded by WordPress as the script module
  * "@dts-theme/video-shared" (functions.php), whose import map gives it its versioned address.
