@@ -137,9 +137,11 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   template, protected, its full tests passing locally and on GitHub, tag `v0.1.0` on `cbac7c1`;
   this site without `starter/`, on 0.7.0, #129 (`adc7db3`); no deploy needed. **Now: 2.4d,**
   designed with the user 2026-11-28 (its step entry): the guides and the plan references done in
-  the starter, **0.2.0** (#1, `4e4fdb5`, tag `v0.2.0`); this site's copy on
-  `docs/starter-0.2.0` (local), then its deploy (comments only, theme `Version` 0.2.2); then
-  handbook chapter 7's wording proposed. **The user, about
+  the starter, **0.2.0** (#1, `4e4fdb5`, tag `v0.2.0`); this site's copy merged as **#131**
+  (`d55e0b2`). **Next:** the user's deploy of `d55e0b2` to staging and live (comments only and
+  theme `Version` 0.2.2: 23 theme files expected to change); then handbook chapter 7's wording,
+  drafted in `docs/planning/handbook-proposal-2.4d-3.md` (temporary; not yet read by the user;
+  shown at resume, deleted once decided). **The user, about
   2026-12-04:** delete `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
   (the global `WORKING_STYLE.md`, the user, 2026-11-26).
@@ -1418,12 +1420,16 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       names them (the start guide first on a new site) and the shared ports. Theme `Version`
       0.1.1. Proof: `bin/check` 30 of 30 before and after the fixes; #1 squash `4e4fdb5`, both
       required checks passing; tag `v0.2.0`.
-    - [ ] **2.4d-2** this site: the 25 changed shared files and `DEVELOPER_GUIDE.md` and
+    - [~] **2.4d-2** this site: the 25 changed shared files and `DEVELOPER_GUIDE.md` and
       `GITHUB_SETTINGS.md` copied unchanged (the user: the two guides for creating a site stay
       in the starter), each identical to the starter's `4e4fdb5`; theme `Version` 0.2.2; the
-      project's `CLAUDE.md` names the two guides. `bin/check` 30 of 30. Then the deploy.
+      project's `CLAUDE.md` names the two guides. `bin/check` 30 of 30. Merged as #131
+      (squash `d55e0b2`, `check / check` and `check / dev-site` passing), with the previous
+      pause's state. Waiting: the user's deploy to staging and live.
     - [ ] **2.4d-3** handbook chapter 7's wording, proposed to the user in full, nothing written
-      before the user's approval: Composer by tag instead of zips and checksums (T8), the full
+      before the user's approval (drafted 2026-11-28 in `docs/planning/handbook-proposal-2.4d-3.md`,
+      four changes: chapter 7 rewritten, H104 with "Narrowed by H104." on H28, chapter 9 step 5,
+      `WORKING_DRAFT.md`'s item ticked): Composer by tag instead of zips and checksums (T8), the full
       child theme as the shared files' master copy (T29), "When this is built" now done, the
       starter version in `records/starter.md`, the guides; T5's and T6's open wording.
     - Still to do in the starter, kept for 2.5: `docs/ROUTINES.md` still tells some of the first
