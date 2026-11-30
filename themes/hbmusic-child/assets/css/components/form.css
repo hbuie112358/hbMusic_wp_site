@@ -1,7 +1,7 @@
 /*
- * Forms made with Contact Form 7 (contact, booking or quote forms): one field per line, labels
- * above their fields, and a focus ring a keyboard user can follow (handbook 12, 7.2).
- * Loaded only on pages with a form (functions.php).
+ * Forms made with Contact Form 7 (the contact form, and any other the site adds): one field per
+ * line, labels above their fields, and a focus ring a keyboard user can follow (handbook 12, 7.2).
+ * Loaded only on pages with a form (includes/contact-form.php).
  */
 
 .wpcf7 label {

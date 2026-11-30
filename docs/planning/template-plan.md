@@ -1755,6 +1755,10 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   this repository build the starter from a `starter/` folder; no site uses it since 2.4c; removing
   it touches about 70 lines in 22 files, the dev-site guard and its tests). From 2.4e's later
   items: the setup at the host, and `form.css`'s fixed sizes if the DTS website needs another form.
+  From part C's review (LOW, the user, 2026-11-30): two shared comments copied from starter 0.3.0
+  describe the starter's light look, wrong on a dark site (this one): `site-header.css` line 5
+  ("over a light frosted background") and `site-carousel.css` lines 37-38 ("a light gray track";
+  this site's is `#1c1c1c`); worded without a color in the starter, then copied here (T29).
   The second site (the user, 2026-11-21): DTS's own website, a new WordPress build, the user's own
   site (no separate type; the user is its customer). The organization's `website` repository
   holds an earlier Hugo version that is only a shell; only its logo is kept. At this step: the

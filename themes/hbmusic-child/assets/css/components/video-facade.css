@@ -68,7 +68,7 @@
 	clip-path: polygon(15% 0, 100% 50%, 15% 100%);
 }
 
-/* Pointed at or reached with the keyboard: the plate takes the site's green. */
+/* Pointed at or reached with the keyboard: the plate takes the site's deep accent. */
 .video-facade:hover .video-facade__play,
 .video-facade:focus-visible .video-facade__play {
 	background: var(--wp--preset--color--accent-2);

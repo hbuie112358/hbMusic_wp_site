@@ -46,7 +46,7 @@ Hostinger (hPanel), prepaid through 2028 (the project's `CLAUDE.md`, "Handbook")
   Brevo, is still to be found (the handbook's chapter 10, H56, says it is deleted there).
 - Brevo's Authorized IPs hold the server's IPv4 and IPv6 addresses (the settings record).
 
-## Booking form
+## Contact form
 
 The Book page, `/hire-acoustic-guitarist/` (Contact Form 7).
 

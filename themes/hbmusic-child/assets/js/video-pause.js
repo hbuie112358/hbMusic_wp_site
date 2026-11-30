@@ -4,7 +4,7 @@
  *
  * - a player moved out of its carousel's view is paused: by the carousel's arrows, dots, swipe or
  *   keyboard;
- * - scrolling the page never pauses a player, in a carousel or not (music keeps playing
+ * - scrolling the page never pauses a player, in a carousel or not (a video keeps playing
  *   while the visitor reads on, down to the call to action);
  * - when the visitor clicks or tabs into a player, every other player on the page is paused, so
  *   only one ever plays.

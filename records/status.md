@@ -135,7 +135,7 @@ commit `8a6d69c`; when the handbook adds an item, it is added here with its stat
 |---|---|---|---|
 | 10.1 The privacy policy (chapter 10) | done | Live's Privacy Policy, from the handbook's model (rebuild plan item 1), naming the booking form, Brevo, Turnstile, the videos and the logs with their retention; linked from every page's footer (`tests/e2e/specs/dev/generic/theme.spec.ts`) | 2026-11-17 |
 | 10.2 Collecting the least (chapter 10) | done | From outside, a first browser visit to live's Home and Book gets no cookie at all, and no page holds an analytics or tracking script (Claude); comments off (4.8); the form asks for a name, an email address, an event date and a message only | 2026-11-23 |
-| 10.3 Forms protected against spam (Turnstile) | done | From outside on live: a scripted submission without Turnstile's answer refused as spam by Contact Form 7 (Claude); the form passes the accessibility scan (7.1); on every pull request: `tests/e2e/specs/dev/generic/booking-form.spec.ts` (a message arrives, refusals) | 2026-11-23 |
+| 10.3 Forms protected against spam (Turnstile) | done | From outside on live: a scripted submission without Turnstile's answer refused as spam by Contact Form 7 (Claude); the form passes the accessibility scan (7.1); on every pull request: `tests/e2e/specs/dev/generic/contact-form.spec.ts` (a message arrives, refusals) | 2026-11-23 |
 | 10.4 The rights to the site's media (chapter 10) | done | The photos are the user's own (the user); the videos are the user's own performances on the user's YouTube channel, only embedded | 2026-11-23 |
 
 ## 11. Email and domain

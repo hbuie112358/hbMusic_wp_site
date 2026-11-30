@@ -1,7 +1,8 @@
 <?php
 /**
  * The state of the scan that names carousels after headings (dtstheme_name_carousels_after_headings()
- * in functions.php). In a file of its own: the coding standards keep functions and types apart.
+ * in includes/carousels.php). In a file of its own: the coding standards keep functions and types
+ * apart.
  *
  * @package dts-theme
  */

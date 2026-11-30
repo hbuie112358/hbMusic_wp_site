@@ -44,7 +44,7 @@ live" below.
 
 From the user's computer, in the project's folder (the handbook's chapter 2).
 After logging in to the computer, the deploy keys are unlocked once, with the passphrases from
-the user's password notes (site details: [Deploy keys](SITE_SPECIFIC_ROUTINES.md#deploy-keys)).
+the password manager (site details: [Deploy keys](SITE_SPECIFIC_ROUTINES.md#deploy-keys)).
 Without that, `bin/deploy` stops at its first server step; it never asks for the server's password.
 
 1. **`bin/deploy staging`.** It checks that the commit passed GitHub's checks, shows the commits
@@ -90,9 +90,9 @@ test site. Site details:
 
 Steps 1-3 run on live (on a site not yet live, on staging).
 
-1. **Booking test:** on the site's form, send a request with the user's own name, an email
+1. **Contact form test:** on the site's form, send a request with the user's own name, an email
    address of the user's, and the message "monthly test" (site details:
-   [Booking form](SITE_SPECIFIC_ROUTINES.md#booking-form)).
+   [Contact form](SITE_SPECIFIC_ROUTINES.md#contact-form)).
 2. **It arrives:** within a few minutes, in the inbox the form sends to (site details:
    [Mail](SITE_SPECIFIC_ROUTINES.md#mail)). If not, see "If the test fails" below.
 3. **Delete the test email.** Never click its "Unsubscribe" link or "Report spam": either one puts
@@ -116,7 +116,7 @@ Steps 1-3 run on live (on a site not yet live, on staging).
    (with two-factor), and only then update live the same way and look at its pages. Both in the
    same sitting, and before updating live, its waiting version is checked to be the one staging
    just got: "Update now" always installs the newest release, so one published in between would
-   reach live untried (it happened once, with Wordfence 9.1.1). A site without staging
+   reach live untried. A site without staging
    updates live after the dev site has run the same version, or after Claude has looked at it.
 
    **Has the dev site tested it?** The versions the dev site's tests ran are in
@@ -185,10 +185,9 @@ Steps 1-3 run on live (on a site not yet live, on staging).
 - Step 8 catches a failure whose Pushover alert was missed (the phone off, the alert dismissed,
   Pushover itself down). The failed entry is then the only copy of that request: the site does not
   store messages, and the email never arrived. Delete Logs is 60 days, not 30, so the entry is
-  still there when a monthly check comes a week or two late (the user, 2026-11-15).
+  still there when a monthly check comes a week or two late.
 - Step 9 catches a copy of the frame saved by an Administrator in the Site Editor: without it, a
-  later theme change deployed for that part silently does not appear, as happened once with
-  the call-to-action panel on staging.
+  later theme change deployed for that part silently does not appear.
 - Step 11 catches what WordPress itself sees going wrong (an outdated PHP, a failing scheduled
   task, a missing module) before it breaks a page.
 - Step 12 catches a break-in that left a way back in: an extra Administrator, plugin or key is
@@ -206,11 +205,10 @@ Steps 1-3 run on live (on a site not yet live, on staging).
   deleted once dealt with; FluentSMTP deletes it after 60 days in any case.
 - **No alert and no email:** Brevo accepted the email but did not deliver it. Most likely the
   receiving address is on Brevo's blocked list for transactional email: in Brevo, Settings
-  (bottom left) → Transactional emails → Blocked or Unsubscribed contacts (found by the user,
-  empty, 2026-11-17). If the address is there, it is unblocked in CRM → Contacts → the contact →
-  Preferences, transactional emails set to Subscribed (Brevo's help, "Blocklist, unblock, or
-  resubscribe contacts"); only the user's own address, never a visitor's who asked to be
-  blocked.
+  (bottom left) → Transactional emails → Blocked or Unsubscribed contacts. If the address is
+  there, it is unblocked in CRM → Contacts → the contact → Preferences, transactional emails set
+  to Subscribed (Brevo's help, "Blocklist, unblock, or resubscribe contacts"); only the user's
+  own address, never a visitor's who asked to be blocked.
 - **The email is in spam despite the filter:** it is marked "Not spam", and the inbox's filter is
   checked (site details: [Mail](SITE_SPECIFIC_ROUTINES.md#mail)).
 

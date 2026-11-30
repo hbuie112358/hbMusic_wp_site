@@ -18,8 +18,8 @@
 
 	/*
 	 * The grain at half strength (a half-transparent layer of the panel's own color over it): light
-	 * text on the brightest specks then keeps more of its contrast (measured on a green panel: about
-	 * 5:1 instead of 4.7:1).
+	 * text on the brightest specks then keeps more of its contrast (measured on a lighter panel
+	 * color: about 5:1 instead of 4.7:1).
 	 */
 	background:
 		linear-gradient(color-mix(in srgb, var(--wp--custom--call-to-action--background) 50%, transparent)),

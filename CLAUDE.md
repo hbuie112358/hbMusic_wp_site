@@ -106,7 +106,7 @@ The places code passes through, in order (agreed with the user on 2026-11-04):
 - `docs/ENVIRONMENTS.md`: the intended differences between the dev site, staging and live, each
   with its reason and where it is tested; a new difference is added there when it is introduced.
 - `docs/DEVELOPER_GUIDE.md` and `docs/GITHUB_SETTINGS.md`: two of the starter's guides, copied
-  unchanged (starter 0.2.0); the other two, for creating a site, stay in the starter only.
+  unchanged (starter 0.3.0); the other two, for creating a site, stay in the starter only.
 - `docs/ROUTINES.md`: the recurring care of the site (deploying, the monthly site check, what to
   do on each alert, visitors' data requests), the same for every DTS site (template plan 1.5c);
   it links each of this site's details (places, host, mail, uptime monitor, plugins and theme,

@@ -1,6 +1,6 @@
 /*
  * Texture: a fine film grain for bands with their own background (the hero, the features and the
- * call to action), so large flat areas of black or color feel printed rather than digital. Text
+ * call to action), so large flat areas of color feel printed rather than digital. Text
  * sections stay plain: grain behind small type looks dirty.
  *
  * The grain is a 128px tile of white specks at 0-14 of 255 opacity (2.7% on average), made with a
