@@ -1674,6 +1674,30 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       until the theme is activated; the launch onto an old live site is done in one sitting, at
       a quiet hour, after a fresh backup of live; the guides link the tools' README without a
       tag; the plugin pin command passes `COMPOSER_AUTH`.
+    - **Part B done** (2026-11-30): #2 squash-merged as `3840c60`, tag `v0.3.0` (annotated); B0 to
+      B13 as the brief says, with the decisions above; B5 confirmed on a throwaway copy (renaming
+      `name` failed both locks), fixed with `dts/site`, `dts/site-packages` and ruleset
+      `dts-site`; B13: `functions.php` 670 lines to 64, nine new `includes/` files, 0 of 628 old
+      lines lost or changed, the 22 theme callbacks identical per hook before and after; also the
+      five comment pointers to the new files, `README.md` listing `includes/` as shared, and the
+      0.3.0 changelog correcting 0.2.0's claim. Checks: `bin/check` 30 of 30 after each step; the
+      full `bin/test` 22 of 22 groups and 169 of 169 browser tests, 0 skipped, after B0 (the first
+      run of the renamed form tests), step 5 and step 6; #2's two checks passed. Found, not fixed:
+      GitHub's anonymous allowance (60 requests an hour) is shared by every Composer and `bin/`
+      run on the computer and ran out twice; to decide with the "unauthenticated downloads" item.
+      Checked by Claude against the repository: the tag, the merge, the changelog's 0.3.0 entry,
+      the new files, `Version` 0.2.0, no "booking", "Rock", "Country" or "music" left (the dated
+      "80's rock" note kept by decision).
+      **For part C** (from the report): the tools to 0.8.0 with the three config files and the
+      test page's shortcode title renamed; copied from `v0.3.0`: `functions.php`, the nine new
+      `includes/` files, `includes/class-dtstheme-site-facts.php`,
+      `enum-dtstheme-carousel-scan.php` and `video-facade.php`, the stylesheets `buttons`,
+      `form`, `site-carousel`, `site-cta`, `site-header`, `site-hero`, `texture` and
+      `video-facade`, `assets/js/video-pause.js`, `patterns/video-carousel.php`, and
+      `docs/ROUTINES.md` (line 47, B8's four places, the rewrapped "No alert and no email"
+      paragraph, B11's "Contact form test"); by hand: this site's `style.css` `Version` and its
+      `docs/SITE_SPECIFIC_ROUTINES.md` heading "Contact form". The starter's dev site is stopped
+      before this site's is rebuilt.
     - **Later, each in its named step:** item 13, the setup at the host (FluentSMTP and Wordfence
       on the server, Turnstile keys, Brevo, Pushover, the form typed in by hand, two-factor),
       written while doing it for the DTS website: 2.5's gap list; item 14, the GitHub settings of
