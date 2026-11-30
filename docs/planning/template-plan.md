@@ -1471,8 +1471,10 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
     **How they run** (the user, 2026-11-30): the newcomer as a separate helper, given nothing but
     the starter, since knowing nothing is its use; the other five as Claude's own passes, with
     the plan's decisions at hand to tell a deliberate choice from a mistake; one findings list,
-    each finding checked before it is reported. **Output:** findings, each with a
-    recommendation, nothing changed before the user's decisions; the fixes released as a starter
+    each finding checked before it is reported. **Output:** findings, each with Claude's
+    recommendation and its reason (the user, 2026-11-30): fix now, in 2.4e's starter release;
+    later, in a named step (2.5, a tools release); or no fix, with why; nothing changed before
+    the user's decisions; the fixes released as a starter
     version, copied here (T29); 2.5 creates the DTS website from that release.
 
   What 2.4 holds (from the plan's review, 2026-11-21):
