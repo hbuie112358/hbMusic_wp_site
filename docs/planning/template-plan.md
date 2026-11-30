@@ -1644,7 +1644,12 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       today; then `bin/test` leaves the form spec out, and mounts the form's messages file only,
       when the site has no `config/contact-form.txt` (today the mount makes Docker create an
       empty folder by that name), with a self-check test of a site without the form's files.
-      (3) The old-name guard removed, once this site's part C is merged.
+      (3) The old-name guard removed, once this site's part C is merged. (4) The tools'
+      `docs/TOOLS.md` rewritten to describe the tools, not this site (found in part A's A3): it
+      still names the 101xx ports, the old site and its `backups/`, Song List, Editing Help and
+      this site's look, `plugins/site-hardening/`, `docs/SITE_CHECKLIST.md` 3.2, and "moved here
+      word for word from the project's CLAUDE.md on 2026-11-24". This site's own details stay in
+      this site's `CLAUDE.md` and documents.
     - **Later, each in its named step:** item 13, the setup at the host (FluentSMTP and Wordfence
       on the server, Turnstile keys, Brevo, Pushover, the form typed in by hand, two-factor),
       written while doing it for the DTS website: 2.5's gap list; item 14, the GitHub settings of
