@@ -4,96 +4,88 @@
 # once recorded here: docs/session-history.md, which resume does not read.
 project: hbMusic_wp_site
 project_state_version: 1
-timestamp: 2026-11-28T08:20:00-05:00
-current_branch: chore/pause-after-2.4d-2
-last_commit: d55e0b2
+timestamp: 2026-11-30T07:40:00-05:00
+current_branch: docs/finish-2.4d
+last_commit: 2bb8591
 working_mode: rolling-wave
 active_plan: docs/planning/template-plan.md
 
 last_work: >
-  2026-11-28 (thirtieth session). 2.4d designed with the user and split into three parts (the
-  plan's 2.4d entry). 2.4d-1 done: dts-site-starter 0.2.0, four guides in its docs/
-  (STARTING_A_SITE.md, GITHUB_SETTINGS.md, DEVELOPER_GUIDE.md, FIRST_CONTENT.md), each read and
-  reworded with the user for plain reading; the first site's plan references gone from its
-  comments and documents (67 replacements in 25 files); from the review, all fixed by the user's
-  choice: "the user" in about 20 shared comments, this site's pages named, 23 British spellings,
-  short lines; README and the starter's CLAUDE.md name the guides; theme Version 0.1.1. Merged as
-  the starter's #1 (squash 4e4fdb5, both checks passing), tag v0.2.0. 2.4d-2 merged: this site
-  took the 25 changed shared files and two of the guides (DEVELOPER_GUIDE.md, GITHUB_SETTINGS.md;
-  the user: the two for creating a site stay in the starter), theme Version 0.2.2, the project's
-  CLAUDE.md names them, the plan recorded 2.4d; #131 (squash d55e0b2, both checks passing), with
-  the previous pause's state. 2.4d-3: the handbook proposal drafted and saved in
-  docs/planning/handbook-proposal-2.4d-3.md, not yet read by the user. The user decided: whether
-  Claude needs instructions beyond the guides is decided from experience during 2.5 (in the
-  plan's 2.5 entry). The pause commit is on its own branch, chore/pause-after-2.4d-2.
+  2026-11-30 (thirty-first session). 2.4d done. 2.4d-3: the handbook proposal shown in full, all
+  four changes approved and written (chapter 7 rewritten; H104 with "Narrowed by H104." on H28;
+  chapter 9 step 5; WORKING_DRAFT.md's item ticked), then "Narrowed by H104." on H29 also
+  approved; five handbook commits 4ca31d4 to aa8deb2, pushed to the handbook's main (private, no
+  branch protection, pushed directly as before). 2.4d-2: the user deployed d55e0b2 to staging
+  and live; on each rsync sent the 23 theme files git names between e333908 and d55e0b2, the
+  copy matching the preview, all 6 pages passing, no new PHP log lines. Staging's videos, which
+  never had pictures, got them when the user saved Home and Music (Quick Edit, Update). The user
+  saw a live video picture missing once; from outside every picture loaded; it came back, cause
+  not known, the user called it settled. The temporary proposal file deleted and the plan's 2.4d
+  marked done (c32917b). Side task: Search Console's "Not found (404)" is WordPress's
+  speculation-rules pattern /wp-content/themes/hbmusic-child/* (core's prefetch exclusions),
+  left as it is by the user's choice; the 7 "Crawled - currently not indexed" are Wordfence's
+  tracking requests, the old emoji script and a category feed, none a page; no Validate fix
+  needed. New step 2.4e planned with the user (21bb64a, 2bb8591): the starter read as a whole
+  before any site is created from it.
 
 next_action: >
-  First show the user docs/planning/handbook-proposal-2.4d-3.md in full (the user asked to read it
-  at resume; not read yet), and ask for the user's decision on each of its four changes; nothing
-  is written in ~/dev/dts-handbook before that approval (git there only as
-  git -C ~/dev/dts-handbook ...). Also the user's deploy of d55e0b2 (bin/deploy staging, then
-  live; only the 23 theme files with changed comments and style.css's Version 0.2.2 expected),
-  in the order the user prefers. Once both are done, 2.4d is done and the delete of the temporary
-  proposal file and the plan's 2.4d-3 entry go on a branch started from chore/pause-after-2.4d-2.
-  Then 2.5 (the DTS website), with the handbook's scope question first (pending_decisions).
+  First the user's decision on the handbook's scope for the DTS website (pending_decisions).
+  Then 2.4e (the plan's 2.4e entry): read ~/dev/dts-site-starter in full, from this project,
+  changing nothing there. The newcomer developer runs as a separate helper given nothing but the
+  starter; the WordPress, software design, security, accessibility and front-end, and build and
+  release roles are Claude's own passes with the plan's decisions at hand. One findings list,
+  each finding checked, each with Claude's recommendation and reason (fix now in 2.4e's starter
+  release, later in a named step, or no fix, with why). Nothing fixed before the user's
+  decisions; then the fixes (here if few, in the starter's own VS Code window if many), a starter
+  release, copied here (T29); then 2.5.
 
 verification:
   wordpress_version: 7.1.5 on live and staging, 7.1.4 on the dev site (to raise; 2026-11-23)
-  checks: "On d55e0b2 (main): bin/check 30 of 30 before the push; #131's check / check and check / dev-site passed. The starter on 4e4fdb5: bin/check 30 of 30; its #1 passed both checks (dev-site 5m57s)."
+  checks: "On d55e0b2 (main): bin/check 30 of 30 before the push; #131's check / check and check / dev-site passed. The starter on 4e4fdb5: bin/check 30 of 30; its #1 passed both checks."
   tools: "dts-site-tools main 2df05aa, tag v0.7.0, clean, no other branches. This site and the starter require 0.7.0."
-  starter: "dts-site-starter main 4e4fdb5 (tag v0.2.0; v0.1.0 on cbac7c1), clean, no other branches, local and remote; public, a template; main requires check / check and check / dev-site; tag ruleset 'release tags never move'. Locally ~/dev/dts-site-starter. Its theme Version 0.1.1."
+  starter: "dts-site-starter main 4e4fdb5 (tag v0.2.0; v0.1.0 on cbac7c1), clean, no other branches; public, a template; main requires check / check and check / dev-site; tag ruleset 'release tags never move'. Locally ~/dev/dts-site-starter: about 70 committed files, 6,200 lines (downloaded plugins not counted). Its theme Version 0.1.1."
+  handbook: "~/dev/dts-handbook main aa8deb2, even with GitHub, clean (H104 added 2026-11-30)."
   site_packages: "dts/song-list v0.2.1 (6e050c1), dts/editing-help v0.1.1 (da3f399), dts/site-hardening v0.4.0 (9d59a9b); the starter's own list the same without Song List"
-  plugin_repositories: "dts-site-hardening main 9d59a9b (tag v0.4.0); dts-song-list main 45ec9b1, dts-editing-help main 8011e4b; each clean, no other branches (checked 2026-11-28)"
+  plugin_repositories: "dts-site-hardening main 9d59a9b (tag v0.4.0); dts-song-list main 45ec9b1, dts-editing-help main 8011e4b; each clean, no other branches (checked 2026-11-30)"
   branch_protection: "main requires check / check and check / dev-site (GitHub Actions), strict"
   merge_settings: "this repository, dts-site-tools, dts-site-starter and the three plugin repositories allow squash merges only; GitHub deletes the head branch after a merge"
-  deployed: "staging and live both run e333908 (deployed by the user 2026-11-27); d55e0b2 not deployed yet (comments only in 23 theme files, theme Version 0.2.2). Pictures in dts-theme-video-pictures on live (4 files); the old hbmusic-video-pictures still on live."
-  local_dev_sites: "this site's dev site (hbmusic-dev) running, built 2026-11-27 with tools 0.7.0 (the theme is mounted, so it shows d55e0b2's comments); the starter's (dts-starter-dev) stopped; both use port 10102, one at a time"
+  deployed: "staging and live both run d55e0b2 (deployed by the user 2026-11-30), theme Version 0.2.2. Video pictures in dts-theme-video-pictures on live (4) and now on staging (fetched by saving the pages). The old hbmusic-video-pictures still on live. Hostinger's CDN (server: hcdn) served live's old style.css at its plain address for a while after the deploy."
+  local_dev_sites: "this site's dev site (hbmusic-dev) as left 2026-11-28; the starter's (dts-starter-dev) stopped; both use port 10102, one at a time"
   screenshots_baseline: "screenshots/baseline/ (ignored by git): taken 2026-11-27 before the rename, from cd8e6b6's theme"
   env: ".env's COMPOSE_FILE is vendor/dts/site-tools/compose.dev.yaml:compose.site.yaml"
   github_rate_limit: "Composer's GitHub downloads run unauthenticated (60 requests an hour)"
-  repin_command: "Now written in docs/DEVELOPER_GUIDE.md (Updates, 'A pin can be raised by hand'): composer.json's pin changed, then the install command with composer.lock writable and 'composer update <package>'; then bin/tools-pin and bin/dev-site"
+  repin_command: "In docs/DEVELOPER_GUIDE.md (Updates, 'A pin can be raised by hand')"
   hosts_db_access: "staging's and live's databases are read in hPanel's phpMyAdmin (the SSH keys only copy files); both use table prefix wp_"
   rootless_docker: "Docker runs rootless here: a container's root is the user, so Composer runs without -u"
-  git_runner_watch: "the git-runner's 'gh pr checks --watch' needs the Bash tool's timeout set to 600000 ms; at the 2-minute default it stops (2026-11-28, #131)"
+  git_runner_watch: "the git-runner's 'gh pr checks --watch' needs the Bash tool's timeout set to 600000 ms"
 
 uncommitted_changes:
   - file: branches (this repository)
     why: >
-      chore/pause-after-2.4d-2, local, not pushed: only this pause's commit, on d55e0b2 (main, even
-      with origin/main). Reaches main with the next pull request. Also local and not on the remote:
-      chore/pause-after-2.4c (1a48e23), the previous pause's branch, whose resume-state.yaml is
-      identical to main's (checked; it was squashed into #131); safe to delete, left for the user's
-      yes.
+      docs/finish-2.4d, local, not pushed: four commits on d55e0b2 (main, even with origin/main):
+      dff62e3 (the previous pause), c32917b (2.4d done), 21bb64a and 2bb8591 (2.4e), plus this
+      pause's commit. Reaches main with the next pull request. Also local and not on the remote:
+      chore/pause-after-2.4c (1a48e23; its state squashed into #131) and chore/pause-after-2.4d-2
+      (dff62e3, contained in docs/finish-2.4d); both safe to delete, left for the user's yes.
   - file: ~/dev/dts-site-tools, ~/dev/dts-site-starter, ~/dev/dts-site-hardening, ~/dev/dts-song-list, ~/dev/dts-editing-help, ~/dev/dts-handbook
-    why: Each on main, clean, no other branches (tools 2df05aa, starter 4e4fdb5, handbook 8a6d69c).
+    why: Each on main, clean, no other branches (tools 2df05aa, starter 4e4fdb5, handbook aa8deb2 pushed).
   - file: data/ (not versioned)
     why: Unchanged; its off-computer backup is still behind from the 2026-11-22 and 2026-11-23 records (D27).
   - file: ~/.claude (the user commits it on the host)
     why: >
       CLAUDE.md, MULTI_PROJECT_SETUP.md, PAUSE_CONVENTION.md, TESTING_APPROACH.md, settings.json,
-      skills/review-gate/SKILL.md, the removed hook files (hooks/check-review-gate.sh and its test)
-      and skills/review-gate/mark-approved.sh; this project's memory (MEMORY.md,
-      ask-before-every-commit.md, and seven new files: language-rules-in-language-files,
-      one-ordered-list-of-steps, pause-offer-says-both-paths, plain-wording-in-details,
-      review-gate-without-asking, say-the-step-each-message, site-settings-in-config-files) and
-      time-log.csv. Nothing new there this session but the time log.
+      skills/review-gate/SKILL.md, the removed hooks/check-review-gate.sh and its test and
+      skills/review-gate/mark-approved.sh; this project's memory (MEMORY.md,
+      ask-before-every-commit.md and seven new files) and time-log.csv. Nothing new this session
+      but the time log.
   - file: the session scratchpad
-    why: >
-      Throwaway only: the check logs, and the two one-off replacement scripts (replace_refs.py,
-      review_fixes.py), whose results are committed in the starter's 4e4fdb5 and this site's
-      d55e0b2.
+    why: Throwaway only (a fetched page and a video picture from the live checks).
 
 pending_decisions:
   - >
-    The four handbook changes in docs/planning/handbook-proposal-2.4d-3.md (chapter 7 rewritten;
-    H104 with "Narrowed by H104." on H28; chapter 9 step 5; WORKING_DRAFT.md's item ticked), each
-    for the user's approval; the user has not read them yet.
-  - >
-    Before 2.5: the handbook's README (Scope) says it does not cover "the DTS company website",
-    written when that site was the Hugo shell (DECISIONS.md, line 41); the site 2.5 builds is
-    DTS's website on WordPress. Whether the handbook covers it is the user's decision.
-  - >
-    The user's deploy of d55e0b2 to staging and live.
+    Before 2.4e's work: the handbook's README (Scope) and H4 say it does not cover "the DTS
+    company website", written when that site was the Hugo shell; the site 2.5 builds is DTS's
+    website on WordPress. Whether the handbook covers it is the user's decision.
   - >
     For the user, when convenient: turn off SonarQube's php:S101 and php:S116 in the VS Code user
     settings (the plan's Current position has the lines). Later, when the user chooses: move the
@@ -108,16 +100,16 @@ pending_decisions:
     had one.
   - >
     The plan's "worth raising": (3) updating the tools while the dev site runs empties its dev-only
-    plugins (now written in DEVELOPER_GUIDE.md's Updates; a mount Composer does not replace still
-    open); (4) Site Hardening's composer.json description; (5) bin/screenshots does not wait for
+    plugins; (4) Site Hardening's composer.json description; (5) bin/screenshots does not wait for
     web fonts; (6) moot; (7) a pattern change without a theme Version raise passes every check
     (LOW); (8) the tools' self-check trusts a COMPOSER_RUNTIME_BIN_DIR set in the shell (LOW); (9)
     the tools' documents still give SITE_DIR=starter as their example (LOW); (10) the tools'
     site-settings.md slug entry, README's 0.3.0 pin, check.yml's "cancelled" (LOW); (11) the
-    starter's GITHUB_SETTINGS.md lines that do not fit this site (LOW).
+    starter's GITHUB_SETTINGS.md lines that do not fit this site (LOW). (9) to (11) are read in
+    2.4e's part 6 where they touch the starter.
   - >
-    Still to do in the starter, kept for 2.5: docs/ROUTINES.md still tells some of the first site's
-    history (Brevo's setup, Wordfence 9.1.1, dates of the user's choices).
+    Not known: why a live video picture looked missing to the user on 2026-11-30 while every
+    picture loaded from outside; it came back; the user called it settled.
   - >
     Not confirmed: why PHPStan printed advice addressed to AI agents only in Claude's direct runs
     with errors and not in bin/check's container; judged harmless with the user.
@@ -166,30 +158,26 @@ pending_decisions:
   - The rebuild plan's 9o (host restore test, E10); the template plan's "worth raising" item on Dependabot's 7-day wait.
   - Bringing the off-computer backup of data/ up to date.
   - Left from the review of #93: the Alpine check reads the x86_64 list only; a future Alpine build time would show a negative age.
-  - For the user: Search Console, Request indexing for the Book page.
+  - For the user: Search Console, Request indexing for the Book page (URL Inspection of /hire-acoustic-guitarist/ first).
   - Optional items as before: a pasted-code video test page (advised against); Search Console's older verification record; testimonials; step 3i; the new host (step 10); Yoast's Other profiles; the global CSS rule after D29; the global production/test code standard.
 
 reference_documents: |
-  - docs/planning/handbook-proposal-2.4d-3.md: the handbook proposal, temporary, shown to the user at resume.
-  - docs/planning/template-plan.md: the active plan; Current position, Decisions T1-T32, the 2.4d entry (2.4d-1 done, 2.4d-2 merged, 2.4d-3 drafted) and the 2.5 entry with its note on Claude's instructions.
+  - docs/planning/template-plan.md: the active plan; Current position, Decisions T1-T32, the 2.4e entry (parts, roles, output) and the 2.5 entry.
   - docs/planning/rebuild-plan.md: this site's plan, paused for the template (9u kept waiting).
-  - CLAUDE.md (the project's): where the tools are, commands, tests, rules (squash merges); names DEVELOPER_GUIDE.md and GITHUB_SETTINGS.md.
-  - ~/dev/dts-site-starter (main 4e4fdb5, tag v0.2.0): README.md, CLAUDE.md, CHANGELOG.md and the four guides in docs/.
-  - .claude/agents/git-runner.md: the Haiku subagent for approved git/gh command lists (give its watch command a 600000 ms timeout).
-  - ~/dev/dts-site-tools (main 2df05aa, tag v0.7.0); the three plugin repositories.
-  - ~/dev/dts-handbook (git only as git -C ~/dev/dts-handbook ...; nothing changed there without the user's approval).
+  - CLAUDE.md (the project's): where the tools are, commands, tests, rules.
+  - ~/dev/dts-site-starter (main 4e4fdb5, tag v0.2.0): what 2.4e reads.
+  - ~/dev/dts-handbook (main aa8deb2; git only as git -C ~/dev/dts-handbook ...; nothing changed there without the user's approval): README.md's Scope and DECISIONS.md's H4 for the first decision.
+  - .claude/agents/git-runner.md: the Haiku subagent for approved git/gh command lists.
   - docs/session-history.md: past sessions; not read at resume.
 
 resume_instructions: |
   1. Run the resume checkpoint (the global CLAUDE.md), with the drift check in this repository
-     (branch chore/pause-after-2.4d-2, one commit on main d55e0b2), ~/dev/dts-site-tools (main
-     2df05aa), ~/dev/dts-site-starter (main 4e4fdb5), the three plugin repositories and
-     ~/dev/dts-handbook (8a6d69c).
+     (branch docs/finish-2.4d, its commits on main d55e0b2), ~/dev/dts-site-tools (2df05aa),
+     ~/dev/dts-site-starter (4e4fdb5), the three plugin repositories and ~/dev/dts-handbook
+     (aa8deb2).
   2. working_mode is rolling-wave: read the template plan's Current position, its Decisions table
-     (T29, T30, T32 above all) and the 2.4d and 2.5 entries.
-  3. Then show the user docs/planning/handbook-proposal-2.4d-3.md in full, as the user asked, and
-     take the user's decision on each change; and the deploy of d55e0b2. Open every reply with the
-     step being worked on; give the user's steps in one When/Who/What table in their real order;
-     word details plainly and simply; end with one clear question; no apologies.
-  4. This pause's commit is on chore/pause-after-2.4d-2; the next branch starts from it, so it
-     reaches main with the next pull request.
+     (T29, T30, T32 above all) and the 2.4e and 2.5 entries.
+  3. Then ask the user's decision on the handbook's scope; then start 2.4e as its entry says.
+     Open every reply with the step being worked on; give the user's steps in one When/Who/What
+     table in their real order; word details plainly; end with one clear question.
+  4. This pause's commit is on docs/finish-2.4d; it reaches main with the next pull request.
