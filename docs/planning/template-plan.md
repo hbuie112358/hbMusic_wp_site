@@ -1662,7 +1662,18 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       still names the 101xx ports, the old site and its `backups/`, Song List, Editing Help and
       this site's look, `plugins/site-hardening/`, `docs/SITE_CHECKLIST.md` 3.2, and "moved here
       word for word from the project's CLAUDE.md on 2026-11-24". This site's own details stay in
-      this site's `CLAUDE.md` and documents.
+      this site's `CLAUDE.md` and documents. (5) A first deploy to a place ends "FAILED after the
+      copy", since the page check needs the theme active and a copy activates nothing (found in
+      part B, 2026-11-30); `bin/deploy` recognizes the first deploy (no note) and says what comes
+      next: activate the theme and the plugins it named as new, then run it again.
+    - **Part B, decisions on the way** (the user, 2026-11-30): a replacement site's temporary
+      preview is set up in `site.json` as `deploy.live`, behind its password, and at launch
+      `deploy.live` is switched to the real live server (the tools require `deploy.live`
+      whenever `deploy` exists, `tools/site-settings.jq` 56; fits H102), so nothing points at the
+      old live site before launch; the guides say that every first deploy's page check fails
+      until the theme is activated; the launch onto an old live site is done in one sitting, at
+      a quiet hour, after a fresh backup of live; the guides link the tools' README without a
+      tag; the plugin pin command passes `COMPOSER_AUTH`.
     - **Later, each in its named step:** item 13, the setup at the host (FluentSMTP and Wordfence
       on the server, Turnstile keys, Brevo, Pushover, the form typed in by hand, two-factor),
       written while doing it for the DTS website: 2.5's gap list; item 14, the GitHub settings of
