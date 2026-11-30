@@ -1639,7 +1639,14 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       renames. A3's plan citations are rewritten in 0.8.0 only where a site reads them
       (`docs/TOOLS.md`, `README.md`, `tools/site-layer-files.txt`, `tools/site-settings.md`,
       `tools/site-workflows/`, the comments in `tools/*.sh`, `compose.dev.yaml`, `.env.example`);
-      `SITE_DIR` stays, its example made generic.
+      `SITE_DIR` stays, its example made generic. **Part A done** (2026-11-30): #15 squash-merged
+      as `776c494`, tag `v0.8.0` (annotated); the tools' self-check 34 of 34, the component test
+      12 of 12, #15's check passed; also changed, with the user's yes: `docs/TOOLS.md`'s
+      component-check text for A1, its stale `starter.sh` sentence removed, the pointer to this
+      site's `template-notes.md` dropped, "canceled" in the tools' own `check.yml`. Not yet run:
+      the browser spec and scenario check under their new names (first in part B). Checked by
+      Claude against the repository: tag, merge, `CHANGELOG.md`'s 0.8.0 entry, the guard in
+      `bin/dev-site` and `bin/test`, no citation left in the agreed files.
     - **Tools 0.8.1, after part C and before 2.5** (the user, 2026-11-30): (1) the remaining plan
       citations (about 260 lines in all, most in `bin/` and `tests/`); where a comment already
       says its reason the citation is dropped, and this plan is read only where the citation is
