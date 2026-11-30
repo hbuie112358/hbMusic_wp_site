@@ -139,8 +139,9 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   (2026-11-28 and 11-30, its step entry): the starter's guides, **0.2.0** (#1, `4e4fdb5`, tag
   `v0.2.0`); this site's copy, #131 (`d55e0b2`), deployed by the user to staging and live; the
   handbook's chapter 7, H104 and chapter 9's step 5, approved by the user and pushed (handbook
-  `4ca31d4` to `aa8deb2`). **So 2.4 is done.** **Next: 2.5,** the DTS website, starting with
-  the user's decision on the handbook's scope: its `README.md` (Scope) says it does not cover
+  `4ca31d4` to `aa8deb2`). **Next: 2.4e,** the starter read as a whole before any site is
+  created from it (the user, 2026-11-30; its step entry), in a fresh session; **then 2.5,** the
+  DTS website. First at 2.4e's session start: the user's decision on the handbook's scope: its `README.md` (Scope) says it does not cover
   "the DTS company website", written when that site was the Hugo shell (`DECISIONS.md`, H4);
   the site 2.5 builds is DTS's website on WordPress. **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
@@ -204,7 +205,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `docs/GITHUB_SETTINGS.md` says every new site sets the settings in `STARTING_A_SITE.md`, and
   its commands start from `direct-technical-solutions/<name>`, neither true of this site (its
   copy is kept identical; the commands work with `REPO` set to this repository).
-- **Then:** 2.5 (stage 2's last step). The rest of 2.3 (the
+- **Then:** 2.4e, then 2.5 (stage 2's last step). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
@@ -1442,7 +1443,37 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       H104." on H29 (its "thin starter" now a full site). Five handbook commits, `4ca31d4` to
       `aa8deb2`, pushed to the handbook's `main`. The temporary proposal file deleted.
     - Still to do in the starter, kept for 2.5: `docs/ROUTINES.md` still tells some of the first
-      site's history (Brevo's setup, Wordfence 9.1.1, dates of the user's choices).
+      site's history (Brevo's setup, Wordfence 9.1.1, dates of the user's choices). (Moved into
+      2.4e, part 6.)
+  - [ ] **2.4e** the starter read as a whole, before any site is created from it (the user,
+    2026-11-30). **Why:** every review so far read one change; the starter, assembled from this
+    site over many steps, has never been read top to bottom as where a new site starts. A site
+    made from a template keeps no link to it (T29), so whatever is wrong in it is copied into each
+    new site and then carried by hand; before the first copy, a fix is one starter pull request.
+    About 70 files, 6,200 lines (`composer.lock` and `LICENSE` included; the downloaded plugins
+    not counted), read in full. **Done from this project** (the user, 2026-11-30): the review
+    needs this site's names and history to find leftovers, and the plan and time stay here;
+    reading `~/dev/dts-site-starter` changes nothing. The fixes, once decided: here if few (each
+    edit outside the project with the user's yes), in the starter's own VS Code window if many.
+    **Not its job:** what only building the second site shows (H29, 2.5's gap list), the neutral
+    look's appearance (each site replaces it), polishing shared code 2.5 may change.
+    **Parts:** (1) leftovers of this site: names, history, dates, reasons only it has; (2) the
+    guides and `README.md` against what the files do; (3) the shared PHP, JavaScript and CSS
+    against the standards, as a whole: duplication, naming, comments, settings in code; (4) the
+    site-layer split: a new site's whole look changed by its site-layer files alone
+    (`tools/site-layer-files.txt`), no shared file edited; (5) the security read
+    (`~/.claude/AI_SECURITY.md`, sections 3-5): hidden characters, packed code, escaping,
+    the workflows' permissions, personal data or secrets in the files and the history; (6) the
+    known loose ends: `docs/ROUTINES.md`'s history, "worth raising" (9) to (11) where they touch
+    the starter. **Reviewer roles** (proposed 2026-11-30, confirmed by the user at the session's
+    start): a WordPress expert, a software design expert, a security reviewer, an accessibility
+    and front-end expert, a build and release expert, and a newcomer developer reading cold.
+    **How they run** (the user, 2026-11-30): the newcomer as a separate helper, given nothing but
+    the starter, since knowing nothing is its use; the other five as Claude's own passes, with
+    the plan's decisions at hand to tell a deliberate choice from a mistake; one findings list,
+    each finding checked before it is reported. **Output:** findings, each with a
+    recommendation, nothing changed before the user's decisions; the fixes released as a starter
+    version, copied here (T29); 2.5 creates the DTS website from that release.
 
   What 2.4 holds (from the plan's review, 2026-11-21):
   - a developer guide: how to run the site's tools, what each does, how a change goes from the
