@@ -4,9 +4,9 @@
 # once recorded here: docs/session-history.md, which resume does not read.
 project: hbMusic_wp_site
 project_state_version: 1
-timestamp: 2026-11-30T14:30:00-05:00
+timestamp: 2026-11-30T17:30:00-05:00
 current_branch: docs/finish-2.4d
-last_commit: 6589f00
+last_commit: 3cb0308
 working_mode: rolling-wave
 active_plan: docs/planning/template-plan.md
 
@@ -21,23 +21,38 @@ last_work: >
   The fixes' brief written into the plan's 2.4e entry (7de93e4, 6589f00): part A tools 0.8.0
   (A1-A3), part B starter 0.3.0 (B0-B13), part C this site; with how the fix sessions work, the
   report each gives the user, and the user's six steps with the line to type in each window.
+  Then, the same day, parts A and B ran in their own windows, this session answering their
+  questions (pasted by the user) and recording each decision in the 2.4e entry: part A, tools
+  v0.8.0 (#15, 776c494); part B, starter v0.3.0 (#2, 3840c60). Both reports checked against the
+  repositories and recorded in the 2.4e entry ("Part A done", "Part B done", with part C's list).
+  New in the plan: tools 0.8.1's five items (remaining citations, sites without a contact form,
+  the old-name guard removed, the tools' docs/TOOLS.md rewritten, a first deploy's message) and
+  the SITE_DIR decision in 2.5's entry; the rule "no pause in a fix session".
 
 next_action: >
-  Waiting for parts A and B, done by the user in their own windows (the brief's table, steps 1-4):
-  tools 0.8.0 in ~/dev/dts-site-tools, then starter 0.3.0 in ~/dev/dts-site-starter. On resume,
-  ask the user for both sessions' reports (if not pasted yet) and check each against git (tags,
-  commits, changelogs). Then part C (the brief's step 6): the reports recorded in the plan's 2.4e
-  entry; this site's tools raised to 0.8.0 (bin/tools-pin), its config/booking-form* files and
-  test page shortcode renamed as A2 says, the shared theme files copied from starter 0.3.0 (T29),
-  docs/ROUTINES.md and the SITE_SPECIFIC_ROUTINES.md heading as B8 and B11; bin/check and the
-  tests of the parts changed; a pull request (this branch's plan commits go with it or before
-  it); the user deploys. Then 2.5.
+  Part C (the plan's 2.4e entry, "Part B done", "For part C"). First, with the user's yes: stop
+  the starter's dev site (docker compose -p dts-starter-dev stop; data kept; it holds ports 10102
+  and 10103). Then on a new branch from this one (or this branch, docs and code together, the
+  user's choice): this site's tools raised to 0.8.0 (composer.json, lock, bin/tools-pin); its
+  config/booking-form.txt, booking-form-mail.json, booking-form-messages.json renamed to
+  config/contact-form*, and tests/dev-content/hire-acoustic-guitarist.html's shortcode title to
+  "Contact form"; the listed shared theme files copied from starter v0.3.0 into
+  themes/hbmusic-child/ (T29: the site layer and includes/site-text.php stay this site's); this
+  site's style.css Version raised (0.2.2 to 0.2.3, a pattern changed); docs/ROUTINES.md's changes
+  copied and docs/SITE_SPECIFIC_ROUTINES.md's heading "Booking form" renamed "Contact form" (its
+  content stays this site's, E3's password notes included); docs/DEVELOPER_GUIDE.md copied from
+  0.3.0 with the project's CLAUDE.md saying "starter 0.3.0" for it; docs/ENVIRONMENTS.md line 21's
+  spec name to contact-form.spec.ts; this site's own "booking" wording stays; bin/dev-site, bin/check and the
+  tests of the parts changed (the whole theme's shared code changed: the full bin/test is the
+  safer run); review gate; the user's commit and push; the user deploys to staging and live.
+  Only one session runs Composer or bin/ at a time (GitHub's anonymous allowance). When part C's
+  tests pass, the user closes the idle tools and starter sessions. Then tools 0.8.1, then 2.5.
 
 verification:
   wordpress_version: 7.1.5 on live and staging, 7.1.4 on the dev site (to raise; 2026-11-23)
   checks: "On d55e0b2 (main): bin/check 30 of 30 before the push; #131's check / check and check / dev-site passed. The starter on 4e4fdb5: bin/check 30 of 30; its #1 passed both checks."
-  tools: "dts-site-tools main 2df05aa, tag v0.7.0, clean, no other branches (checked 2026-11-30, before part A). This site and the starter require 0.7.0."
-  starter: "dts-site-starter main 4e4fdb5 (tag v0.2.0), clean (checked 2026-11-30, before part B); public, a template; main requires check / check and check / dev-site; tag ruleset 'release tags never move'. Its theme Version 0.1.1."
+  tools: "dts-site-tools main 776c494, tag v0.8.0 (annotated), clean (checked 2026-11-30 after part A); two Dependabot branches of its own waiting (T9). The starter requires 0.8.0; this site still 0.7.0 until part C."
+  starter: "dts-site-starter main 3840c60 (tag v0.3.0, annotated), clean, no other branches (checked 2026-11-30 after part B); public, a template; main requires check / check and check / dev-site; tag ruleset 'release tags never move'. Its theme Version 0.2.0; functions.php 64 lines, nine new includes/ files."
   handbook: "~/dev/dts-handbook main 18752c6, even with GitHub, clean (H105 added 2026-11-30)."
   repositories_public: "dts-site-tools, dts-site-hardening, dts-editing-help, dts-site-starter all public (checked 2026-11-30)"
   site_packages: "dts/song-list v0.2.1 (6e050c1), dts/editing-help v0.1.1 (da3f399), dts/site-hardening v0.4.0 (9d59a9b); the starter's own list the same without Song List"
@@ -45,11 +60,11 @@ verification:
   branch_protection: "main requires check / check and check / dev-site (GitHub Actions), strict"
   merge_settings: "this repository, dts-site-tools, dts-site-starter and the three plugin repositories allow squash merges only; GitHub deletes the head branch after a merge"
   deployed: "staging and live both run d55e0b2 (deployed by the user 2026-11-30), theme Version 0.2.2. Video pictures in dts-theme-video-pictures on live (4) and on staging. The old hbmusic-video-pictures still on live."
-  local_dev_sites: "this site's dev site (hbmusic-dev) as left 2026-11-28; the starter's (dts-starter-dev) stopped; both use port 10102, one at a time (part B's session will start the starter's)"
+  local_dev_sites: "this site's dev site (hbmusic-dev) stopped by part B's session with the user's yes (data kept); the starter's (dts-starter-dev) running on 10102 and 10103, to stop before part C"
   screenshots_baseline: "screenshots/baseline/ (ignored by git): taken 2026-11-27 before the rename, from cd8e6b6's theme"
   env: ".env's COMPOSE_FILE is vendor/dts/site-tools/compose.dev.yaml:compose.site.yaml"
   github_rate_limit: "Composer's GitHub downloads run unauthenticated (60 requests an hour)"
-  repin_command: "In docs/DEVELOPER_GUIDE.md (Updates, 'A pin can be raised by hand'); for site-packages/ the command is added in part B (B4)"
+  repin_command: "In docs/DEVELOPER_GUIDE.md (Updates, 'A pin can be raised by hand'); the starter's 0.3.0 copy adds the site-packages/ command (B4), which this site gets in part C"
   hosts_db_access: "staging's and live's databases are read in hPanel's phpMyAdmin (the SSH keys only copy files); both use table prefix wp_"
   rootless_docker: "Docker runs rootless here: a container's root is the user, so Composer runs without -u"
   git_runner_watch: "the git-runner's 'gh pr checks --watch' needs the Bash tool's timeout set to 600000 ms"
@@ -57,14 +72,14 @@ verification:
 uncommitted_changes:
   - file: branches (this repository)
     why: >
-      docs/finish-2.4d, local, not pushed: seven commits on d55e0b2 (main, even with origin/main):
-      dff62e3, c32917b, 21bb64a, 2bb8591, 0628eda, 7de93e4, 6589f00, plus this pause's commit;
+      docs/finish-2.4d, local, not pushed: 14 commits on d55e0b2 (main, even with origin/main),
+      all documentation (plan and pause state), the last 3cb0308, plus this pause's commit;
       reaches main with the next pull request (part C's, or before it). Also local and not on the
       remote: chore/pause-after-2.4c (1a48e23; its state squashed into #131) and
       chore/pause-after-2.4d-2 (dff62e3, contained in docs/finish-2.4d); both safe to delete, left
       for the user's yes.
   - file: ~/dev/dts-site-tools, ~/dev/dts-site-starter, ~/dev/dts-handbook
-    why: Each on main, clean (tools 2df05aa, starter 4e4fdb5, handbook 18752c6 pushed); parts A and B will change the first two in their own sessions.
+    why: Each on main, clean, pushed (tools 776c494 v0.8.0, starter 3840c60 v0.3.0, handbook 18752c6). The tools and starter sessions are left open and idle until part C's tests pass, in case a shared-file fix is needed.
   - file: data/ (not versioned)
     why: Unchanged; its off-computer backup is still behind from the 2026-11-22 and 2026-11-23 records (D27).
   - file: ~/.claude (the user commits it on the host)
@@ -79,8 +94,10 @@ uncommitted_changes:
 
 pending_decisions:
   - >
-    Parts A and B, the user's to run (the plan's 2.4e brief, the table of steps): each session asks
-    the user before every commit and push, and may ask whether SITE_DIR stays (A3).
+    None blocking part C. Later, recorded in the plan: tools 0.8.1 (five items, after part C and
+    before 2.5); SITE_DIR kept or removed (2.5); GitHub's anonymous allowance (60 an hour, shared
+    by every Composer and bin/ run on this computer, ran out twice in part B): a token for local
+    runs, to decide with the "unauthenticated downloads" item.
   - >
     For the user, when convenient: turn off SonarQube's php:S101 and php:S116 in the VS Code user
     settings (the plan's Current position has the lines). Later, when the user chooses: move the
@@ -97,8 +114,8 @@ pending_decisions:
     The plan's "worth raising": (3) updating the tools while the dev site runs empties its dev-only
     plugins; (4) Site Hardening's composer.json description; (5) bin/screenshots does not wait for
     web fonts; (7) a pattern change without a theme Version raise passes every check (LOW); (8) the
-    tools' self-check trusts a COMPOSER_RUNTIME_BIN_DIR set in the shell (LOW). (9) and (10) are in
-    part A (A3); (11) needs no fix (2.4e).
+    tools' self-check trusts a COMPOSER_RUNTIME_BIN_DIR set in the shell (LOW). (9) and (10) done
+    in tools 0.8.0; (11) needs no fix (2.4e).
   - >
     2.4e's "later" items, in the plan's 2.4e entry: the host setup (2.5's gap list), a private
     repository's GitHub settings (the first private site), form.css's fixed sizes (2.5 if needed).
@@ -172,12 +189,15 @@ reference_documents: |
 
 resume_instructions: |
   1. Run the resume checkpoint (the global CLAUDE.md), with the drift check in this repository
-     (branch docs/finish-2.4d) and the state of ~/dev/dts-site-tools and ~/dev/dts-site-starter
-     (expected: tags v0.8.0 and v0.3.0 if parts A and B are done; otherwise say which is not).
+     (branch docs/finish-2.4d) and the state of ~/dev/dts-site-tools (expected main 776c494, tag
+     v0.8.0) and ~/dev/dts-site-starter (expected main 3840c60, tag v0.3.0).
   2. working_mode is rolling-wave: read the template plan's Current position and the 2.4e entry
-     (the fixes' brief, part C), T29 and T32.
-  3. Ask the user for the part A and part B reports, check them against git, record them in the
-     2.4e entry, then start part C as the brief says.
+     (the brief's part C, "Part A done", "Part B done" with "For part C"), T29 and T32.
+  3. Both reports are already recorded; start part C as next_action says, beginning with the
+     user's yes to stop the starter's dev site, and asking: a new branch for part C or this one;
+     whether to run with a GitHub token (the anonymous allowance); whether bin/screenshots compare
+     is wanted (the CSS changes are comments only). The theme Version 0.2.3 is this site's own
+     patch raise (each site numbers its own).
      Open every reply with the step being worked on; give the user's steps in one When/Who/What
      table in their real order; word details plainly; end with one clear question.
   4. This pause's commit is on docs/finish-2.4d; it reaches main with the next pull request.

@@ -141,8 +141,8 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   handbook's chapter 7, H104 and chapter 9's step 5, approved by the user and pushed (handbook
   `4ca31d4` to `aa8deb2`). **Next: 2.4e,** the starter read as a whole before any site is
   created from it (the user, 2026-11-30; its step entry). **Its findings decided 2026-11-30; the
-  fixes' brief is in its entry: part A the tools 0.8.0, part B the starter 0.3.0, part C this
-  site.** **Then 2.5,** the
+  fixes' brief is in its entry: part A the tools 0.8.0 (done, `776c494`), part B the starter 0.3.0
+  (done, `3840c60`), part C this site (next: its entry's "For part C"); then tools 0.8.1.** **Then 2.5,** the
   DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
@@ -205,7 +205,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `docs/GITHUB_SETTINGS.md` says every new site sets the settings in `STARTING_A_SITE.md`, and
   its commands start from `direct-technical-solutions/<name>`, neither true of this site (its
   copy is kept identical; the commands work with `REPO` set to this repository).
-- **Then:** 2.4e, then 2.5 (stage 2's last step). The rest of 2.3 (the
+- **Then:** 2.4e's part C, tools 0.8.1, then 2.5 (stage 2's last step). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
@@ -1697,7 +1697,13 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       `docs/ROUTINES.md` (line 47, B8's four places, the rewrapped "No alert and no email"
       paragraph, B11's "Contact form test"); by hand: this site's `style.css` `Version` and its
       `docs/SITE_SPECIFIC_ROUTINES.md` heading "Contact form". The starter's dev site is stopped
-      before this site's is rebuilt.
+      before this site's is rebuilt. Added by the cold-resume check (2026-11-30): also copied,
+      `docs/DEVELOPER_GUIDE.md` (changed in 0.3.0 by B3 and B4; this site keeps it unchanged), with
+      the project's `CLAUDE.md` saying "starter 0.3.0" for it (`GITHUB_SETTINGS.md` did not
+      change); by hand, `docs/ENVIRONMENTS.md` line 21's `booking-form.spec.ts` becomes
+      `contact-form.spec.ts` (`docs/SITE_CHECKLIST.md`'s mention is a dated record and stays).
+      This site's own "booking" wording (its form books gigs: `site-facts.json`'s reasons, the
+      form's mail body, the records) stays; only the shared code's and the tools' names change.
     - **Later, each in its named step:** item 13, the setup at the host (FluentSMTP and Wordfence
       on the server, Turnstile keys, Brevo, Pushover, the form typed in by hand, two-factor),
       written while doing it for the DTS website: 2.5's gap list; item 14, the GitHub settings of
