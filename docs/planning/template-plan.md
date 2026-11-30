@@ -1499,6 +1499,12 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       done differently from this brief, and why; problems found but not fixed; the checks and
       tests as run, with their counts (skipped ones named). Then it tells the user the next step
       from the table below, with the exact line to type.
+      **No pause in a fix session** (the user, 2026-11-30): the tools and the starter are shared
+      repositories whose history holds releases, not session notes (the tools' `.gitignore` leaves
+      `resume-state.yaml` out). To stop partway, the session gives the user a progress report
+      instead (what is committed on its branch, what is not, what comes next), which the user
+      pastes into this project's session to be recorded here. A new session then continues with:
+      `Read the 2.4e brief in ~/dev/hbMusic_wp_site/docs/planning/template-plan.md (I'm asking you to read it) and continue Part <A or B> on its branch: read its commits and CHANGELOG.md's [Unreleased] entry first.`
       **The user's steps, in order:**
 
       | # | When | Who | What |
