@@ -4,9 +4,9 @@
 # once recorded here: docs/session-history.md, which resume does not read.
 project: hbMusic_wp_site
 project_state_version: 1
-timestamp: 2026-11-30T17:30:00-05:00
+timestamp: 2026-11-30T11:35:00-05:00
 current_branch: docs/finish-2.4d
-last_commit: 3cb0308
+last_commit: f2279dc
 working_mode: rolling-wave
 active_plan: docs/planning/template-plan.md
 
@@ -27,7 +27,10 @@ last_work: >
   repositories and recorded in the 2.4e entry ("Part A done", "Part B done", with part C's list).
   New in the plan: tools 0.8.1's five items (remaining citations, sites without a contact form,
   the old-name guard removed, the tools' docs/TOOLS.md rewritten, a first deploy's message) and
-  the SITE_DIR decision in 2.5's entry; the rule "no pause in a fix session".
+  the SITE_DIR decision in 2.5's entry; the rule "no pause in a fix session". A cold-resume check
+  by a fresh helper read the files; its findings were fixed before the pause commit f2279dc.
+  After a brief resume, the user's time correction for the day (+128 minutes, the time spent with
+  the tools and starter sessions, no breaks) was added to this project's time-corrections.csv.
 
 next_action: >
   Part C (the plan's 2.4e entry, "Part B done", "For part C"). First, with the user's yes: stop
