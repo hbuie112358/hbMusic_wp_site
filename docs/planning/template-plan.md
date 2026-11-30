@@ -140,10 +140,10 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `v0.2.0`); this site's copy, #131 (`d55e0b2`), deployed by the user to staging and live; the
   handbook's chapter 7, H104 and chapter 9's step 5, approved by the user and pushed (handbook
   `4ca31d4` to `aa8deb2`). **Next: 2.4e,** the starter read as a whole before any site is
-  created from it (the user, 2026-11-30; its step entry), in a fresh session; **then 2.5,** the
-  DTS website. First at 2.4e's session start: the user's decision on the handbook's scope: its `README.md` (Scope) says it does not cover
-  "the DTS company website", written when that site was the Hugo shell (`DECISIONS.md`, H4);
-  the site 2.5 builds is DTS's website on WordPress. **The user, about 2026-12-04:** delete
+  created from it (the user, 2026-11-30; its step entry). **Its findings decided 2026-11-30; the
+  fixes' brief is in its entry: part A the tools 0.8.0, part B the starter 0.3.0, part C this
+  site.** **Then 2.5,** the
+  DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
   (the global `WORKING_STYLE.md`, the user, 2026-11-26).
@@ -210,8 +210,8 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
   user's choice; 9u is done at the first break in this plan's work that suits the user.
-- **Open decisions waiting on the user:** the handbook's scope for the DTS website, before 2.5
-  (above). (The handbook's wording for T5 and T6 was settled at 2.4d-3, H104.) (The new site's repository is public for now; private is reconsidered later,
+- **Open decisions waiting on the user:** none for 2.4e (the handbook's scope for the DTS
+  website was decided 2026-11-30, H105). (The handbook's wording for T5 and T6 was settled at 2.4d-3, H104.) (The new site's repository is public for now; private is reconsidered later,
   after checking what GitHub's free plan allows private repositories, the user, 2026-11-24. Tools updates
   do not merge themselves: decided 2026-11-21, T9.)
 - **Waiting on the user:** Dependabot's #56 (`@stylistic/stylelint-plugin` 6.0.0 to 6.0.1, the CSS
@@ -1476,6 +1476,146 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
     later, in a named step (2.5, a tools release); or no fix, with why; nothing changed before
     the user's decisions; the fixes released as a starter
     version, copied here (T29); 2.5 creates the DTS website from that release.
+    - **Read 2026-11-30.** First the handbook's scope: H105 (the DTS company website covered once
+      on WordPress), "Narrowed by H105." on H4, `README.md`'s Scope; handbook `18752c6`, pushed.
+      Then the newcomer helper and Claude's five passes; one findings list, each checked against
+      the files, the tools (v0.7.0) or the handbook. The user accepted every recommendation and
+      added item 18 (the `functions.php` split, 2026-11-30: "the things you find wrong, I want
+      fixed"). The security read (part 5) found nothing: no hidden characters, no packed code,
+      every network address explained, the lock files downloading only from GitHub and
+      WordPress.org, the workflows at least privilege, the history holding only the noreply
+      identity and no secrets.
+    - **The fixes' brief.** Written for the sessions that make the fixes, each opened in that
+      repository's own folder, which know nothing of this review: everything they need is here.
+      Line numbers are those of starter `4e4fdb5` and tools `2df05aa`. Nothing outside this list
+      is changed; a new problem found on the way is reported to the user, not fixed. Each commit
+      and each push waits for the user's yes; the review gate runs before each commit.
+      **Part A, tools release 0.8.0** (in `~/dev/dts-site-tools`, first, since the starter needs
+      it):
+      - A1 (for item 18): `tools/theme-components.sh` reads the component lists and stylesheet
+        names only from `functions.php` and `includes/video-facade.php` (its lines 17-29), so
+        moving theme code into other `includes/` files would fail `bin/check`. It reads
+        `functions.php` and every `includes/*.php` instead; the constant
+        `<PREFIX>_COMPONENT_STYLES` may stay in `functions.php`. Its test is shown to fail on a
+        planted fault first. The tools must not depend on how one theme arranges its files.
+      - A2 (item 16): the contact form's names. `bin/dev-site` creates the form titled "Booking
+        form" (its line 271) from `config/booking-form.txt`, `booking-form-mail.json` and
+        `booking-form-messages.json`; the shared tests and the scenario check
+        `tests/scenario/generic/dev-booking-form-settings.sh` use the same names. Renamed to
+        "Contact form" and `config/contact-form*.{txt,json}`, test and file names with them.
+        Breaking for sites (they rename their three config files and the shortcode's title in
+        their test page), hence 0.8.0 with a `CHANGELOG.md` entry saying so.
+      - A3 ("worth raising" (9), (10)): `SITE_DIR=starter` and `starter/` as the example in
+        `docs/TOOLS.md`, `tools/site-packages.sh`, `tools/site-settings.sh` reworded (whether
+        `SITE_DIR` stays at all: proposed to the user); `tools/site-settings.md`'s `slug` entry
+        (the PHP constants are `DTSTHEME_`, not named after the slug); `README.md`'s example pin
+        `0.3.0` made the current release; "cancelled" in `tools/site-workflows/check.yml` to
+        "canceled"; the comments citing "template plan T25" (and any other citation of this
+        site's plan, found with `grep -rn 'template plan\|plan T[0-9]\|plan D[0-9]'`) say their
+        reason in plain words instead.
+      - Done when: the self-check passes, the pull request's checks pass, merged, tag `v0.8.0`.
+      **Part B, starter release 0.3.0** (in `~/dev/dts-site-starter`, after part A):
+      - B0: the tools raised to 0.8.0 (`composer.json`, lock, `bin/tools-pin` for the three
+        workflows, so `check.yml` says "canceled"); the config files and the Contact page's
+        shortcode renamed as A2 says.
+      - B1 (HIGH): `docs/STARTING_A_SITE.md` step 7 (lines 134-145) always says `bin/deploy
+        staging` then `live`; for a site replacing one already live, `docs/FIRST_CONTENT.md`
+        (lines 16-19, 60-61, 94-103) keeps the old site live and builds the new one on a preview
+        set up as `deploy.staging`, so following step 7 would copy the new theme and plugins onto
+        the old live site. Step 7 splits into FIRST_CONTENT's two cases; a replacement site adds
+        its `deploy.live` section only at launch. Also FIRST_CONTENT's step 4.4 (`bin/deploy
+        live` straight away) is refused when the site has a staging section (`bin/deploy`'s
+        `require_staging_runs_commit`): it says staging first where there is one.
+      - B2 (HIGH): STARTING step 6's last bullet ("Build the real content", line 132) needs the
+        host, created only in step 7: the content moves after step 7, in the handbook's chapter 7
+        order (dev site, then the host and the content there).
+      - B3: the tools' install command is reachable only as "the command in the tools'
+        `README.md`" (STARTING line 75, `docs/DEVELOPER_GUIDE.md` lines 49-50 and 131-134, the
+        project's `CLAUDE.md` lines 41-42): each gets a link to the tools' `README.md` at the
+        pinned tag on GitHub (public), not a copy of the command (the user, 2026-11-24: the
+        guides point, they do not repeat).
+      - B4: DEVELOPER_GUIDE's "A pin can be raised by hand" (lines 131-134) fits only the
+        top-level `composer.json`; a plugin in `site-packages/` needs Composer run in that
+        folder, as `bin/dev-site`'s `in_site_packages` does (its lines 213-221): that command
+        added, with `composer update <package>` and the lock writable.
+      - B5: STARTING step 2 (line 56) renames `name` in `composer.json` and
+        `site-packages/composer.json`; that probably makes both lock files out of date, which
+        `bin/check`'s Composer validation fails (tools `bin/check` lines 334, 336). First
+        confirmed or ruled out on a throwaway copy outside the repository. Then: both files get
+        neutral names that never need renaming (such as `dts/site` and `dts/site-packages`),
+        `site-packages/composer.json`'s `description` no longer says "starter", the rename row
+        goes, and the locks are refreshed once here. `phpcs.xml.dist`'s ruleset name
+        `dts-starter` made neutral the same way.
+      - B6: `tests/dev-content/home.html` names the theme folder in the hero picture's address
+        (`/wp-content/themes/dts-starter/...`); renaming the folder (STARTING step 2) breaks the
+        picture silently (no shared test checks content pictures). The file joins step 2's
+        rename table.
+      - B7: the first site's look and pages in the shared theme's comments, where they contradict
+        the starter (blue on white): "green" in `site-carousel.css` 38, 89-90,
+        `video-facade.css` 71, `site-cta.css` 21, `buttons.css` 10; "black" and dark in
+        `site-hero.css` 12-14 and 57-58, `texture.css` 3, `site-carousel.css` 37 ("dark page",
+        "dark track") and `site-header.css` 5 if it says dark (each checked against the actual
+        value: the video plate and carousel discs are dark by design and stay); "Rock" and
+        "Country" in `functions.php` 200-201 and the pattern's description
+        (`patterns/video-carousel.php` 7, shown to editors: a neutral example); the first site's
+        Home and Music pages in `includes/video-facade.php` 7-9 (the measurements kept, without
+        the pages' names); "music keeps playing" in `assets/js/video-pause.js` 7. The theme
+        `Version` raised (a pattern changed). The dated "found …" notes stay: they date a
+        WordPress or browser behavior.
+      - B8: `docs/ROUTINES.md`'s first-site stories: line 119 (Wordfence 9.1.1), 187-188 ("the
+        user, 2026-11-15"), 189-191 (the call-to-action panel on staging), 209-210 ("found by the
+        user, empty, 2026-11-17"): each reason kept, the story dropped. This site's copy takes the
+        same change.
+      - B9: "replace `theme.json`" (STARTING step 6, lines 107-111; `README.md` line 49): it also
+        holds the page templates, the template parts and the 57 tokens the shared stylesheets
+        read; the wording says to change its values and keep those.
+      - B10: `assets/images/`: `README.md` 41-47 makes `grain.png` shared and only the logo the
+        site's; STARTING line 114 and the project's `CLAUDE.md` 49-50 say every picture there is
+        the site's own. One wording: the logo and the site's own pictures are the site's;
+        `grain.png` is shared.
+      - B11: "booking form" in the starter's own files: `functions.php`'s
+        `dtstheme_page_has_booking_form()` (lines 125-353; nothing in the tools calls it) renamed
+        `dtstheme_page_has_contact_form()`, with its comments; `class-dtstheme-site-facts.php`
+        264; `form.css` 2; `ROUTINES.md`'s "Booking test" (93-95) and
+        `SITE_SPECIFIC_ROUTINES.md`'s heading "Booking form" (33), with its link, become "Contact
+        form".
+      - B12, small: STARTING line 36's example `v0.1.0 (commit cbac7c1)` becomes a placeholder;
+        STARTING line 67's search searches only `CLAUDE.md`, `docs/SITE_SPECIFIC_ROUTINES.md` and
+        `records/README.md` (it also found the guides' own sentences); the project's `CLAUDE.md`
+        103 says "if any" for `tests/dev-setup.sh` (`bin/check` runs it only when present) and
+        lists `bin/screenshots` and `bin/versions-check`; `phpstan.neon.dist` 12 "analysed" to
+        "analyzed"; `README.md`'s contrast table: 5.15 to 5.13, 7.63 to 7.60, 9.62 to 9.64
+        (recomputed with WCAG's formula; all still pass); `records/README.md` 3 defines "the
+        user" as the other files do, and "password notes" and "password manager" become one
+        term; `site-packages/composer.json`'s license `proprietary` to `GPL-2.0-or-later`.
+      - B13 (item 18): `functions.php` (670 lines) holds about eight unrelated jobs: the
+        stylesheets and scripts with their versions, the menu, the carousels' screen-reader
+        labels, the footer's privacy link, the contact form's loading and Turnstile, the
+        redirects and Yoast's organization data, the embed fixes, the editing guide's template
+        descriptions. Each job moves into its own file in `includes/`, as `video-facade.php`
+        already is; `functions.php` keeps the shared constants the tools read and the list of
+        what it loads. No behavior changes: the existing tests (carousels, menu, form, videos,
+        privacy link, redirects) are the proof, run in full.
+      - Done when: `bin/check` and the full `bin/test` pass locally, the pull request's two
+        checks pass, merged, `CHANGELOG.md`'s 0.3.0 entry names the files a site copies (the
+        shared theme files) and the ones it changes by hand, tag `v0.3.0`.
+      **Part C, this site** (here, after part B): the tools raised to 0.8.0, the config files
+      renamed, the shared theme files copied from 0.3.0 (T29), `docs/ROUTINES.md` and its heading
+      in `docs/SITE_SPECIFIC_ROUTINES.md` as B8 and B11, the checks and the tests of the parts
+      changed, a pull request, the user's deploy.
+    - **Later, each in its named step:** item 13, the setup at the host (FluentSMTP and Wordfence
+      on the server, Turnstile keys, Brevo, Pushover, the form typed in by hand, two-factor),
+      written while doing it for the DTS website: 2.5's gap list; item 14, the GitHub settings of
+      a private repository (secret scanning likely needs a paid plan there, not verified): the
+      first private site's repository, with the handbook's open item on free private
+      repositories; item 15, the form's sizes hard-coded in `form.css` (6, 12, 32 px): 2.5, if
+      the DTS website needs a different form.
+    - **No fix, with why:** the project's `CLAUDE.md` and the git-runner lean on the user's own
+      `~/.claude` (DTS's only developer today; revisited at a first handover or a second
+      developer); the carousel's arrow labels are fixed English in CSS (English sites); the
+      `.gitignore` line for `resume-state.yaml` (the session convention); "worth raising" (11)
+      (the starter's text is right for sites made from it); the Yoast "28.8" citation (the
+      version the code was read against).
 
   What 2.4 holds (from the plan's review, 2026-11-21):
   - a developer guide: how to run the site's tools, what each does, how a change goes from the
