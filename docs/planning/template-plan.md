@@ -1625,6 +1625,26 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       renamed, the shared theme files copied from 0.3.0 (T29), `docs/ROUTINES.md` and its heading
       in `docs/SITE_SPECIFIC_ROUTINES.md` as B8 and B11, the checks and the tests of the parts
       changed, a pull request, the user's deploy.
+    - **Part A, as it went** (the tools session's questions, answered by the user with Claude,
+      2026-11-30): A1 reads every PHP file under `includes/`, subfolders too, and counts any
+      `DTSTHEME_…_STYLESHEET` constant, so B13 may put a stylesheet's constant in any file there.
+      A2 renames the form to "Contact form" and `config/contact-form*`, and adds a guard: `bin/dev-site`
+      and `bin/test` refuse while a site still has a `config/booking-form*` file, naming the
+      renames. A3's plan citations are rewritten in 0.8.0 only where a site reads them
+      (`docs/TOOLS.md`, `README.md`, `tools/site-layer-files.txt`, `tools/site-settings.md`,
+      `tools/site-workflows/`, the comments in `tools/*.sh`, `compose.dev.yaml`, `.env.example`);
+      `SITE_DIR` stays, its example made generic.
+    - **Tools 0.8.1, after part C and before 2.5** (the user, 2026-11-30): (1) the remaining plan
+      citations (about 260 lines in all, most in `bin/` and `tests/`); where a comment already
+      says its reason the citation is dropped, and this plan is read only where the citation is
+      the only reason; `CHANGELOG.md` keeps its citations as history. (2) **A DTS site may have
+      no contact form** (the user, 2026-11-30; the handbook names Contact Form 7 as the forms
+      tool, chapter 3, and speaks of "pages with forms", chapter 12, 8.3, and `bin/dev-site`
+      already skips a missing form): first checked whether a form-less site passes `bin/test`
+      today; then `bin/test` leaves the form spec out, and mounts the form's messages file only,
+      when the site has no `config/contact-form.txt` (today the mount makes Docker create an
+      empty folder by that name), with a self-check test of a site without the form's files.
+      (3) The old-name guard removed, once this site's part C is merged.
     - **Later, each in its named step:** item 13, the setup at the host (FluentSMTP and Wordfence
       on the server, Turnstile keys, Brevo, Pushover, the form typed in by hand, two-factor),
       written while doing it for the DTS website: 2.5's gap list; item 14, the GitHub settings of
@@ -1672,6 +1692,10 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   the guides (a skill, a blank site plan in the starter, or nothing more); maybe none are
   needed. First real runs here: `GITHUB_SETTINGS.md`'s setting commands and push test, and
   `FIRST_CONTENT.md`'s way for a new address, if nothing is live at DTS's address yet.
+  Decided here (from 2.4e, the user, 2026-11-30): whether the tools' `SITE_DIR` stays (it let
+  this repository build the starter from a `starter/` folder; no site uses it since 2.4c; removing
+  it touches about 70 lines in 22 files, the dev-site guard and its tests). From 2.4e's later
+  items: the setup at the host, and `form.css`'s fixed sizes if the DTS website needs another form.
   The second site (the user, 2026-11-21): DTS's own website, a new WordPress build, the user's own
   site (no separate type; the user is its customer). The organization's `website` repository
   holds an earlier Hugo version that is only a shell; only its logo is kept. At this step: the
