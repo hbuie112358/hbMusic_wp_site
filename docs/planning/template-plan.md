@@ -143,7 +143,8 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   created from it (the user, 2026-11-30; its step entry). **Its findings decided 2026-11-30; the
   fixes' brief is in its entry: part A the tools 0.8.0 (done, `776c494`), part B the starter 0.3.0
   (done, `3840c60`), part C this site (done, #132, `d27c15b`, deployed to staging and live 2026-11-30); so 2.4e is
-  done. Next: tools 0.8.1 (its five items in the 2.4e entry).** **Then 2.5,** the
+  done. Next: tools 0.8.1, in its own session in `~/dev/dts-site-tools` (the user, 2026-11-30;
+  "Tools 0.8.1's brief" in the 2.4e entry), then this site repinned.** **Then 2.5,** the
   DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
@@ -1667,6 +1668,62 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       copy", since the page check needs the theme active and a copy activates nothing (found in
       part B, 2026-11-30); `bin/deploy` recognizes the first deploy (no note) and says what comes
       next: activate the theme and the plugins it named as new, then run it again.
+    - **Tools 0.8.1's brief** (the user, 2026-11-30: in its own session in `~/dev/dts-site-tools`,
+      as parts A and B). The session works as the fixes' brief above says ("How the session
+      works", "When its tag is pushed", "No pause in a fix session"), with tag `v0.8.1` in place
+      of part A's. Line numbers are those of tools `776c494` (`v0.8.0`). Order: items 1, 3, 2, 4,
+      5 (items 3 and 2 both change `bin/test`'s form lines, so the guard goes first).
+      - Item 1, the citations: `grep -rnE 'template plan|plan T[0-9]|plan D[0-9]|\(T[0-9]+\)|\bD[0-9]{2}\b|rebuild plan' --exclude-dir=.git --exclude-dir=vendor --exclude-dir=node_modules --exclude=CHANGELOG.md .`
+        found 173 lines (2026-11-30; the item's "about 260" was counted another way, not
+        checked); the session widens the search if it meets other forms. Each citation is dropped
+        where its comment already says the reason; where the citation is the only reason, the
+        session reads it in this plan (or `docs/planning/rebuild-plan.md` for a D number) and
+        writes it in plain words. `CHANGELOG.md` keeps its citations. Comments only, no behavior
+        change.
+      - Item 3, the old-name guard: `site_packages_old_form_files_problem` (`tools/site-packages.sh`
+        145-155), its calls (`bin/dev-site` 102; `bin/test`'s `refuse_old_form_files`, 76-84, and
+        its call at 191) and its self-check case (`tests/tools/check-tools.sh` 242, with the
+        example folder it names) removed. Every site on the tools has renamed (this site #132,
+        the starter `v0.3.0`).
+      - Item 2, a site without a contact form: `bin/test` always mounts
+        `config/contact-form-messages.json` (130) and sets `CONTACT_FORM_MESSAGES` (135), while
+        `bin/dev-site` already skips the form when `config/contact-form.txt` is missing. First,
+        a stand-in site without the three form files is run through `bin/test`, and what fails
+        is reported to the user before anything changes. Then, without `config/contact-form.txt`,
+        `bin/test` leaves out the mount, the variable, the shared form spec
+        (`tests/e2e/specs/dev/generic/contact-form.spec.ts`) and the scenario check
+        `dev-contact-form-settings.sh`, and says in its output that it left them out; how the
+        spec is left out is proposed to the user first. A self-check test of a site without the
+        form files, shown failing on a planted fault first.
+      - Item 4, `docs/TOOLS.md` (352 lines) rewritten to describe the tools for any site; the
+        site details the item lists go. Before a site detail goes, the session checks whether
+        this site's `CLAUDE.md` or documents hold it, and lists in its report any they do not
+        (Claude adds them here at the repin).
+      - Item 5, a first deploy's message: `check_after_copy` (`bin/deploy` 873-885) prints
+        "FAILED after the copy" for any failing page check, and a first deploy (no note on the
+        server, `PREVIOUS_COMMIT` empty) always fails it, since a copy activates no theme. On a
+        first deploy the message says this is expected and names what comes next: activate the
+        theme and each plugin `report_new_folders` named, then run `bin/deploy <place>` again.
+        Checked, not assumed: that the second run, with nothing to copy, still runs the page
+        check. Proposed to the user: whether a first deploy still ends with a failing exit
+        status (Claude's recommendation: yes, since the place is not yet checked). A deploy
+        scenario for the first-deploy message, shown failing first.
+      - Done when: the self-check passes, `CHANGELOG.md` has a 0.8.1 entry (a patch: no new
+        `site.json` field, nothing a site renames), the pull request's check passes, merged,
+        tag `v0.8.1`.
+      - Then, in this project (Claude): the report checked against git and recorded here; this
+        site repinned to 0.8.1 (`composer.json`, lock, `bin/tools-pin`); `bin/check` and the
+        tests items 2 and 5 touch; a pull request. No deploy: the tools never reach the site.
+        The starter keeps 0.8.0 until its next change (to confirm with the user then).
+
+      | # | When | Who | What |
+      |---|---|---|---|
+      | 1 | First | The user | Opens `~/dev/dts-site-tools` in its own window (a new session) and types the line below. |
+      | 2 | During | The user and that session | Items 1, 3, 2, 4, 5, to tag `v0.8.1`; the user keeps its report. |
+      | 3 | After `v0.8.1` | The user | In `~/dev/hbMusic_wp_site`: pastes the report (after `resume` if this session was cleared). |
+      | 4 | Then | Claude, in this project | The report checked and recorded, the repin, its checks, a pull request. |
+
+      The line: `Read the tools 0.8.1 brief in ~/dev/hbMusic_wp_site/docs/planning/template-plan.md (I'm asking you to read it) and do it.`
     - **Part B, decisions on the way** (the user, 2026-11-30): a replacement site's temporary
       preview is set up in `site.json` as `deploy.live`, behind its password, and at launch
       `deploy.live` is switched to the real live server (the tools require `deploy.live`
