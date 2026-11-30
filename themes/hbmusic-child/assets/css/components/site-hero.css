@@ -11,7 +11,7 @@
  *
  * The band is a stage: a soft, warm light falls where the picture stands (on phones the picture
  * sits below the text, so the light moves with it), under a fine grain (texture.css) that keeps
- * the black from looking flat.
+ * the plain background from looking flat.
  */
 .wp-block-group.site-hero {
 	--site-stage-light-position: 72% 75%;
@@ -54,11 +54,11 @@
 /*
  * A block element without a gap below, so the picture's bottom is the column's bottom. The picture
  * is a cut-out with a transparent background, so the band's light and grain show around the
- * figure and never on it. (Blending a picture with a black background was tried first: the light
- * also brightened the dark parts of the figure, making dark clothing glow.) Its bottom
- * fades out quickly: the figure is cropped there and, centered beside the text, no longer stands on
- * the panel's edge, so a short fade softens the crop line (a long fade was too
- * gradual). The fade's length is a theme.json token.
+ * figure and never on it. (Blending a picture with a solid background was tried first: the light
+ * also brightened the figure's own dark parts.) Its bottom fades out quickly: the figure is
+ * cropped there and, centered beside the text, no longer stands on the panel's edge, so a
+ * short fade softens the crop line (a long fade was too gradual). The fade's length is a
+ * theme.json token.
  */
 .site-hero__photo img {
 	display: block;

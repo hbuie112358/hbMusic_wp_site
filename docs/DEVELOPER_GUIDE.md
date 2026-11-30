@@ -46,8 +46,9 @@ project's `CLAUDE.md` ("Terms") defines all three.
 
 1. Install Docker, `jq`, `git` and `gh`. Deploying also needs `rsync`, `ssh`, `curl` and `flock`.
 2. Clone the repository.
-3. Install the tools with the command in the tools' `README.md`. It is on `dts-site-tools`'s page
-   on GitHub, and in `vendor/dts/site-tools/README.md` once installed.
+3. Install the tools with the command in the
+   [tools' `README.md`](https://github.com/direct-technical-solutions/dts-site-tools#using-them-in-a-site).
+   The version this site pins is in `vendor/dts/site-tools/README.md` once installed.
 4. Run `bin/dev-site`. It builds a local WordPress with the theme, the plugins and test pages.
    The first time, it also creates `.env`, which holds the dev site's passwords. `.env` is never
    committed.
@@ -128,10 +129,21 @@ raising its pin. Never edit `vendor/` or `site-packages/` by hand: Composer over
      this is done.
   4. Run `bin/dev-site` again. Until then the dev site's mail stops working, because it still
      uses the old tools' files.
-- **A pin can be raised by hand** when Dependabot has not proposed it. Change the version in
-  `composer.json` (or `site-packages/composer.json`). Then run the install command with two
-  differences: `composer.lock` without `:ro`, and `composer update <package>` in place of
-  `composer install`. For the tools, then continue with steps 3 and 4 above.
+- **A pin can be raised by hand** when Dependabot has not proposed it:
+  - **The tools:** change the version in `composer.json`. Then run the
+    [install command](https://github.com/direct-technical-solutions/dts-site-tools#using-them-in-a-site)
+    with two differences: `composer.lock` without `:ro`, and `composer update <package>` in place
+    of `composer install`. Then continue with steps 3 and 4 above.
+  - **A plugin:** change the version in `site-packages/composer.json`. Then update its lock file
+    in that folder, in the same Composer image the install command names:
+
+    ```sh
+    docker run --rm -w /app -v "$PWD/site-packages/composer.json:/app/composer.json:ro" -v "$PWD/site-packages/composer.lock:/app/composer.lock" -e COMPOSER_AUTH composer:2.11.1 composer update <package> --no-install
+    ```
+
+    `COMPOSER_AUTH` is passed on only when set, as `bin/dev-site` does: DTS's plugins download
+    from GitHub's API, which allows 60 requests an hour without a token. Then run `bin/dev-site`,
+    which installs the new version, and `bin/check` and `bin/test`.
 - **The parent theme**, Twenty Twenty-Five, is pinned in the tools. A new version comes with a new
   tools release. The weekly versions check opens an issue when one is out.
 - **WordPress itself**, and the plugins the dev site does not run, are updated on staging and

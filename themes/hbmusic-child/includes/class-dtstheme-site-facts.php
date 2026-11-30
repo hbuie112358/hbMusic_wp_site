@@ -261,7 +261,7 @@ final readonly class Dtstheme_Site_Facts {
 	 * through wp_trigger_error(), which does nothing unless WP_DEBUG is on (WordPress 7.1's
 	 * wp-includes/functions.php). WP_DEBUG is off on staging and live (the site standard, 2.3), so
 	 * there the facts would fall away without a trace: old addresses no longer redirected, and the
-	 * booking form's Turnstile check blocked by the stricter policy. PHP's error log is on in both
+	 * contact form's Turnstile check blocked by the stricter policy. PHP's error log is on in both
 	 * places, outside the web root, and is what bin/deploy and the monthly site check read.
 	 *
 	 * @param string $problem What is wrong, and what was left at its default.

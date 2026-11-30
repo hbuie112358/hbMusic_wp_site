@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 # A newer push to a pull request makes its older run pointless. Runs on main (the weekly run and
-# the button) are not cancelled, so each one reports in full.
+# the button) are not canceled, so each one reports in full.
 concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -29,4 +29,4 @@ concurrency:
 jobs:
   check:
     # Pinned by commit, not by tag: a tag can be moved to different code, a commit cannot.
-    uses: direct-technical-solutions/dts-site-tools/.github/workflows/site-check.yml@2df05aa7f67881e44d5ffe6696f8d2358fc76684 # v0.7.0
+    uses: direct-technical-solutions/dts-site-tools/.github/workflows/site-check.yml@776c494b490cfa1c22efdc8caee511ac9165c61d # v0.8.0

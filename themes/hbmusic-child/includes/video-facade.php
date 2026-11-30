@@ -4,9 +4,9 @@
  * shown as a picture of the video with a play button, served from the site, and YouTube's player
  * loads only when the visitor plays it, from its privacy-enhanced address (assets/js/video-facade.js).
  *
- * Why: a YouTube player brings about half a megabyte of scripts, which made Home's main content
- * appear after 8.3 s on a phone and Music's after 14.2 s (PageSpeed, 2026-11-17), against 1.5 s on a
- * page without one; and nothing about a visitor reaches YouTube unless they press play.
+ * Why: a YouTube player brings about half a megabyte of scripts, which made a page's main content
+ * appear after 8.3 to 14.2 s on a phone (PageSpeed, 2026-11-17), against 1.5 s on a page without
+ * one; and nothing about a visitor reaches YouTube unless they press play.
  *
  * The picture is fetched once from YouTube's image server when a page is saved (a request from the
  * server, never from the visitor's browser) and kept in the uploads folder; showing a page never

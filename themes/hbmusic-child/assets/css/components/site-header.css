@@ -2,7 +2,7 @@
  * Site header: the logo, the site's name and the menu (parts/header.html). Loaded with the
  * template-part block, so on every page.
  *
- * It stays at the top while the page scrolls under it (sticky), slimmer on phones, over a dark
+ * It stays at the top while the page scrolls under it (sticky), slimmer on phones, over a light
  * frosted background so whatever passes beneath never competes with the menu.
  */
 
@@ -175,7 +175,7 @@ header.wp-block-template-part:has(> .site-header) {
 
 /*
  * The menu: links a little bolder, with an underline in the accent color for the page being
- * shown (marked by functions.php) and for a link pointed at.
+ * shown (marked by includes/menu.php) and for a link pointed at.
  */
 .site-header .wp-block-navigation-item__content {
 	font-weight: 500;

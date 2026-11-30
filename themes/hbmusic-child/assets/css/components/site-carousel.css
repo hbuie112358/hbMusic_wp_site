@@ -9,9 +9,9 @@
  *   the keyboard focus (the theme makes the row focusable; see below) or a video inside it.
  * - Browsers with CSS's native carousel controls (Chrome and Edge since 135; not yet Safari or
  *   Firefox, which ignore these rules) also show previous/next buttons and one dot per slide.
- * - Embedded videos are lazy-loaded, the first ones included (functions.php; WordPress alone left
- *   the first three images and embeds of a page eager), so a player loads as the visitor nears
- *   it; slides beside the current one count as near.
+ * - Embedded videos are lazy-loaded, the first ones included (includes/embeds.php; WordPress
+ *   alone left the first three images and embeds of a page eager), so a player loads as the
+ *   visitor nears it; slides beside the current one count as near.
  * - No wrap-around from the last slide to the first: that needs a script.
  */
 
@@ -34,8 +34,8 @@
 
 	/*
 	 * In browsers without the native buttons (Firefox, Safari) the scrollbar is the only visible
-	 * sign that the row moves sideways: Firefox's default one was easy to miss on a dark page, and
-	 * a green one was too loud. A soft gray thumb on the dark track is visible
+	 * sign that the row moves sideways: Firefox's default one was easy to miss, and one in the
+	 * accent color was too loud. A muted gray thumb on a light gray track is visible
 	 * (well above 3:1) without competing with the buttons.
 	 */
 	scrollbar-color: var(--wp--preset--color--accent-6) var(--wp--preset--color--accent-5);
@@ -50,8 +50,8 @@
 }
 
 /*
- * The row is reachable with the Tab key (functions.php adds tabindex), so the arrow keys scroll it;
- * a ring shows when it has the keyboard focus.
+ * The row is reachable with the Tab key (includes/carousels.php adds tabindex), so the arrow keys
+ * scroll it; a ring shows when it has the keyboard focus.
  */
 .wp-block-group.site-carousel:focus-visible {
 	outline: var(--wp--custom--focus-ring--width) solid var(--wp--preset--color--accent-1);
@@ -86,8 +86,8 @@
 
 /*
  * Native previous/next buttons, over the row's left and right edges, where supported: quiet dark
- * discs that turn green only when pointed at, like the outlined buttons, so green stays for the
- * page's main action (green arrows were too loud).
+ * discs that take the accent color only when pointed at, like the outlined buttons, so the
+ * accent stays for the page's main action (arrows in the accent color were too loud).
  */
 .site-carousel::scroll-button(*) {
 	position: absolute;
