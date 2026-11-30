@@ -135,14 +135,15 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   **2.4c done** (2026-11-27, the milestone, T21), designed in four parts (T32, its step entry):
   tools 0.7.0 (#12, `2df05aa`); `direct-technical-solutions/dts-site-starter`, public, a
   template, protected, its full tests passing locally and on GitHub, tag `v0.1.0` on `cbac7c1`;
-  this site without `starter/`, on 0.7.0, #129 (`adc7db3`); no deploy needed. **Now: 2.4d,**
-  designed with the user 2026-11-28 (its step entry): the guides and the plan references done in
-  the starter, **0.2.0** (#1, `4e4fdb5`, tag `v0.2.0`); this site's copy merged as **#131**
-  (`d55e0b2`). **Next:** the user's deploy of `d55e0b2` to staging and live (comments only and
-  theme `Version` 0.2.2: 23 theme files expected to change); then handbook chapter 7's wording,
-  drafted in `docs/planning/handbook-proposal-2.4d-3.md` (temporary; not yet read by the user;
-  shown at resume, deleted once decided). **The user, about
-  2026-12-04:** delete `hbmusic-video-pictures` in live's uploads (staging never had one).
+  this site without `starter/`, on 0.7.0, #129 (`adc7db3`); no deploy needed. **2.4d done**
+  (2026-11-28 and 11-30, its step entry): the starter's guides, **0.2.0** (#1, `4e4fdb5`, tag
+  `v0.2.0`); this site's copy, #131 (`d55e0b2`), deployed by the user to staging and live; the
+  handbook's chapter 7, H104 and chapter 9's step 5, approved by the user and pushed (handbook
+  `4ca31d4` to `aa8deb2`). **So 2.4 is done.** **Next: 2.5,** the DTS website, starting with
+  the user's decision on the handbook's scope: its `README.md` (Scope) says it does not cover
+  "the DTS company website", written when that site was the Hugo shell (`DECISIONS.md`, H4);
+  the site 2.5 builds is DTS's website on WordPress. **The user, about 2026-12-04:** delete
+  `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
   (the global `WORKING_STYLE.md`, the user, 2026-11-26).
   2.1b-3b was
@@ -203,14 +204,13 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `docs/GITHUB_SETTINGS.md` says every new site sets the settings in `STARTING_A_SITE.md`, and
   its commands start from `direct-technical-solutions/<name>`, neither true of this site (its
   copy is kept identical; the commands work with `REPO` set to this repository).
-- **Then, in order:** 2.4 and 2.5 (stage 2, the shared repositories). The rest of 2.3 (the
+- **Then:** 2.5 (stage 2's last step). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
   user's choice; 9u is done at the first break in this plan's work that suits the user.
-- **Open decisions waiting on the user:** the handbook's wording for T5 (chapter 7) and T6
-  (chapters 7 and 9), proposed when each is built and approved by the user before anything is
-  written there. (The new site's repository is public for now; private is reconsidered later,
+- **Open decisions waiting on the user:** the handbook's scope for the DTS website, before 2.5
+  (above). (The handbook's wording for T5 and T6 was settled at 2.4d-3, H104.) (The new site's repository is public for now; private is reconsidered later,
   after checking what GitHub's free plan allows private repositories, the user, 2026-11-24. Tools updates
   do not merge themselves: decided 2026-11-21, T9.)
 - **Waiting on the user:** Dependabot's #56 (`@stylistic/stylelint-plugin` 6.0.0 to 6.0.1, the CSS
@@ -1396,7 +1396,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       `bin/dev-site` rebuilt with 0.7.0, `bin/check` 30 of 30 (38 before, less the starter's
       eight), `bin/test` all passed (22 of 22 groups; 249 browser tests, 4 skipped by design).
       No deploy: no theme or plugin file changed. From its review (LOW): "worth raising" (9).
-  - [ ] **2.4d** the guides; handbook chapter 7's wording proposed. From 2.4c-2's review (LOW,
+  - [x] **2.4d** the guides; handbook chapter 7's wording proposed. **Done** 2026-11-30. From 2.4c-2's review (LOW,
     the user, 2026-11-27): the starter's comments and documents cite the first site's plans as
     their reasons ("template plan T9", "rebuild plan D27"; in `docs/ROUTINES.md`,
     `.github/dependabot.yml`, `site-packages/composer.json`, `records/README.md` and three theme
@@ -1420,18 +1420,27 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       names them (the start guide first on a new site) and the shared ports. Theme `Version`
       0.1.1. Proof: `bin/check` 30 of 30 before and after the fixes; #1 squash `4e4fdb5`, both
       required checks passing; tag `v0.2.0`.
-    - [~] **2.4d-2** this site: the 25 changed shared files and `DEVELOPER_GUIDE.md` and
+    - [x] **2.4d-2** this site: the 25 changed shared files and `DEVELOPER_GUIDE.md` and
       `GITHUB_SETTINGS.md` copied unchanged (the user: the two guides for creating a site stay
       in the starter), each identical to the starter's `4e4fdb5`; theme `Version` 0.2.2; the
       project's `CLAUDE.md` names the two guides. `bin/check` 30 of 30. Merged as #131
       (squash `d55e0b2`, `check / check` and `check / dev-site` passing), with the previous
-      pause's state. Waiting: the user's deploy to staging and live.
-    - [ ] **2.4d-3** handbook chapter 7's wording, proposed to the user in full, nothing written
-      before the user's approval (drafted 2026-11-28 in `docs/planning/handbook-proposal-2.4d-3.md`,
-      four changes: chapter 7 rewritten, H104 with "Narrowed by H104." on H28, chapter 9 step 5,
-      `WORKING_DRAFT.md`'s item ticked): Composer by tag instead of zips and checksums (T8), the full
-      child theme as the shared files' master copy (T29), "When this is built" now done, the
-      starter version in `records/starter.md`, the guides; T5's and T6's open wording.
+      pause's state. **Deployed** by the user 2026-11-30, staging then live: on each, rsync sent
+      the 23 theme files git names between `e333908` and `d55e0b2` (`style.css` only its
+      `Version`), the copy matching the preview, the second dry run empty, all 6 pages passing,
+      no new PHP log lines. Staging's videos, which had never had pictures (2.4a), got them when
+      the user saved each page with a video (Quick Edit, Update): the theme fetches a missing
+      picture from YouTube on save and creates the folder. Hostinger's CDN served live's old
+      `style.css` at its plain address for a while after the deploy; WordPress loads it with a
+      version in the address, so visitors were not affected.
+    - [x] **2.4d-3** handbook chapter 7's wording. **Done** 2026-11-30: the proposal shown to
+      the user in full and all four changes approved: chapter 7 rewritten (Composer by tag
+      instead of zips and checksums, T8; the starter's full child theme as the shared files'
+      master copy, T29; "When this was built"; `records/starter.md`; the guides), H104 with
+      "Narrowed by H104." on H28, chapter 9's step 5 (the repository made to stand alone before
+      the transfer, T6), `WORKING_DRAFT.md`'s item ticked; then, also approved, "Narrowed by
+      H104." on H29 (its "thin starter" now a full site). Five handbook commits, `4ca31d4` to
+      `aa8deb2`, pushed to the handbook's `main`. The temporary proposal file deleted.
     - Still to do in the starter, kept for 2.5: `docs/ROUTINES.md` still tells some of the first
       site's history (Brevo's setup, Wordfence 9.1.1, dates of the user's choices).
 
