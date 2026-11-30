@@ -142,7 +142,8 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `4ca31d4` to `aa8deb2`). **Next: 2.4e,** the starter read as a whole before any site is
   created from it (the user, 2026-11-30; its step entry). **Its findings decided 2026-11-30; the
   fixes' brief is in its entry: part A the tools 0.8.0 (done, `776c494`), part B the starter 0.3.0
-  (done, `3840c60`), part C this site (next: its entry's "For part C"); then tools 0.8.1.** **Then 2.5,** the
+  (done, `3840c60`), part C this site (done, #132, `d27c15b`, deployed to staging and live 2026-11-30); so 2.4e is
+  done. Next: tools 0.8.1 (its five items in the 2.4e entry).** **Then 2.5,** the
   DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
@@ -205,7 +206,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `docs/GITHUB_SETTINGS.md` says every new site sets the settings in `STARTING_A_SITE.md`, and
   its commands start from `direct-technical-solutions/<name>`, neither true of this site (its
   copy is kept identical; the commands work with `REPO` set to this repository).
-- **Then:** 2.4e's part C, tools 0.8.1, then 2.5 (stage 2's last step). The rest of 2.3 (the
+- **Then:** tools 0.8.1, then 2.5 (stage 2's last step). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
@@ -1445,7 +1446,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
     - Still to do in the starter, kept for 2.5: `docs/ROUTINES.md` still tells some of the first
       site's history (Brevo's setup, Wordfence 9.1.1, dates of the user's choices). (Moved into
       2.4e, part 6.)
-  - [ ] **2.4e** the starter read as a whole, before any site is created from it (the user,
+  - [x] **2.4e** the starter read as a whole, before any site is created from it (the user,
     2026-11-30). **Why:** every review so far read one change; the starter, assembled from this
     site over many steps, has never been read top to bottom as where a new site starts. A site
     made from a template keeps no link to it (T29), so whatever is wrong in it is copied into each
@@ -1704,6 +1705,27 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       `contact-form.spec.ts` (`docs/SITE_CHECKLIST.md`'s mention is a dated record and stays).
       This site's own "booking" wording (its form books gigs: `site-facts.json`'s reasons, the
       form's mail body, the records) stays; only the shared code's and the tools' names change.
+    - **Part C done** (2026-11-30): #132 squash-merged as `d27c15b` (branch commit `5409229`).
+      The tools raised to 0.8.0 (only `dts/site-tools` changed in the lock) and the workflows
+      rewritten by `bin/tools-pin`; the three config files and the test page's shortcode title
+      renamed; 22 theme files and `docs/ROUTINES.md` and `docs/DEVELOPER_GUIDE.md` copied from
+      starter `v0.3.0`, each first confirmed identical to `v0.2.0` here and compared byte for byte
+      with the tag after the copy; by hand: `Version` 0.2.3, the heading "Contact form", the
+      project's `CLAUDE.md` naming starter 0.3.0. Also, both caused by the spec's rename:
+      `docs/ENVIRONMENTS.md` line 23 (besides line 21) and the status sheet's item 10.3 (found by
+      `bin/check`'s first run). Checks: `bin/check` 30 of 30; the full `bin/test` 22 of 22 groups,
+      249 browser tests passed, 4 skipped by design; #132's two checks passed. The review's one LOW
+      to carry is in 2.5's entry. Deployed by the user to staging and live: on each, rsync changed
+      24 theme files (9 new, none deleted) as previewed, git agreeing, the second dry run empty,
+      every page passing, no new PHP log lines. Live's Book page compared before and after: the
+      same but for CSS comments and one stylesheet's version. **Open, not known yet:** the
+      "not a robot" check shows nothing on staging or live (normal and incognito windows), though
+      its markup and Cloudflare's script are on the page, the policy allows Cloudflare, both
+      widgets are Managed (staging's checked in Cloudflare), and Cloudflare's frame starts; a
+      request sent from live's form arrived (the user, 2026-11-30), so the check passes. Most
+      likely Cloudflare now passes a trusted visitor without showing anything (not confirmed;
+      Cloudflare's docs read so far do not say what Managed shows then). Not caused by the
+      deploy: live's page is unchanged by it.
     - **Later, each in its named step:** item 13, the setup at the host (FluentSMTP and Wordfence
       on the server, Turnstile keys, Brevo, Pushover, the form typed in by hand, two-factor),
       written while doing it for the DTS website: 2.5's gap list; item 14, the GitHub settings of
