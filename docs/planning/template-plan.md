@@ -1487,9 +1487,31 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       identity and no secrets.
     - **The fixes' brief.** Written for the sessions that make the fixes, each opened in that
       repository's own folder, which know nothing of this review: everything they need is here.
-      Line numbers are those of starter `4e4fdb5` and tools `2df05aa`. Nothing outside this list
-      is changed; a new problem found on the way is reported to the user, not fixed. Each commit
-      and each push waits for the user's yes; the review gate runs before each commit.
+      Line numbers are those of starter `4e4fdb5` and tools `2df05aa`.
+      **How the session works** (the user, 2026-11-30): the session does its own part only. It
+      shows the user each change before making it; it runs the review gate before each commit;
+      it asks the user before every commit and every push. Nothing outside the part's list is
+      changed; a new problem found on the way is reported to the user, not fixed. Part B starts
+      with B5's throwaway check.
+      **When its tag is pushed,** the session ends with a short report for the user to paste
+      into this project's session (`~/dev/hbMusic_wp_site`): the tag and its commit; for part B,
+      B5's result and what was done; the user's answers to anything the session asked; anything
+      done differently from this brief, and why; problems found but not fixed; the checks and
+      tests as run, with their counts (skipped ones named). Then it tells the user the next step
+      from the table below, with the exact line to type.
+      **The user's steps, in order:**
+
+      | # | When | Who | What |
+      |---|---|---|---|
+      | 1 | First | The user | Opens `~/dev/dts-site-tools` in its own window and types the line for part A (below). |
+      | 2 | During part A | The user and that session | Part A, to tag `v0.8.0`; the user keeps its report. |
+      | 3 | After `v0.8.0` | The user | Opens `~/dev/dts-site-starter` in its own window and types the line for part B. |
+      | 4 | During part B | The user and that session | Part B, to tag `v0.3.0`; the user keeps its report. |
+      | 5 | After `v0.3.0` | The user | In `~/dev/hbMusic_wp_site`: `resume`, then pastes both reports. |
+      | 6 | Then | Claude, in this project | Part C: the reports checked against git and recorded here, the changes copied in, tested, a pull request; the user deploys. |
+
+      The line for part A: `Read the 2.4e brief in ~/dev/hbMusic_wp_site/docs/planning/template-plan.md (I'm asking you to read it) and do Part A.`
+      The line for part B: `Read the 2.4e brief in ~/dev/hbMusic_wp_site/docs/planning/template-plan.md (I'm asking you to read it) and do Part B.`
       **Part A, tools release 0.8.0** (in `~/dev/dts-site-tools`, first, since the starter needs
       it):
       - A1 (for item 18): `tools/theme-components.sh` reads the component lists and stylesheet
