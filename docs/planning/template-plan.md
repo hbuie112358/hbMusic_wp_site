@@ -144,7 +144,8 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   fixes' brief is in its entry: part A the tools 0.8.0 (done, `776c494`), part B the starter 0.3.0
   (done, `3840c60`), part C this site (done, #132, `d27c15b`, deployed to staging and live 2026-11-30); so 2.4e is
   done. Tools 0.8.1 done (#16, `1b11ae3`, tag `v0.8.1`, 2026-11-30; "Tools 0.8.1 done" in the
-  2.4e entry), this site repinned (#133, `6254bb5`). Next: 2.5.** **Then 2.5,** the
+  2.4e entry), this site repinned (#133, `6254bb5`). Next: 2.4f, starter 0.3.1 (the tools 0.8.1
+  and two comments; its brief in its entry), in the starter's own session; then 2.4 is done.** **Then 2.5,** the
   DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
@@ -207,7 +208,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `docs/GITHUB_SETTINGS.md` says every new site sets the settings in `STARTING_A_SITE.md`, and
   its commands start from `direct-technical-solutions/<name>`, neither true of this site (its
   copy is kept identical; the commands work with `REPO` set to this repository).
-- **Then:** 2.5 (stage 2's last step). The rest of 2.3 (the
+- **Then:** 2.4f (starter 0.3.1), then 2.5 (stage 2's last step). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
@@ -1826,6 +1827,51 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       `.gitignore` line for `resume-state.yaml` (the session convention); "worth raising" (11)
       (the starter's text is right for sites made from it); the Yoast "28.8" citation (the
       version the code was read against).
+  - [ ] **2.4f Starter 0.3.1** (the user, 2026-11-30: "I'd like 2.4 to be complete", so the DTS
+    website starts from a current starter): the starter on tools 0.8.1 (a first deploy's
+    message and support for a site without a form, both likely for the DTS website), and the two
+    shared comments from part C's review reworded without a color (moved here from 2.5's entry).
+    **Brief for the starter's session** (in `~/dev/dts-site-starter`, which knows nothing of this
+    plan; it works as 2.4e's fixes' brief says: "How the session works", "When its tag is
+    pushed", "No pause in a fix session"; line numbers are those of starter `3840c60`, `v0.3.0`):
+    - F1, the tools to 0.8.1: `composer.json`'s `dts/site-tools` from `0.8.0` to `0.8.1`; the
+      lock by `docs/DEVELOPER_GUIDE.md`'s "A pin can be raised by hand" (the tools' install
+      command, `composer.lock` writable, `composer update dts/site-tools`), only `dts/site-tools`
+      changing (commit `1b11ae3`); then `bin/tools-pin` for the three workflows. Nothing else in
+      the starter names the version (checked 2026-11-30).
+    - F2, `themes/dts-starter/assets/css/components/site-header.css` lines 5-6: "over a light
+      frosted background" becomes "over a frosted background" (rewrapped). The first site is
+      dark; a shared comment names no color.
+    - F3, `site-carousel.css` lines 35-39: the scrollbar comment's "A muted gray thumb on a light
+      gray track is visible (well above 3:1)" becomes, in substance, "A muted thumb on a quiet
+      track (the palette's `accent-6` on `accent-5`, which a site keeps at least 3:1 apart) is
+      visible". Checked 2026-11-30 with WCAG's formula: 4.60:1 on the starter (`#5b6470` on
+      `#dde2e8`), 9.89:1 on the first site (`#c9c5bb` on `#1c1c1c`).
+    - F4, `CHANGELOG.md` 0.3.1: Changed: the tools 0.8.1 (what it brings; a site made from 0.3.0
+      raises its own pin the same way, F1); the two comments, naming the two files as shared
+      theme files a site copies. No theme `Version` raise: no pattern changes, and the
+      stylesheets' addresses follow their content.
+    - Checks, the starter being a milestone (T21): this site's dev site stopped first, by name
+      and with the user's yes (`docker compose -p hbmusic-dev stop`; data kept); then
+      `bin/check`, `bin/dev-site` and the full `bin/test`; the starter's dev site stopped after.
+    - Done when: the pull request's two checks pass, squash-merged, tag `v0.3.1` (annotated, in
+      `v0.3.0`'s form). The session's report as 2.4e's brief says.
+    **Then here (Claude):** the report checked against git and recorded; `site-header.css` and
+    `site-carousel.css` copied from `v0.3.1` (both identical to `v0.3.0` here, checked
+    2026-11-30) and compared byte for byte; `bin/dev-site`, `bin/check` and the scenario check
+    `dev-stylesheet-versions` (the project's `CLAUDE.md`'s "starter 0.3.0" names the guides'
+    copies, unchanged in 0.3.1, so it stays); one pull request with the plan records waiting on
+    `docs/record-repin`. The deploy of the two comment-only files: the user's choice (now, or
+    with the next deploy). Then 2.4 is done.
+
+    | # | When | Who | What |
+    |---|---|---|---|
+    | 1 | First | The user | Opens `~/dev/dts-site-starter` in its own window (a new session) and types the line below. |
+    | 2 | During | The user and that session | F1 to F4, to tag `v0.3.1`; the user keeps its report. |
+    | 3 | After `v0.3.1` | The user | In `~/dev/hbMusic_wp_site`: pastes the report (after `resume` if this session was cleared). |
+    | 4 | Then | Claude, in this project | The report recorded, the two files copied, the checks, a pull request; the user's deploy choice. |
+
+    The line: `Read the 2.4f brief in ~/dev/hbMusic_wp_site/docs/planning/template-plan.md (I'm asking you to read it) and do it.`
 
   What 2.4 holds (from the plan's review, 2026-11-21):
   - a developer guide: how to run the site's tools, what each does, how a change goes from the
@@ -1864,10 +1910,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   this repository build the starter from a `starter/` folder; no site uses it since 2.4c; removing
   it touches about 70 lines in 22 files, the dev-site guard and its tests). From 2.4e's later
   items: the setup at the host, and `form.css`'s fixed sizes if the DTS website needs another form.
-  From part C's review (LOW, the user, 2026-11-30): two shared comments copied from starter 0.3.0
-  describe the starter's light look, wrong on a dark site (this one): `site-header.css` line 5
-  ("over a light frosted background") and `site-carousel.css` lines 37-38 ("a light gray track";
-  this site's is `#1c1c1c`); worded without a color in the starter, then copied here (T29).
+  (Part C's review LOW, the two shared comments naming the starter's light look, moved to 2.4f.)
   The second site (the user, 2026-11-21): DTS's own website, a new WordPress build, the user's own
   site (no separate type; the user is its customer). The organization's `website` repository
   holds an earlier Hugo version that is only a shell; only its logo is kept. At this step: the
