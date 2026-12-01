@@ -35,8 +35,9 @@
 	/*
 	 * In browsers without the native buttons (Firefox, Safari) the scrollbar is the only visible
 	 * sign that the row moves sideways: Firefox's default one was easy to miss, and one in the
-	 * accent color was too loud. A muted gray thumb on a light gray track is visible
-	 * (well above 3:1) without competing with the buttons.
+	 * accent color was too loud. A muted thumb on a quiet track (the palette's accent-6 on
+	 * accent-5, which a site keeps at least 3:1 apart) is visible without competing with the
+	 * buttons.
 	 */
 	scrollbar-color: var(--wp--preset--color--accent-6) var(--wp--preset--color--accent-5);
 

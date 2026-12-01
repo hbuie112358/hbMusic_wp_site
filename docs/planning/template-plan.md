@@ -144,8 +144,9 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   fixes' brief is in its entry: part A the tools 0.8.0 (done, `776c494`), part B the starter 0.3.0
   (done, `3840c60`), part C this site (done, #132, `d27c15b`, deployed to staging and live 2026-11-30); so 2.4e is
   done. Tools 0.8.1 done (#16, `1b11ae3`, tag `v0.8.1`, 2026-11-30; "Tools 0.8.1 done" in the
-  2.4e entry), this site repinned (#133, `6254bb5`). Next: 2.4f, starter 0.3.1 (the tools 0.8.1
-  and two comments; its brief in its entry), in the starter's own session; then 2.4 is done.** **Then 2.5,** the
+  2.4e entry), this site repinned (#133, `6254bb5`). 2.4f, starter 0.3.1, released (starter #3,
+  `c37ed62`, tag `v0.3.1`, 2026-12-01; "Starter 0.3.1 done" in its entry); this site's copy of its
+  two comment changes on `docs/record-repin`, waiting for its pull request; then 2.4 is done.** **Then 2.5,** the
   DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
@@ -207,7 +208,19 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   "cancelled" (American spelling: "canceled"); (11) from 2.4d (LOW, the starter's next change):
   `docs/GITHUB_SETTINGS.md` says every new site sets the settings in `STARTING_A_SITE.md`, and
   its commands start from `direct-technical-solutions/<name>`, neither true of this site (its
-  copy is kept identical; the commands work with `REPO` set to this repository).
+  copy is kept identical; the commands work with `REPO` set to this repository); (12) the
+  "unauthenticated downloads" item: GitHub's anonymous allowance (60 requests an hour) is shared
+  by every Composer and `bin/` run on the computer; it ran out twice in 2.4e part B and once in
+  2.4f (2026-12-01, waited out, no token, the user). Found in 2.4f (LOW, the starter's guide):
+  `docs/DEVELOPER_GUIDE.md`'s "A pin can be raised by hand" for the tools uses the install
+  command, which passes no `COMPOSER_AUTH` (the plugin command beside it does), so with the
+  allowance used up Composer falls back to an SSH clone that fails in the container and reports
+  a misleading "Could not authenticate". To decide together: a token for local runs (read-only,
+  not the `gh` login's `repo` scope), and `-e COMPOSER_AUTH` with its reason in the guide;
+  (13) from 2.4f (LOW, a tools release, not investigated): `bin/test`'s "Left out:" line names
+  `plugins/song-list/` on the starter, which looks like the first site's plugin named in the
+  shared tools; to check whether it is a generic rule (DTS plugin tests left out when the site
+  does not list the plugin) or a leak.
 - **Then:** 2.4f (starter 0.3.1), then 2.5 (stage 2's last step). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
@@ -1773,7 +1786,8 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       full `bin/test` 22 of 22 groups and 169 of 169 browser tests, 0 skipped, after B0 (the first
       run of the renamed form tests), step 5 and step 6; #2's two checks passed. Found, not fixed:
       GitHub's anonymous allowance (60 requests an hour) is shared by every Composer and `bin/`
-      run on the computer and ran out twice; to decide with the "unauthenticated downloads" item.
+      run on the computer and ran out twice; to decide with the "unauthenticated downloads" item
+      (the Current position's "worth raising", item 12).
       Checked by Claude against the repository: the tag, the merge, the changelog's 0.3.0 entry,
       the new files, `Version` 0.2.0, no "booking", "Rock", "Country" or "music" left (the dated
       "80's rock" note kept by decision).
@@ -1827,7 +1841,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       `.gitignore` line for `resume-state.yaml` (the session convention); "worth raising" (11)
       (the starter's text is right for sites made from it); the Yoast "28.8" citation (the
       version the code was read against).
-  - [ ] **2.4f Starter 0.3.1** (the user, 2026-11-30: "I'd like 2.4 to be complete", so the DTS
+  - [~] **2.4f Starter 0.3.1** (the user, 2026-11-30: "I'd like 2.4 to be complete", so the DTS
     website starts from a current starter): the starter on tools 0.8.1 (a first deploy's
     message and support for a site without a form, both likely for the DTS website), and the two
     shared comments from part C's review reworded without a color (moved here from 2.5's entry).
@@ -1872,6 +1886,24 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
     | 4 | Then | Claude, in this project | The report recorded, the two files copied, the checks, a pull request; the user's deploy choice. |
 
     The line: `Read the 2.4f brief in ~/dev/hbMusic_wp_site/docs/planning/template-plan.md (I'm asking you to read it) and do it.`
+
+    **Starter 0.3.1 done** (2026-12-01, the starter's session, Claude advising from here on each
+    proposal): starter #3 squash-merged as `c37ed62` (branch commit `dadfff6`, same files; the
+    branch deleted), tag `v0.3.1` annotated in `v0.3.0`'s form, both on GitHub. F1 to F4 as the
+    brief says; F3 without backticks (the stylesheets' comments use none); F4's `bin/dev-site`
+    line in the user's wording ("names a missing form mail or messages file, where before the
+    form got an empty mail setting or the build stopped without saying why"). Done differently:
+    the first lock update failed, GitHub's anonymous allowance used up (confirmed: 0 left, then
+    Composer's SSH fallback failing in the container); the user chose to wait for the reset, no
+    token, and the same command then passed. Checks there: `bin/check` 30 of 30, `bin/dev-site`
+    built, the full `bin/test` 19 scenario checks and 169 browser tests passed, 0 failed (the
+    `plugins/song-list/` tests left out); #3's two checks passed; hbmusic-dev stopped by name
+    first, the user's yes, data kept. Checked by Claude against the starter's git: the tag and
+    `main` on GitHub at `c37ed62`, `v0.3.0..v0.3.1` the 8 files reviewed before the commit, the
+    pin 0.8.1 and the three workflows on `1b11ae3`; this site's two stylesheets byte-identical to
+    `v0.3.0`'s before the copy. Found, not fixed: the guide's tools hand-raise without
+    `COMPOSER_AUTH` and the `plugins/song-list/` "Left out" line (the Current position's "worth
+    raising", items 12 and 13); Simple History's `trim()` deprecation shown, not failed (E7).
 
   What 2.4 holds (from the plan's review, 2026-11-21):
   - a developer guide: how to run the site's tools, what each does, how a change goes from the
