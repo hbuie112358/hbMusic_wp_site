@@ -146,7 +146,8 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   done. Tools 0.8.1 done (#16, `1b11ae3`, tag `v0.8.1`, 2026-11-30; "Tools 0.8.1 done" in the
   2.4e entry), this site repinned (#133, `6254bb5`). 2.4f, starter 0.3.1, released (starter #3,
   `c37ed62`, tag `v0.3.1`, 2026-12-01; "Starter 0.3.1 done" in its entry); this site's copy of its
-  two comment changes on `docs/record-repin`, waiting for its pull request; then 2.4 is done.** **Then 2.5,** the
+  two comment changes merged (#134, `cc18615`), not deployed (the user: with the next deploy). So
+  2.4 is done (2026-12-01).** **Next: 2.5,** the
   DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
@@ -221,7 +222,8 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `plugins/song-list/` on the starter, which looks like the first site's plugin named in the
   shared tools; to check whether it is a generic rule (DTS plugin tests left out when the site
   does not list the plugin) or a leak.
-- **Then:** 2.4f (starter 0.3.1), then 2.5 (stage 2's last step). The rest of 2.3 (the
+- **Then:** 2.5 (stage 2's last step), from starter `v0.3.1`; not before the user's next session
+  (the user, 2026-12-01). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
@@ -1251,7 +1253,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   names checked by `tools/theme-tokens.sh`; the deploy's page check confirming the plugin active;
   whether a plugin can supply the call-to-action page templates checked first (T5). Deployed to
   staging before live.
-- [ ] **2.4 `dts-site-starter`** and its new-site guide, from `template-notes.md` and handbook
+- [x] **2.4 `dts-site-starter`** (done 2026-12-01: 2.4a to 2.4f; the starter at `v0.3.1`, this site #134) and its new-site guide, from `template-notes.md` and handbook
   chapter 7's six steps; the guide points to `site-settings.md` rather than repeating it.
   **Designed 2026-11-27 (T30) in four parts:**
   - [x] **2.4a** (#124 `e2d34ea`, #125 `66bde22`) the neutral names (T30's list) in this site's theme, the starter's site layer
@@ -1841,7 +1843,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       `.gitignore` line for `resume-state.yaml` (the session convention); "worth raising" (11)
       (the starter's text is right for sites made from it); the Yoast "28.8" citation (the
       version the code was read against).
-  - [~] **2.4f Starter 0.3.1** (the user, 2026-11-30: "I'd like 2.4 to be complete", so the DTS
+  - [x] **2.4f Starter 0.3.1** (done 2026-12-01: starter #3, `c37ed62`, tag `v0.3.1`; this site #134, `cc18615`) (the user, 2026-11-30: "I'd like 2.4 to be complete", so the DTS
     website starts from a current starter): the starter on tools 0.8.1 (a first deploy's
     message and support for a site without a form, both likely for the DTS website), and the two
     shared comments from part C's review reworded without a color (moved here from 2.5's entry).
@@ -1904,6 +1906,12 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
     `v0.3.0`'s before the copy. Found, not fixed: the guide's tools hand-raise without
     `COMPOSER_AUTH` and the `plugins/song-list/` "Left out" line (the Current position's "worth
     raising", items 12 and 13); Simple History's `trim()` deprecation shown, not failed (E7).
+    **This site's copy done** (#134, squash `cc18615`, 2026-12-01): the two stylesheets copied from
+    `v0.3.1`, byte-identical; `bin/dev-site` built, `bin/check` 30 passed, the
+    `dev-stylesheet-versions` scenario passed (14 stylesheets); #134's `check / check` and
+    `check / dev-site` passed. **Not deployed** (the user, 2026-12-01): the two comment-only
+    stylesheets go out with the next deploy; staging and live still run `d27c15b`. So 2.4f is
+    done, and with it 2.4.
 
   What 2.4 holds (from the plan's review, 2026-11-21):
   - a developer guide: how to run the site's tools, what each does, how a change goes from the
