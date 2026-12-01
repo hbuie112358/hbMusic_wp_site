@@ -144,7 +144,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   fixes' brief is in its entry: part A the tools 0.8.0 (done, `776c494`), part B the starter 0.3.0
   (done, `3840c60`), part C this site (done, #132, `d27c15b`, deployed to staging and live 2026-11-30); so 2.4e is
   done. Tools 0.8.1 done (#16, `1b11ae3`, tag `v0.8.1`, 2026-11-30; "Tools 0.8.1 done" in the
-  2.4e entry). Next: this site repinned to 0.8.1.** **Then 2.5,** the
+  2.4e entry), this site repinned (#133, `6254bb5`). Next: 2.5.** **Then 2.5,** the
   DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
@@ -207,7 +207,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `docs/GITHUB_SETTINGS.md` says every new site sets the settings in `STARTING_A_SITE.md`, and
   its commands start from `direct-technical-solutions/<name>`, neither true of this site (its
   copy is kept identical; the commands work with `REPO` set to this repository).
-- **Then:** this site repinned to tools 0.8.1, then 2.5 (stage 2's last step). The rest of 2.3 (the
+- **Then:** 2.5 (stage 2's last step). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
@@ -1748,7 +1748,12 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       decides `SITE_DIR`); Simple History's `trim()` deprecation (`class-helpers.php:60`) shown,
       not failed, in the copy's debug log. **For the repin here:** `records/status.md` item
       10.3 names the spec's old path; `hbmusic-dev` was stopped for the trial (data kept), so
-      `bin/dev-site` rebuilds it.
+      `bin/dev-site` rebuilds it. **This site repinned** (2026-11-30): #133 squash-merged as
+      `6254bb5` (with part C's and 0.8.1's plan records): `composer.json` and the lock on 0.8.1
+      (only `dts/site-tools` changed, commit `1b11ae3`), the three workflows by `bin/tools-pin`,
+      the status sheet's 10.3 path; `bin/check` 30 of 30, the full `bin/test` 22 of 22 groups,
+      249 browser tests passed, 4 skipped by design, the form's tests from their new folder
+      included; #133's two checks passed. No deploy: the tools never reach staging or live.
     - **Part B, decisions on the way** (the user, 2026-11-30): a replacement site's temporary
       preview is set up in `site.json` as `deploy.live`, behind its password, and at launch
       `deploy.live` is switched to the real live server (the tools require `deploy.live`
