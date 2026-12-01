@@ -144,7 +144,9 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   fixes' brief is in its entry: part A the tools 0.8.0 (done, `776c494`), part B the starter 0.3.0
   (done, `3840c60`), part C this site (done, #132, `d27c15b`, deployed to staging and live 2026-11-30); so 2.4e is
   done. Tools 0.8.1 done (#16, `1b11ae3`, tag `v0.8.1`, 2026-11-30; "Tools 0.8.1 done" in the
-  2.4e entry). Next: this site repinned to 0.8.1.** **Then 2.5,** the
+  2.4e entry), this site repinned (#133, `6254bb5`). 2.4f, starter 0.3.1, released (starter #3,
+  `c37ed62`, tag `v0.3.1`, 2026-12-01; "Starter 0.3.1 done" in its entry); this site's copy of its
+  two comment changes on `docs/record-repin`, waiting for its pull request; then 2.4 is done.** **Then 2.5,** the
   DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
@@ -206,8 +208,20 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   "cancelled" (American spelling: "canceled"); (11) from 2.4d (LOW, the starter's next change):
   `docs/GITHUB_SETTINGS.md` says every new site sets the settings in `STARTING_A_SITE.md`, and
   its commands start from `direct-technical-solutions/<name>`, neither true of this site (its
-  copy is kept identical; the commands work with `REPO` set to this repository).
-- **Then:** this site repinned to tools 0.8.1, then 2.5 (stage 2's last step). The rest of 2.3 (the
+  copy is kept identical; the commands work with `REPO` set to this repository); (12) the
+  "unauthenticated downloads" item: GitHub's anonymous allowance (60 requests an hour) is shared
+  by every Composer and `bin/` run on the computer; it ran out twice in 2.4e part B and once in
+  2.4f (2026-12-01, waited out, no token, the user). Found in 2.4f (LOW, the starter's guide):
+  `docs/DEVELOPER_GUIDE.md`'s "A pin can be raised by hand" for the tools uses the install
+  command, which passes no `COMPOSER_AUTH` (the plugin command beside it does), so with the
+  allowance used up Composer falls back to an SSH clone that fails in the container and reports
+  a misleading "Could not authenticate". To decide together: a token for local runs (read-only,
+  not the `gh` login's `repo` scope), and `-e COMPOSER_AUTH` with its reason in the guide;
+  (13) from 2.4f (LOW, a tools release, not investigated): `bin/test`'s "Left out:" line names
+  `plugins/song-list/` on the starter, which looks like the first site's plugin named in the
+  shared tools; to check whether it is a generic rule (DTS plugin tests left out when the site
+  does not list the plugin) or a leak.
+- **Then:** 2.4f (starter 0.3.1), then 2.5 (stage 2's last step). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
@@ -1748,7 +1762,12 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       decides `SITE_DIR`); Simple History's `trim()` deprecation (`class-helpers.php:60`) shown,
       not failed, in the copy's debug log. **For the repin here:** `records/status.md` item
       10.3 names the spec's old path; `hbmusic-dev` was stopped for the trial (data kept), so
-      `bin/dev-site` rebuilds it.
+      `bin/dev-site` rebuilds it. **This site repinned** (2026-11-30): #133 squash-merged as
+      `6254bb5` (with part C's and 0.8.1's plan records): `composer.json` and the lock on 0.8.1
+      (only `dts/site-tools` changed, commit `1b11ae3`), the three workflows by `bin/tools-pin`,
+      the status sheet's 10.3 path; `bin/check` 30 of 30, the full `bin/test` 22 of 22 groups,
+      249 browser tests passed, 4 skipped by design, the form's tests from their new folder
+      included; #133's two checks passed. No deploy: the tools never reach staging or live.
     - **Part B, decisions on the way** (the user, 2026-11-30): a replacement site's temporary
       preview is set up in `site.json` as `deploy.live`, behind its password, and at launch
       `deploy.live` is switched to the real live server (the tools require `deploy.live`
@@ -1767,7 +1786,8 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       full `bin/test` 22 of 22 groups and 169 of 169 browser tests, 0 skipped, after B0 (the first
       run of the renamed form tests), step 5 and step 6; #2's two checks passed. Found, not fixed:
       GitHub's anonymous allowance (60 requests an hour) is shared by every Composer and `bin/`
-      run on the computer and ran out twice; to decide with the "unauthenticated downloads" item.
+      run on the computer and ran out twice; to decide with the "unauthenticated downloads" item
+      (the Current position's "worth raising", item 12).
       Checked by Claude against the repository: the tag, the merge, the changelog's 0.3.0 entry,
       the new files, `Version` 0.2.0, no "booking", "Rock", "Country" or "music" left (the dated
       "80's rock" note kept by decision).
@@ -1821,6 +1841,69 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       `.gitignore` line for `resume-state.yaml` (the session convention); "worth raising" (11)
       (the starter's text is right for sites made from it); the Yoast "28.8" citation (the
       version the code was read against).
+  - [~] **2.4f Starter 0.3.1** (the user, 2026-11-30: "I'd like 2.4 to be complete", so the DTS
+    website starts from a current starter): the starter on tools 0.8.1 (a first deploy's
+    message and support for a site without a form, both likely for the DTS website), and the two
+    shared comments from part C's review reworded without a color (moved here from 2.5's entry).
+    **Brief for the starter's session** (in `~/dev/dts-site-starter`, which knows nothing of this
+    plan; it works as 2.4e's fixes' brief says: "How the session works", "When its tag is
+    pushed", "No pause in a fix session"; line numbers are those of starter `3840c60`, `v0.3.0`):
+    - F1, the tools to 0.8.1: `composer.json`'s `dts/site-tools` from `0.8.0` to `0.8.1`; the
+      lock by `docs/DEVELOPER_GUIDE.md`'s "A pin can be raised by hand" (the tools' install
+      command, `composer.lock` writable, `composer update dts/site-tools`), only `dts/site-tools`
+      changing (commit `1b11ae3`); then `bin/tools-pin` for the three workflows. Nothing else in
+      the starter names the version (checked 2026-11-30).
+    - F2, `themes/dts-starter/assets/css/components/site-header.css` lines 5-6: "over a light
+      frosted background" becomes "over a frosted background" (rewrapped). The first site is
+      dark; a shared comment names no color.
+    - F3, `site-carousel.css` lines 35-39: the scrollbar comment's "A muted gray thumb on a light
+      gray track is visible (well above 3:1)" becomes, in substance, "A muted thumb on a quiet
+      track (the palette's `accent-6` on `accent-5`, which a site keeps at least 3:1 apart) is
+      visible". Checked 2026-11-30 with WCAG's formula: 4.60:1 on the starter (`#5b6470` on
+      `#dde2e8`), 9.89:1 on the first site (`#c9c5bb` on `#1c1c1c`).
+    - F4, `CHANGELOG.md` 0.3.1: Changed: the tools 0.8.1 (what it brings; a site made from 0.3.0
+      raises its own pin the same way, F1); the two comments, naming the two files as shared
+      theme files a site copies. No theme `Version` raise: no pattern changes, and the
+      stylesheets' addresses follow their content.
+    - Checks, the starter being a milestone (T21): this site's dev site stopped first, by name
+      and with the user's yes (`docker compose -p hbmusic-dev stop`; data kept); then
+      `bin/check`, `bin/dev-site` and the full `bin/test`; the starter's dev site stopped after.
+    - Done when: the pull request's two checks pass, squash-merged, tag `v0.3.1` (annotated, in
+      `v0.3.0`'s form). The session's report as 2.4e's brief says.
+    **Then here (Claude):** the report checked against git and recorded; `site-header.css` and
+    `site-carousel.css` copied from `v0.3.1` (both identical to `v0.3.0` here, checked
+    2026-11-30) and compared byte for byte; `bin/dev-site`, `bin/check` and the scenario check
+    `dev-stylesheet-versions` (the project's `CLAUDE.md`'s "starter 0.3.0" names the guides'
+    copies, unchanged in 0.3.1, so it stays); one pull request with the plan records waiting on
+    `docs/record-repin`. The deploy of the two comment-only files: the user's choice (now, or
+    with the next deploy). Then 2.4 is done.
+
+    | # | When | Who | What |
+    |---|---|---|---|
+    | 1 | First | The user | Opens `~/dev/dts-site-starter` in its own window (a new session) and types the line below. |
+    | 2 | During | The user and that session | F1 to F4, to tag `v0.3.1`; the user keeps its report. |
+    | 3 | After `v0.3.1` | The user | In `~/dev/hbMusic_wp_site`: pastes the report (after `resume` if this session was cleared). |
+    | 4 | Then | Claude, in this project | The report recorded, the two files copied, the checks, a pull request; the user's deploy choice. |
+
+    The line: `Read the 2.4f brief in ~/dev/hbMusic_wp_site/docs/planning/template-plan.md (I'm asking you to read it) and do it.`
+
+    **Starter 0.3.1 done** (2026-12-01, the starter's session, Claude advising from here on each
+    proposal): starter #3 squash-merged as `c37ed62` (branch commit `dadfff6`, same files; the
+    branch deleted), tag `v0.3.1` annotated in `v0.3.0`'s form, both on GitHub. F1 to F4 as the
+    brief says; F3 without backticks (the stylesheets' comments use none); F4's `bin/dev-site`
+    line in the user's wording ("names a missing form mail or messages file, where before the
+    form got an empty mail setting or the build stopped without saying why"). Done differently:
+    the first lock update failed, GitHub's anonymous allowance used up (confirmed: 0 left, then
+    Composer's SSH fallback failing in the container); the user chose to wait for the reset, no
+    token, and the same command then passed. Checks there: `bin/check` 30 of 30, `bin/dev-site`
+    built, the full `bin/test` 19 scenario checks and 169 browser tests passed, 0 failed (the
+    `plugins/song-list/` tests left out); #3's two checks passed; hbmusic-dev stopped by name
+    first, the user's yes, data kept. Checked by Claude against the starter's git: the tag and
+    `main` on GitHub at `c37ed62`, `v0.3.0..v0.3.1` the 8 files reviewed before the commit, the
+    pin 0.8.1 and the three workflows on `1b11ae3`; this site's two stylesheets byte-identical to
+    `v0.3.0`'s before the copy. Found, not fixed: the guide's tools hand-raise without
+    `COMPOSER_AUTH` and the `plugins/song-list/` "Left out" line (the Current position's "worth
+    raising", items 12 and 13); Simple History's `trim()` deprecation shown, not failed (E7).
 
   What 2.4 holds (from the plan's review, 2026-11-21):
   - a developer guide: how to run the site's tools, what each does, how a change goes from the
@@ -1859,10 +1942,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   this repository build the starter from a `starter/` folder; no site uses it since 2.4c; removing
   it touches about 70 lines in 22 files, the dev-site guard and its tests). From 2.4e's later
   items: the setup at the host, and `form.css`'s fixed sizes if the DTS website needs another form.
-  From part C's review (LOW, the user, 2026-11-30): two shared comments copied from starter 0.3.0
-  describe the starter's light look, wrong on a dark site (this one): `site-header.css` line 5
-  ("over a light frosted background") and `site-carousel.css` lines 37-38 ("a light gray track";
-  this site's is `#1c1c1c`); worded without a color in the starter, then copied here (T29).
+  (Part C's review LOW, the two shared comments naming the starter's light look, moved to 2.4f.)
   The second site (the user, 2026-11-21): DTS's own website, a new WordPress build, the user's own
   site (no separate type; the user is its customer). The organization's `website` repository
   holds an earlier Hugo version that is only a shell; only its logo is kept. At this step: the
