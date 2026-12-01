@@ -143,8 +143,8 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   created from it (the user, 2026-11-30; its step entry). **Its findings decided 2026-11-30; the
   fixes' brief is in its entry: part A the tools 0.8.0 (done, `776c494`), part B the starter 0.3.0
   (done, `3840c60`), part C this site (done, #132, `d27c15b`, deployed to staging and live 2026-11-30); so 2.4e is
-  done. Next: tools 0.8.1, in its own session in `~/dev/dts-site-tools` (the user, 2026-11-30;
-  "Tools 0.8.1's brief" in the 2.4e entry), then this site repinned.** **Then 2.5,** the
+  done. Tools 0.8.1 done (#16, `1b11ae3`, tag `v0.8.1`, 2026-11-30; "Tools 0.8.1 done" in the
+  2.4e entry). Next: this site repinned to 0.8.1.** **Then 2.5,** the
   DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
@@ -207,7 +207,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `docs/GITHUB_SETTINGS.md` says every new site sets the settings in `STARTING_A_SITE.md`, and
   its commands start from `direct-technical-solutions/<name>`, neither true of this site (its
   copy is kept identical; the commands work with `REPO` set to this repository).
-- **Then:** tools 0.8.1, then 2.5 (stage 2's last step). The rest of 2.3 (the
+- **Then:** this site repinned to tools 0.8.1, then 2.5 (stage 2's last step). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
@@ -1724,6 +1724,31 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       | 4 | Then | Claude, in this project | The report checked and recorded, the repin, its checks, a pull request. |
 
       The line: `Read the tools 0.8.1 brief in ~/dev/hbMusic_wp_site/docs/planning/template-plan.md (I'm asking you to read it) and do it.`
+    - **Tools 0.8.1 done** (2026-11-30): #16 squash-merged as `1b11ae3`, tag `v0.8.1`
+      (annotated), main's files equal to the branch's before it was deleted; checked by Claude
+      against the tools repository (tag, merge, `CHANGELOG.md`'s 0.8.1 entry, `README.md`'s pin).
+      Done differently from the brief, each with the user's yes (Claude advising from this
+      project): item 1 covered 230 lines in 91 files, not 173 (other citation forms), and the
+      weekly test-server issue's text lost its citation too; British spellings made American in
+      10 files, a separate commit (four browser test titles, one log message; `aria-labelledby`
+      kept); item 2 put the form's spec and scenario check in `contact-form/` folders, left out
+      with a reason by `bin/test` (`tools/left-out-tests.sh`), the theme's form-styles test
+      requiring a page with a form only on a site with one (`siteHasContactForm`), and
+      `bin/dev-site` refusing `contact-form.txt` without its mail or messages file; the form's
+      paths are the tools' readonly names `CONTACT_FORM_FILE`, `CONTACT_FORM_MAIL_FILE`,
+      `CONTACT_FORM_MESSAGES_FILE` (this site's tests use none); item 4's removed details all
+      held in this site's own files, nothing to add; item 5 keeps exit status 1, the page check
+      and the PHP log apart (new PHP log lines never fail a deploy; an unreadable log does), and
+      a run with nothing to copy still runs the page check (scenario 53 asserts it). Checks: the
+      self-check 35 of 35; the deploy tests 65 of 65; a form-less copy of the starter on the
+      branch's tools: `bin/dev-site` passed, `bin/test` 21 of 21 groups, 161 browser tests, 0
+      skipped (its first run on 0.8.0: 7 groups failing, all fixed by item 2); the copy and its
+      four volumes removed. Found, not fixed (report only, the user): `docs/SITE_CHECKLIST.md`
+      section references in several of the tools' tests; the `SITE_DIR=starter` examples (2.5
+      decides `SITE_DIR`); Simple History's `trim()` deprecation (`class-helpers.php:60`) shown,
+      not failed, in the copy's debug log. **For the repin here:** `records/status.md` item
+      10.3 names the spec's old path; `hbmusic-dev` was stopped for the trial (data kept), so
+      `bin/dev-site` rebuilds it.
     - **Part B, decisions on the way** (the user, 2026-11-30): a replacement site's temporary
       preview is set up in `site.json` as `deploy.live`, behind its password, and at launch
       `deploy.live` is switched to the real live server (the tools require `deploy.live`
