@@ -142,7 +142,9 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `4ca31d4` to `aa8deb2`). **Next: 2.4e,** the starter read as a whole before any site is
   created from it (the user, 2026-11-30; its step entry). **Its findings decided 2026-11-30; the
   fixes' brief is in its entry: part A the tools 0.8.0 (done, `776c494`), part B the starter 0.3.0
-  (done, `3840c60`), part C this site (next: its entry's "For part C"); then tools 0.8.1.** **Then 2.5,** the
+  (done, `3840c60`), part C this site (done, #132, `d27c15b`, deployed to staging and live 2026-11-30); so 2.4e is
+  done. Tools 0.8.1 done (#16, `1b11ae3`, tag `v0.8.1`, 2026-11-30; "Tools 0.8.1 done" in the
+  2.4e entry). Next: this site repinned to 0.8.1.** **Then 2.5,** the
   DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
@@ -205,7 +207,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `docs/GITHUB_SETTINGS.md` says every new site sets the settings in `STARTING_A_SITE.md`, and
   its commands start from `direct-technical-solutions/<name>`, neither true of this site (its
   copy is kept identical; the commands work with `REPO` set to this repository).
-- **Then:** 2.4e's part C, tools 0.8.1, then 2.5 (stage 2's last step). The rest of 2.3 (the
+- **Then:** this site repinned to tools 0.8.1, then 2.5 (stage 2's last step). The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
@@ -1445,7 +1447,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
     - Still to do in the starter, kept for 2.5: `docs/ROUTINES.md` still tells some of the first
       site's history (Brevo's setup, Wordfence 9.1.1, dates of the user's choices). (Moved into
       2.4e, part 6.)
-  - [ ] **2.4e** the starter read as a whole, before any site is created from it (the user,
+  - [x] **2.4e** the starter read as a whole, before any site is created from it (the user,
     2026-11-30). **Why:** every review so far read one change; the starter, assembled from this
     site over many steps, has never been read top to bottom as where a new site starts. A site
     made from a template keeps no link to it (T29), so whatever is wrong in it is copied into each
@@ -1666,6 +1668,87 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       copy", since the page check needs the theme active and a copy activates nothing (found in
       part B, 2026-11-30); `bin/deploy` recognizes the first deploy (no note) and says what comes
       next: activate the theme and the plugins it named as new, then run it again.
+    - **Tools 0.8.1's brief** (the user, 2026-11-30: in its own session in `~/dev/dts-site-tools`,
+      as parts A and B). The session works as the fixes' brief above says ("How the session
+      works", "When its tag is pushed", "No pause in a fix session"), with tag `v0.8.1` in place
+      of part A's. Line numbers are those of tools `776c494` (`v0.8.0`). Order: items 1, 3, 2, 4,
+      5 (items 3 and 2 both change `bin/test`'s form lines, so the guard goes first).
+      - Item 1, the citations: `grep -rnE 'template plan|plan T[0-9]|plan D[0-9]|\(T[0-9]+\)|\bD[0-9]{2}\b|rebuild plan' --exclude-dir=.git --exclude-dir=vendor --exclude-dir=node_modules --exclude=CHANGELOG.md .`
+        found 173 lines (2026-11-30; the item's "about 260" was counted another way, not
+        checked); the session widens the search if it meets other forms. Each citation is dropped
+        where its comment already says the reason; where the citation is the only reason, the
+        session reads it in this plan (or `docs/planning/rebuild-plan.md` for a D number) and
+        writes it in plain words. `CHANGELOG.md` keeps its citations. Comments only, no behavior
+        change.
+      - Item 3, the old-name guard: `site_packages_old_form_files_problem` (`tools/site-packages.sh`
+        145-155), its calls (`bin/dev-site` 102; `bin/test`'s `refuse_old_form_files`, 76-84, and
+        its call at 191) and its self-check case (`tests/tools/check-tools.sh` 242, with the
+        example folder it names) removed. Every site on the tools has renamed (this site #132,
+        the starter `v0.3.0`).
+      - Item 2, a site without a contact form: `bin/test` always mounts
+        `config/contact-form-messages.json` (130) and sets `CONTACT_FORM_MESSAGES` (135), while
+        `bin/dev-site` already skips the form when `config/contact-form.txt` is missing. First,
+        a stand-in site without the three form files is run through `bin/test`, and what fails
+        is reported to the user before anything changes. Then, without `config/contact-form.txt`,
+        `bin/test` leaves out the mount, the variable, the shared form spec
+        (`tests/e2e/specs/dev/generic/contact-form.spec.ts`) and the scenario check
+        `dev-contact-form-settings.sh`, and says in its output that it left them out; how the
+        spec is left out is proposed to the user first. A self-check test of a site without the
+        form files, shown failing on a planted fault first.
+      - Item 4, `docs/TOOLS.md` (352 lines) rewritten to describe the tools for any site; the
+        site details the item lists go. Before a site detail goes, the session checks whether
+        this site's `CLAUDE.md` or documents hold it, and lists in its report any they do not
+        (Claude adds them here at the repin).
+      - Item 5, a first deploy's message: `check_after_copy` (`bin/deploy` 873-885) prints
+        "FAILED after the copy" for any failing page check, and a first deploy (no note on the
+        server, `PREVIOUS_COMMIT` empty) always fails it, since a copy activates no theme. On a
+        first deploy the message says this is expected and names what comes next: activate the
+        theme and each plugin `report_new_folders` named, then run `bin/deploy <place>` again.
+        Checked, not assumed: that the second run, with nothing to copy, still runs the page
+        check. Proposed to the user: whether a first deploy still ends with a failing exit
+        status (Claude's recommendation: yes, since the place is not yet checked). A deploy
+        scenario for the first-deploy message, shown failing first.
+      - Done when: the self-check passes, `CHANGELOG.md` has a 0.8.1 entry (a patch: no new
+        `site.json` field, nothing a site renames), the pull request's check passes, merged,
+        tag `v0.8.1`.
+      - Then, in this project (Claude): the report checked against git and recorded here; this
+        site repinned to 0.8.1 (`composer.json`, lock, `bin/tools-pin`); `bin/check` and the
+        tests items 2 and 5 touch; a pull request. No deploy: the tools never reach the site.
+        The starter keeps 0.8.0 until its next change (to confirm with the user then).
+
+      | # | When | Who | What |
+      |---|---|---|---|
+      | 1 | First | The user | Opens `~/dev/dts-site-tools` in its own window (a new session) and types the line below. |
+      | 2 | During | The user and that session | Items 1, 3, 2, 4, 5, to tag `v0.8.1`; the user keeps its report. |
+      | 3 | After `v0.8.1` | The user | In `~/dev/hbMusic_wp_site`: pastes the report (after `resume` if this session was cleared). |
+      | 4 | Then | Claude, in this project | The report checked and recorded, the repin, its checks, a pull request. |
+
+      The line: `Read the tools 0.8.1 brief in ~/dev/hbMusic_wp_site/docs/planning/template-plan.md (I'm asking you to read it) and do it.`
+    - **Tools 0.8.1 done** (2026-11-30): #16 squash-merged as `1b11ae3`, tag `v0.8.1`
+      (annotated), main's files equal to the branch's before it was deleted; checked by Claude
+      against the tools repository (tag, merge, `CHANGELOG.md`'s 0.8.1 entry, `README.md`'s pin).
+      Done differently from the brief, each with the user's yes (Claude advising from this
+      project): item 1 covered 230 lines in 91 files, not 173 (other citation forms), and the
+      weekly test-server issue's text lost its citation too; British spellings made American in
+      10 files, a separate commit (four browser test titles, one log message; `aria-labelledby`
+      kept); item 2 put the form's spec and scenario check in `contact-form/` folders, left out
+      with a reason by `bin/test` (`tools/left-out-tests.sh`), the theme's form-styles test
+      requiring a page with a form only on a site with one (`siteHasContactForm`), and
+      `bin/dev-site` refusing `contact-form.txt` without its mail or messages file; the form's
+      paths are the tools' readonly names `CONTACT_FORM_FILE`, `CONTACT_FORM_MAIL_FILE`,
+      `CONTACT_FORM_MESSAGES_FILE` (this site's tests use none); item 4's removed details all
+      held in this site's own files, nothing to add; item 5 keeps exit status 1, the page check
+      and the PHP log apart (new PHP log lines never fail a deploy; an unreadable log does), and
+      a run with nothing to copy still runs the page check (scenario 53 asserts it). Checks: the
+      self-check 35 of 35; the deploy tests 65 of 65; a form-less copy of the starter on the
+      branch's tools: `bin/dev-site` passed, `bin/test` 21 of 21 groups, 161 browser tests, 0
+      skipped (its first run on 0.8.0: 7 groups failing, all fixed by item 2); the copy and its
+      four volumes removed. Found, not fixed (report only, the user): `docs/SITE_CHECKLIST.md`
+      section references in several of the tools' tests; the `SITE_DIR=starter` examples (2.5
+      decides `SITE_DIR`); Simple History's `trim()` deprecation (`class-helpers.php:60`) shown,
+      not failed, in the copy's debug log. **For the repin here:** `records/status.md` item
+      10.3 names the spec's old path; `hbmusic-dev` was stopped for the trial (data kept), so
+      `bin/dev-site` rebuilds it.
     - **Part B, decisions on the way** (the user, 2026-11-30): a replacement site's temporary
       preview is set up in `site.json` as `deploy.live`, behind its password, and at launch
       `deploy.live` is switched to the real live server (the tools require `deploy.live`
@@ -1704,6 +1787,27 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
       `contact-form.spec.ts` (`docs/SITE_CHECKLIST.md`'s mention is a dated record and stays).
       This site's own "booking" wording (its form books gigs: `site-facts.json`'s reasons, the
       form's mail body, the records) stays; only the shared code's and the tools' names change.
+    - **Part C done** (2026-11-30): #132 squash-merged as `d27c15b` (branch commit `5409229`).
+      The tools raised to 0.8.0 (only `dts/site-tools` changed in the lock) and the workflows
+      rewritten by `bin/tools-pin`; the three config files and the test page's shortcode title
+      renamed; 22 theme files and `docs/ROUTINES.md` and `docs/DEVELOPER_GUIDE.md` copied from
+      starter `v0.3.0`, each first confirmed identical to `v0.2.0` here and compared byte for byte
+      with the tag after the copy; by hand: `Version` 0.2.3, the heading "Contact form", the
+      project's `CLAUDE.md` naming starter 0.3.0. Also, both caused by the spec's rename:
+      `docs/ENVIRONMENTS.md` line 23 (besides line 21) and the status sheet's item 10.3 (found by
+      `bin/check`'s first run). Checks: `bin/check` 30 of 30; the full `bin/test` 22 of 22 groups,
+      249 browser tests passed, 4 skipped by design; #132's two checks passed. The review's one LOW
+      to carry is in 2.5's entry. Deployed by the user to staging and live: on each, rsync changed
+      24 theme files (9 new, none deleted) as previewed, git agreeing, the second dry run empty,
+      every page passing, no new PHP log lines. Live's Book page compared before and after: the
+      same but for CSS comments and one stylesheet's version. **Open, not known yet:** the
+      "not a robot" check shows nothing on staging or live (normal and incognito windows), though
+      its markup and Cloudflare's script are on the page, the policy allows Cloudflare, both
+      widgets are Managed (staging's checked in Cloudflare), and Cloudflare's frame starts; a
+      request sent from live's form arrived (the user, 2026-11-30), so the check passes. Most
+      likely Cloudflare now passes a trusted visitor without showing anything (not confirmed;
+      Cloudflare's docs read so far do not say what Managed shows then). Not caused by the
+      deploy: live's page is unchanged by it.
     - **Later, each in its named step:** item 13, the setup at the host (FluentSMTP and Wordfence
       on the server, Turnstile keys, Brevo, Pushover, the form typed in by hand, two-factor),
       written while doing it for the DTS website: 2.5's gap list; item 14, the GitHub settings of
