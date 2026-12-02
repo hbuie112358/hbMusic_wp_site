@@ -4,14 +4,17 @@
 # once recorded here: docs/session-history.md, which resume does not read.
 project: hbMusic_wp_site
 project_state_version: 1
-timestamp: 2026-12-02T15:30:00-05:00
+timestamp: 2026-12-02T11:08:00-05:00
 current_branch: docs/record-2.4-done
-last_commit: 6146be0
+last_commit: bdcae49
 working_mode: none
 active_plan: none
 
 last_work: >
-  2026-12-02 (thirty-sixth session). Template plan 2.5 started from this repository's session:
+  2026-12-02 (thirty-seventh session, short): resumed with no drift; the current piece of work
+  named "Create hb_music site and starter template" (time-current-work.txt, next to this
+  project's time log in ~/.claude); nothing else done, tools 0.8.2 not yet released.
+  The session before (thirty-sixth): Template plan 2.5 started from this repository's session:
   the DTS website's type decided, the old `website` repository's logo and palette kept and the
   repository deleted, `dts-website` created from the starter, three gaps found, tools 0.8.2's
   brief written. Then the DTS-wide work moved out of this repository: the template plan, its
@@ -50,8 +53,8 @@ verification:
 uncommitted_changes:
   - file: branches (this repository)
     why: >
-      docs/record-2.4-done, local, not pushed: on main cc18615 (even with origin/main), 4 commits
-      (3d070d5, 1ab9112, 55e55b3, 6146be0) plus this pause's commit; documentation only; reaches
+      docs/record-2.4-done, local, not pushed: on main cc18615 (even with origin/main), 5 commits
+      (3d070d5, 1ab9112, 55e55b3, 6146be0, bdcae49) plus this pause's commit; documentation only; reaches
       main with the 0.8.2 raise's pull request. No other local branches.
   - file: data/ (not versioned)
     why: >
@@ -61,7 +64,8 @@ uncommitted_changes:
       is behind (D27), deferred by the user 2026-12-02.
   - file: ~/.claude (the user commits it on the host)
     why: >
-      This project's time-log.csv (this pause's report), and settings.json, changed outside this
+      This project's time-log.csv (this pause's report), the new time-current-work.txt (untracked),
+      and settings.json, changed outside this
       session's edits (idleCompaction removed, autoCompactWindow 1000000 added for the Haiku and
       Opus models, cleanupPeriodDays moved to the top, still 365); most likely written by Claude
       Code's own settings, not confirmed; for the user to look at before committing. The
