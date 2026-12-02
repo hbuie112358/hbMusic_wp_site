@@ -4,199 +4,102 @@
 # once recorded here: docs/session-history.md, which resume does not read.
 project: hbMusic_wp_site
 project_state_version: 1
-timestamp: 2026-11-30T21:16:00-05:00
+timestamp: 2026-12-02T13:00:00-05:00
 current_branch: docs/record-2.4-done
-last_commit: 3d070d5
-working_mode: rolling-wave
-active_plan: docs/planning/template-plan.md
+last_commit: 55e55b3
+working_mode: none
+active_plan: none
 
 last_work: >
-  2026-11-30 evening (thirty-fifth session). 2.4f, starter 0.3.1, done, and with it 2.4. The
-  starter's own session ran the 2.4f brief with Claude checking each proposal here against the
-  files: F1-F4 approved, F4's bin/dev-site line reworded by the user; the first lock update hit
-  GitHub's anonymous allowance (the user chose to wait for the reset, no token); starter #3 merged
-  as c37ed62, tag v0.3.1, checked by Claude against the starter's git. Here: the report recorded,
-  two new "worth raising" items (12: the anonymous allowance and the guide's tools hand-raise
-  without COMPOSER_AUTH; 13: the tools' plugins/song-list/ "Left out" line); site-header.css and
-  site-carousel.css copied from v0.3.1 (byte-identical); bin/dev-site, bin/check 30 passed, the
-  dev-stylesheet-versions scenario passed; review gate clean; #134 squash-merged as cc18615 (both
-  required checks passed), by the git-runner. Not deployed: the user chose to send the two
-  comment-only stylesheets with the next deploy. The plan marks 2.4f and 2.4 done (3d070d5, local).
+  2026-12-02 (thirty-sixth session). Template plan 2.5 started from this repository's session:
+  the DTS website's type decided, the old `website` repository's logo and palette kept and the
+  repository deleted, `dts-website` created from the starter, three gaps found, tools 0.8.2's
+  brief written. Then the DTS-wide work moved out of this repository: the template plan, its
+  notes and four findings files now live in `dts-operations` (~/dev/dts-operations, private),
+  worked in that repository's own session; this repository keeps the rebuild plan (paused, 9u
+  waiting) and its own open items.
 
 next_action: >
-  2.5, the DTS website (stage 2's last step), from starter v0.3.1. Start by reading the 2.5 entry
-  with the user and proposing its first part; the entry lists: the website repository's logo saved
-  and checked first, then that repository deleted, dts-website created fresh from the starter with
-  the starter version recorded, the host setup, SITE_DIR's fate, form.css's fixed sizes if needed,
-  and noting every gap met while building (whether Claude needs more than the guides). The local
-  commit 3d070d5 on docs/record-2.4-done goes out with 2.5's first pull request of this repository.
+  Nothing of this site's own is in progress. The next work here is the tools 0.8.2 raise, done in
+  this repository's session from the line the dts-operations session gives the user once tools
+  v0.8.2 exists (composer.json, the lock, bin/tools-pin, bin/check, a pull request also carrying
+  docs/record-2.4-done's commits). Until 0.8.2, this repository's own check fails on the
+  cross-spawn advisory (GHSA-ghv9-86vm-4v8m), as the template plan's 2.5 entry records.
 
 verification:
   wordpress_version: 7.1.5 on live and staging, 7.1.4 on the dev site (to raise; 2026-11-23)
-  checks: "#134 (cc18615): check / check and check / dev-site passed; before it, bin/check 30 passed, the dev-stylesheet-versions scenario passed (14 stylesheets). The last full local bin/test here: 22 of 22 groups, 249 passed, 4 skipped by design (tools 0.8.1 repin)."
-  tools: "dts-site-tools main 1b11ae3, tag v0.8.1, clean; this site and the starter both on 0.8.1."
-  starter: "dts-site-starter main c37ed62 (tag v0.3.1), clean; a stale local remote-tracking ref remotes/origin/fix/starter-0.3.1 left (git -C ~/dev/dts-site-starter fetch --prune clears it); its site-header.css and site-carousel.css byte-identical to this site's."
-  handbook: "~/dev/dts-handbook main 18752c6, clean (H105 added 2026-11-30)."
-  repositories_public: "dts-site-tools, dts-site-hardening, dts-editing-help, dts-site-starter all public (checked 2026-11-30)"
-  site_packages: "dts/song-list v0.2.1 (6e050c1), dts/editing-help v0.1.1 (da3f399), dts/site-hardening v0.4.0 (9d59a9b); the starter's own list the same without Song List"
-  plugin_repositories: "dts-site-hardening main 9d59a9b (tag v0.4.0); dts-song-list main 45ec9b1, dts-editing-help main 8011e4b; each clean, no other branches (checked 2026-11-30)"
+  checks: "#134 (cc18615): check / check and check / dev-site passed; before it, bin/check 30 passed. The last full local bin/test: 22 of 22 groups, 249 passed, 4 skipped by design (tools 0.8.1 repin). The installed tools pin cross-spawn 7.0.6, so the npm audit check now fails (advisory published 2026-12-01)."
+  tools: "this site on dts-site-tools 0.8.1."
+  site_packages: "dts/song-list v0.2.1 (6e050c1), dts/editing-help v0.1.1 (da3f399), dts/site-hardening v0.4.0 (9d59a9b)"
   branch_protection: "main requires check / check and check / dev-site (GitHub Actions), strict"
-  merge_settings: "this repository, dts-site-tools, dts-site-starter and the three plugin repositories allow squash merges only; GitHub deletes the head branch after a merge"
   deployed: "staging and live both run d27c15b (deployed by the user 2026-11-30), theme Version 0.2.3; main's later commits (#133, #134) change no theme behavior (#134: two stylesheet comments, waiting for the next deploy by the user's choice). Video pictures in dts-theme-video-pictures on live (4) and on staging. The old hbmusic-video-pictures still on live."
-  turnstile_keys: "staging and live use different Turnstile widgets (site keys 0x4AAAAAAF3zj7... and 0x4AAAAAAGFQ6o..., public); staging's widget mode is Managed (the user checked in Cloudflare, account level, Turnstile page)"
-  local_dev_sites: "this site's dev site (hbmusic-dev) running on 10102 and 10103, rebuilt 2026-11-30 on cc18615's files; the starter's (dts-starter-dev) stopped, data kept"
-  scrollbar_contrast: "the carousel scrollbar's accent-6 on accent-5: 4.60:1 on the starter, 9.89:1 here (WCAG formula, 2026-11-30)"
+  turnstile_keys: "staging and live use different Turnstile widgets (site keys 0x4AAAAAAF3zj7... and 0x4AAAAAAGFQ6o..., public); staging's widget mode is Managed"
+  local_dev_sites: "this site's dev site (hbmusic-dev) running on 10102 and 10103, rebuilt 2026-11-30 on cc18615's files; it is stopped by name before dts-website's or the starter's dev site starts"
   screenshots_baseline: "screenshots/baseline/ (ignored by git): taken 2026-11-27 before the rename, from cd8e6b6's theme"
   env: ".env's COMPOSE_FILE is vendor/dts/site-tools/compose.dev.yaml:compose.site.yaml"
-  github_rate_limit: "Composer's GitHub downloads run unauthenticated (60 requests an hour, shared by every run on the computer); ran out in 2.4f's lock update (waited out); the plan's worth-raising item 12"
   repin_command: "In docs/DEVELOPER_GUIDE.md (Updates, 'A pin can be raised by hand'): edit the pin, then the tools' install command with composer.lock writable and composer update dts/site-tools, then bin/tools-pin"
   hosts_db_access: "staging's and live's databases are read in hPanel's phpMyAdmin (the SSH keys only copy files); both use table prefix wp_"
   rootless_docker: "Docker runs rootless here: a container's root is the user, so Composer runs without -u"
-  git_runner_watch: "the git-runner's 'gh pr checks --watch' needs the Bash tool's timeout set to 600000 ms; right after gh pr create, a 'until gh pr checks --required | grep -q \"check / \"' wait of up to 120 s before the watch worked (#134)"
 
 uncommitted_changes:
   - file: branches (this repository)
     why: >
-      docs/record-2.4-done, local, not pushed: 1 commit on main cc18615 (even with origin/main),
-      3d070d5 (2.4f and 2.4 marked done), plus this pause's commit; documentation only, reaches
-      main with 2.5's first pull request here (the user, 2026-11-30). No other local branches.
-  - file: ~/dev/dts-site-tools, ~/dev/dts-site-starter, ~/dev/dts-handbook
-    why: Each on main, clean, pushed (tools 1b11ae3 v0.8.1, starter c37ed62 v0.3.1, handbook 18752c6).
+      docs/record-2.4-done, local, not pushed: on main cc18615 (even with origin/main), with
+      3d070d5, 1ab9112, 55e55b3 and this move's commit; documentation only; reaches main with the
+      0.8.2 raise's pull request. No other local branches.
   - file: data/ (not versioned)
-    why: Unchanged; its off-computer backup is still behind from the 2026-11-22 and 2026-11-23 records (D27).
+    why: >
+      data/dts-website/ (the content brief, the DTS logo and the Hugo site's palette) is identical
+      to ~/dev/dts-website/data/ and is deleted later with the user's yes. Since `website` was
+      deleted, this computer holds the only copies of the logo; the off-computer backup of data/
+      is behind (D27), deferred by the user 2026-12-02.
   - file: ~/.claude (the user commits it on the host)
-    why: Only this project's time-log.csv (this pause's report).
-  - file: the session scratchpad
-    why: Only the dev-site and check logs of this session; nothing to keep.
+    why: projects/-home-hb-dev-dts-operations/ (the 14 working-style memory notes copied there, 2026-12-02), and this project's time-log.csv at the next pause.
 
 pending_decisions:
-  - >
-    Dates (found at this pause, not fixed): the plan's 2.4f and 2.4 records (Current position, the
-    2.4f entry, the 2.4 step) say 2026-12-01, taken from the starter's report in UTC; the user's
-    local date was still 2026-11-30 (the pause ran at 21:16 -05:00). Claude recommends changing
-    them to 2026-11-30, the starter's changelog date, in a small commit on docs/record-2.4-done;
-    the user's yes first.
   - >
     The next deploy carries #134's two comment-only stylesheets (the user, 2026-11-30: not deployed
     on their own).
   - >
-    Later, recorded in the plan: SITE_DIR kept or removed (2.5); the "unauthenticated downloads"
-    item (worth raising 12: a read-only token for local runs, and COMPOSER_AUTH in the starter
-    guide's tools hand-raise); worth raising 13 (the tools' plugins/song-list/ "Left out" line, to
-    check); from 0.8.1's report (not fixed, the user): docs/SITE_CHECKLIST.md references in the
-    tools' tests, the SITE_DIR=starter examples.
+    Not known yet: the "not a robot" check shows nothing on staging or live, while its markup and
+    Cloudflare's script are on the page; most likely Cloudflare passes a trusted visitor without
+    showing anything (not confirmed). Next look, if wanted: Cloudflare's docs on what Managed shows
+    when it passes a visitor, or another device or network.
   - >
-    Not known yet (the plan's 2.4e entry, "Part C done"): the "not a robot" check shows nothing on
-    staging or live, normal and incognito windows, while its markup and Cloudflare's script are
-    on the page, the policy allows Cloudflare, both widgets are Managed and Cloudflare's frame
-    starts; a request from live's form arrived. Most likely Cloudflare passes a trusted visitor
-    without showing anything (not confirmed). Not caused by the deploy. Next look, if wanted:
-    Cloudflare's docs on what Managed shows when it passes a visitor, or another device or network.
-  - >
-    Seen 2026-11-30 (shown, not failed, on this dev site and the starter's): Simple History's
-    class-helpers.php:60 trim() deprecation in the debug log; other people's code (E7).
+    Seen 2026-11-30 (shown, not failed): Simple History's class-helpers.php:60 trim() deprecation in
+    the dev site's debug log; other people's code (E7).
   - >
     For the user, when convenient: turn off SonarQube's php:S101 and php:S116 in the VS Code user
-    settings (the plan's Current position has the lines). Later, when the user chooses: move the
-    project's CLAUDE.md language rules into a new PHP standards file in ~/.claude (proposed first).
-    Declined for now (2026-11-30): a global "end with the ask" line in WORKING_STYLE.md.
+    settings (the template plan's Current position has the lines). Later, when the user chooses:
+    move this repository's CLAUDE.md language rules into a new PHP standards file in ~/.claude
+    (proposed first), part of one standards file per language (the user, 2026-12-02).
   - >
     To discuss at a good point (the user): keeping the files loaded at resume from growing
-    unnoticed (both CLAUDE.md files and their imports, MEMORY.md, resume-state.yaml, the plan's
-    Current position): a way to watch their size, and other places for additions.
-  - >
-    For the user, about 2026-12-04: delete hbmusic-video-pictures in live's
-    public_html/wp-content/uploads/ (the copy in dts-theme-video-pictures is in use). Staging never
-    had one.
-  - >
-    The plan's "worth raising": (3) updating the tools while the dev site runs empties its dev-only
-    plugins; (4) Site Hardening's composer.json description; (5) bin/screenshots does not wait for
-    web fonts; (7) a pattern change without a theme Version raise passes every check (LOW); (8) the
-    tools' self-check trusts a COMPOSER_RUNTIME_BIN_DIR set in the shell (LOW); (12), (13) above.
-  - >
-    2.5's entry: the host setup, a private repository's GitHub settings (the first private site),
-    form.css's fixed sizes if needed, SITE_DIR's fate.
-  - >
-    Not known: why a live video picture looked missing to the user on 2026-11-30 morning while
-    every picture loaded from outside; it came back; the user called it settled.
-  - >
-    Not confirmed: why PHPStan printed advice addressed to AI agents only in Claude's direct runs
-    with errors and not in bin/check's container; judged harmless with the user.
-  - >
-    No written way to run a single browser spec or scenario as bin/test does; worth a bin/test
-    option or a line in docs/TOOLS.md, in a later tools release. (A scenario runs alone with
-    COMPOSER_RUNTIME_BIN_DIR="$PWD/bin" bash vendor/dts/site-tools/tests/scenario/<group>/<name>.sh,
-    used 2026-11-30.)
-  - >
-    Not known yet: a WP-CLI probe on the dev site (wp eval of the theme Version and the pattern
-    registry) printed an empty version and "missing" while the page rendered the logo; not
-    investigated.
-  - >
-    The plugin repositories' released tags dts-song-list v0.2.1 and dts-editing-help v0.1.1 still
-    name dts/site-tools dev-feat/dts-plugins in require-dev (metadata only).
-  - >
-    LOW from earlier reviews, left by the user's choice: bin/versions-check's unset SITE_DIR has no
-    test; downloaded plugins are not checked read-only on the dev site; the site-side names check
-    runs in bin/dev-site only; plugin-check.yml repeats the install command; SONGLIST_VERSION not
-    checked against its header; COMPOSER_AUTH in the whole bin/dev-site step; TESTS_LEFT_OUT may
-    name a scenario-only folder; the downloaded plugins' header "(git, Composer)"; the component
-    checks run for every site; the example-page match counts a class ending in a component's
-    name; the 0.3.1 entry's items (the template plan and docs/session-history.md).
-  - >
-    In ~/.claude, later: the two pointer files (code_review_keyword.md, code_review_methodology.md)
-    removed once no project names them; each other project gets PROJECT_UPGRADE.md part C at its
-    next session start.
-  - >
-    Possible later improvements (T29): the carousel stylesheet only on pages with a carousel; the
-    youtube-nocookie.com frame in the policy only where a page has a video.
-  - >
-    Offered, not yet decided: a read-only check on the server that each place's key reaches only
-    its own folders (T11's restriction).
-  - >
-    To watch: this site's and the starter's first weekly Dependabot plugin update, the first real
-    run of the squash merge step. Not known yet: why Dependabot ignored "@dependabot rebase" on the
-    tools' #2.
-  - >
-    The handbook's follow-ups for the user: listed in the handbook's WORKING_DRAFT.md, "Open
-    items". Whether squash merging becomes a handbook rule for every DTS repository.
-  - "The template plan's open decisions (its Current position): toolkit/github.md's trap on pinning reusable workflows (T17)."
+    unnoticed (both CLAUDE.md files and their imports, MEMORY.md, resume-state.yaml): a way to
+    watch their size, and other places for additions.
+  - For the user, about 2026-12-04: delete hbmusic-video-pictures in live's public_html/wp-content/uploads/ (the copy in dts-theme-video-pictures is in use). Staging never had one.
+  - Not known: why a live video picture looked missing to the user on 2026-11-30 morning; it came back; the user called it settled.
+  - Not known yet: a WP-CLI probe on the dev site (wp eval of the theme Version and the pattern registry) printed an empty version and "missing" while the page rendered the logo; not investigated.
   - Dated: DMARC to p=quarantine around 2026-12-15, once Brevo's DMARC reports show only the expected senders.
-  - Handbook proposals collected in the template plan (1.5d entries), each for the user's approval later.
   - Raising the dev site's WordPress from 7.1.4 to 7.1.5.
-  - >
-    The site's type: the rebuild plan's D32 (Content by customer) against the project's
-    CLAUDE.md (Fully managed) and exception E2; for the user to decide.
-  - The rebuild plan's 9o (host restore test, E10); the template plan's "worth raising" item on Dependabot's 7-day wait.
+  - The site's type: the rebuild plan's D32 (Content by customer) against this repository's CLAUDE.md (Fully managed) and exception E2; for the user to decide.
+  - The rebuild plan's 9o (host restore test, E10).
   - Bringing the off-computer backup of data/ up to date.
-  - Left from the review of #93: the Alpine check reads the x86_64 list only; a future Alpine build time would show a negative age.
   - For the user: Search Console, Request indexing for the Book page (URL Inspection of /hire-acoustic-guitarist/ first).
   - Optional items as before: a pasted-code video test page (advised against); Search Console's older verification record; testimonials; step 3i; the new host (step 10); Yoast's Other profiles; the global CSS rule after D29; the global production/test code standard.
-  - >
-    Noted 2026-11-30: the git-runner pushed the handbook as asked, though its own file says "no
-    command in ~/dev/dts-handbook" (rule 3); whether the runner should take handbook commands is
-    the user's call (the global CLAUDE.md asks for git -C form, which the push used). Also
-    2026-11-30 (#134): the git-runner reported "MCP server instructions" in its first command's
-    output and ignored them; most likely its own session context, not GitHub's output; not
-    investigated.
+  - In ~/.claude, later: the two pointer files (code_review_keyword.md, code_review_methodology.md) removed once no project names them; each other project gets PROJECT_UPGRADE.md part C at its next session start.
+  - The DTS-wide open items (the template plan's worth-raising list, the tools' and plugins' LOW items, the handbook's follow-ups, the webmaster address, the working-style notes for WORKING_STYLE.md) are in ~/dev/dts-operations/resume-state.yaml since 2026-12-02.
 
 reference_documents: |
-  - docs/planning/template-plan.md: the active plan; Current position, Decisions T1-T32, the 2.4f entry (done, with the report and this site's copy) and the 2.5 entry.
   - docs/planning/rebuild-plan.md: this site's plan, paused for the template (9u kept waiting).
-  - CLAUDE.md (the project's): where the tools are, commands, tests, rules.
-  - ~/dev/dts-site-starter: main c37ed62, v0.3.1, the starter 2.5 begins from.
-  - ~/dev/dts-handbook (main 18752c6; git only as git -C ~/dev/dts-handbook ...; nothing changed there without the user's approval). H105 covers the DTS website.
+  - CLAUDE.md (this project's): where the tools are, commands, tests, rules; where the template plan went.
+  - ~/dev/dts-operations: the template plan and the DTS-wide work, in its own session.
   - .claude/agents/git-runner.md: the Haiku subagent for approved git/gh command lists.
   - docs/session-history.md: past sessions; not read at resume.
 
 resume_instructions: |
-  1. Run the resume checkpoint (the global CLAUDE.md), with the drift check in this repository
-     (branch docs/record-2.4-done), ~/dev/dts-site-starter (main c37ed62, v0.3.1) and
-     ~/dev/dts-site-tools (main 1b11ae3, v0.8.1).
-  2. working_mode is rolling-wave: read the template plan's Current position, the Decisions, and
-     the 2.5 entry in full (2.4f's entry only if needed).
-  3. First ask the user about the dates item (2026-12-01 to 2026-11-30 in the plan's 2.4f/2.4
-     records). Then 2.5: read its entry with the user and propose its first part; nothing in the
-     organization (deleting website, creating dts-website) without the user's yes for that step.
-     Open every reply with the step being worked on; give the user's steps in one When/Who/What
+  1. Run the resume checkpoint (the global CLAUDE.md), with the drift check in this repository.
+  2. No working mode: the rebuild plan is paused for the template, whose work happens in
+     ~/dev/dts-operations. If the user brings the tools 0.8.2 raise's line, do that raise here.
+  3. Open every reply with the step being worked on; give the user's steps in one When/Who/What
      table in their real order; word details plainly; end with one clear question.
-  4. This pause's commit is on docs/record-2.4-done; it reaches main with 2.5's first pull request.

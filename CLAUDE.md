@@ -85,9 +85,11 @@ The places code passes through, in order (agreed with the user on 2026-11-04):
   editing `site-packages/`.
 - `data/`: not versioned; the site's real content and one-time data: the song list, the pages'
   wording and import file, and the photos.
-- `docs/planning/template-plan.md`: the active plan since 2026-11-20 (rolling-wave mode), the
-  brochure-site template built from this project; its Current position says where the work
-  stands.
+- The template plan (the brochure-site template built from this project; the "template plan"
+  and its T numbers named in this file), with its notes and findings: since 2026-12-02 in
+  `dts-operations`, DTS's private coordination repository (`~/dev/dts-operations`,
+  `docs/planning/template-plan.md`), worked in that repository's own session; its history up to
+  the move stays in this repository's git (last here at `55e55b3`).
 - `docs/planning/rebuild-plan.md`: this site's own plan, paused for the template; its Current
   position keeps 9u waiting.
 - `site.json`: the site's facts the tools read instead of naming this site (template plan T7):
