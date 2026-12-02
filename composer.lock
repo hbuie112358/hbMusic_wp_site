@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "05f26b8cc37edc9200755de51c1e04c6",
+    "content-hash": "91ab79e40a6d2fac90fd612b1be1a125",
     "packages": [],
     "packages-dev": [
         {
@@ -106,16 +106,16 @@
         },
         {
             "name": "dts/site-tools",
-            "version": "v0.8.1",
+            "version": "v0.8.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/direct-technical-solutions/dts-site-tools.git",
-                "reference": "1b11ae3bf047aa22f774fa050e4c4f08e8dfdcb8"
+                "reference": "9e073123237cb0a49feae624dd1bdbaf6d78013b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/direct-technical-solutions/dts-site-tools/zipball/1b11ae3bf047aa22f774fa050e4c4f08e8dfdcb8",
-                "reference": "1b11ae3bf047aa22f774fa050e4c4f08e8dfdcb8",
+                "url": "https://api.github.com/repos/direct-technical-solutions/dts-site-tools/zipball/9e073123237cb0a49feae624dd1bdbaf6d78013b",
+                "reference": "9e073123237cb0a49feae624dd1bdbaf6d78013b",
                 "shasum": ""
             },
             "require": {
@@ -147,10 +147,10 @@
             "description": "The tools that check, test and deploy a DTS WordPress site: run on the developer's computer and in CI, never installed on the website.",
             "homepage": "https://github.com/direct-technical-solutions/dts-site-tools",
             "support": {
-                "source": "https://github.com/direct-technical-solutions/dts-site-tools/tree/v0.8.1",
+                "source": "https://github.com/direct-technical-solutions/dts-site-tools/tree/v0.8.2",
                 "issues": "https://github.com/direct-technical-solutions/dts-site-tools/issues"
             },
-            "time": "2026-12-01T00:29:31+00:00"
+            "time": "2026-12-02T20:09:16+00:00"
         },
         {
             "name": "php-stubs/wordpress-stubs",
