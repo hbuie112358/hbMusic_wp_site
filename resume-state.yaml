@@ -64,8 +64,9 @@ uncommitted_changes:
       is behind (D27), deferred by the user 2026-12-02.
   - file: ~/.claude (the user commits it on the host)
     why: >
-      This project's time-log.csv (this pause's report), the new time-current-work.txt (untracked),
-      and settings.json, changed outside this
+      This project's time-log.csv (this pause's report), the new time-finished/ folder (the
+      finished "Create hb_music site and starter template" report, 2026-12-02; time-current-work.txt
+      deleted, so the next resume asks for the new piece of work's name), and settings.json, changed outside this
       session's edits (idleCompaction removed, autoCompactWindow 1000000 added for the Haiku and
       Opus models, cleanupPeriodDays moved to the top, still 365); most likely written by Claude
       Code's own settings, not confirmed; for the user to look at before committing. The
