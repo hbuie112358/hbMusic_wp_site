@@ -35,7 +35,7 @@ concurrency:
 jobs:
   versions:
     # Pinned by commit, not by tag: a tag can be moved to different code, a commit cannot.
-    uses: direct-technical-solutions/dts-site-tools/.github/workflows/site-versions.yml@1b11ae3bf047aa22f774fa050e4c4f08e8dfdcb8 # v0.8.1
+    uses: direct-technical-solutions/dts-site-tools/.github/workflows/site-versions.yml@9e073123237cb0a49feae624dd1bdbaf6d78013b # v0.8.2
     with:
       # The weekly run has no inputs, so it takes the usual wait.
       cooldown-days: ${{ inputs.cooldown-days || '7' }}
