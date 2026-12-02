@@ -4,9 +4,9 @@
 # once recorded here: docs/session-history.md, which resume does not read.
 project: hbMusic_wp_site
 project_state_version: 1
-timestamp: 2026-12-02T13:00:00-05:00
+timestamp: 2026-12-02T15:30:00-05:00
 current_branch: docs/record-2.4-done
-last_commit: 55e55b3
+last_commit: 6146be0
 working_mode: none
 active_plan: none
 
@@ -17,7 +17,13 @@ last_work: >
   brief written. Then the DTS-wide work moved out of this repository: the template plan, its
   notes and four findings files now live in `dts-operations` (~/dev/dts-operations, private),
   worked in that repository's own session; this repository keeps the rebuild plan (paused, 9u
-  waiting) and its own open items.
+  waiting) and its own open items. After the move, in dts-operations (from this session, each
+  with the user's yes): its role written into its CLAUDE.md (plans across repositories, process
+  changes and where they land, briefs and checks, new sites, the overview; the handbook's changes
+  drafted and written from there), T3 changed (the coordination's time logged there, each
+  repository's own work in its own log), all pushed (dts-operations main 5fd7c29). The user
+  committed ~/.claude's new dts-operations memory folder (43e6800) and went on in a
+  dts-operations session; this session was left open for questions, then paused.
 
 next_action: >
   Nothing of this site's own is in progress. The next work here is the tools 0.8.2 raise, done in
@@ -44,9 +50,9 @@ verification:
 uncommitted_changes:
   - file: branches (this repository)
     why: >
-      docs/record-2.4-done, local, not pushed: on main cc18615 (even with origin/main), with
-      3d070d5, 1ab9112, 55e55b3 and this move's commit; documentation only; reaches main with the
-      0.8.2 raise's pull request. No other local branches.
+      docs/record-2.4-done, local, not pushed: on main cc18615 (even with origin/main), 4 commits
+      (3d070d5, 1ab9112, 55e55b3, 6146be0) plus this pause's commit; documentation only; reaches
+      main with the 0.8.2 raise's pull request. No other local branches.
   - file: data/ (not versioned)
     why: >
       data/dts-website/ (the content brief, the DTS logo and the Hugo site's palette) is identical
@@ -54,7 +60,12 @@ uncommitted_changes:
       deleted, this computer holds the only copies of the logo; the off-computer backup of data/
       is behind (D27), deferred by the user 2026-12-02.
   - file: ~/.claude (the user commits it on the host)
-    why: projects/-home-hb-dev-dts-operations/ (the 14 working-style memory notes copied there, 2026-12-02), and this project's time-log.csv at the next pause.
+    why: >
+      This project's time-log.csv (this pause's report), and settings.json, changed outside this
+      session's edits (idleCompaction removed, autoCompactWindow 1000000 added for the Haiku and
+      Opus models, cleanupPeriodDays moved to the top, still 365); most likely written by Claude
+      Code's own settings, not confirmed; for the user to look at before committing. The
+      dts-operations memory folder was committed by the user (43e6800).
 
 pending_decisions:
   - >
