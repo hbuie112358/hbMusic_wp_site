@@ -147,8 +147,13 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   2.4e entry), this site repinned (#133, `6254bb5`). 2.4f, starter 0.3.1, released (starter #3,
   `c37ed62`, tag `v0.3.1`, 2026-12-01; "Starter 0.3.1 done" in its entry); this site's copy of its
   two comment changes merged (#134, `cc18615`), not deployed (the user: with the next deploy). So
-  2.4 is done (2026-12-01).** **Next: 2.5,** the
-  DTS website, which the handbook covers (H105, the user, 2026-11-30). **The user, about 2026-12-04:** delete
+  2.4 is done (2026-12-01).** **Now: 2.5,** the
+  DTS website, which the handbook covers (H105, the user, 2026-11-30): type Fully managed,
+  Brochure, hosting later; part 1 done (the logo and the old palette kept, `website` deleted);
+  `dts-website` created and cloned, its own session not started; three gaps found and the order
+  agreed (2026-12-02, its entry): **next, tools 0.8.2** (`cross-spawn`'s advisory, and no
+  auto-merge on an unprotected `main`) in its own session from the brief in 2.5's entry, then
+  the raises here, in the starter and in `dts-website`. **The user, about 2026-12-04:** delete
   `hbmusic-video-pictures` in live's uploads (staging never had one).
   **Pull requests merge by squash**
   (the global `WORKING_STYLE.md`, the user, 2026-11-26).
@@ -222,8 +227,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   `plugins/song-list/` on the starter, which looks like the first site's plugin named in the
   shared tools; to check whether it is a generic rule (DTS plugin tests left out when the site
   does not list the plugin) or a leak.
-- **Then:** 2.5 (stage 2's last step), from starter `v0.3.1`; not before the user's next session
-  (the user, 2026-12-01). The rest of 2.3 (the
+- **Then:** the rest of 2.5 (stage 2's last step), as its entry's agreed order says. The rest of 2.3 (the
   components plugin) waits for T29's conditions.
 - **Kept waiting, not forgotten (the user, 2026-11-20):** the rebuild plan's **9u**, the booking
   form's message when the "not a robot" check has not finished. The template came first by the
@@ -1938,7 +1942,7 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
     `docs/ROUTINES.md`, the handbook) rather than repeating it (the user, 2026-11-24);
   - handbook chapter 7's wording on the starter and the shared pieces brought up to date,
     proposed to the user once the starter exists and written only with the user's approval.
-- [ ] **2.5 The second site** started from the starter; the template adjusted along the way
+- [~] **2.5 The second site** started from the starter; the template adjusted along the way
   (H29: what is truly shared is only known with a second site in view).
   **How Claude knows what to do on a new site** (the user, 2026-11-28): while building the site,
   note every gap: what the user or Claude had to work out, a question the files did not answer,
@@ -1962,3 +1966,98 @@ fixed in one home, a site's repository only listing which ones it uses and at wh
   what GitHub's free plan allows private repositories (branch protection, required checks,
   minutes; handbook `toolkit/github.md`) (the user, 2026-11-24).
   The trial repository `composer-dependabot-trial` was deleted by the user, 2026-11-21.
+  - **The site's type** (the user, 2026-12-02): Fully managed, Brochure; the hosting decided at
+    the starter guide's step 7 (`STARTING_A_SITE.md`, "The host and the first deploy"). Not
+    answered yet: whether DTS's webmaster address exists (handbook chapter 7, step 2).
+  - **Part 1 done (2026-12-02): what was kept from `website`.** Its one logo file (a 1752 × 898 PNG,
+    an off-white background of about `#F7F6F5`, no transparency, a shaded 3D picture, no vector
+    version) and the Hugo site's palette (`assets/css/tokens.css`, already taken from the logo and
+    checked for contrast, system fonts only), each copied and its fingerprint checked against
+    GitHub's; the rest was a shell (pages under 100 bytes) and Hugo-only files. With them, a
+    content brief the user brought from another model (audiences, tone, pages, the showcase and
+    its four projects, the case-study sections); Claude's reading of it (useful for what the site
+    says, not for how it is built, which the starter, the tools and the handbook set) is in the
+    brief's opening note. The three files are kept outside every repository, in this project's
+    `data/dts-website/` and the new site's `data/`. Then the user deleted `website`; GitHub
+    confirmed it gone.
+  - **Part 2 under way (2026-12-02): `dts-website` created.** By the user from the starter
+    (`v0.3.1`, its `main` `c37ed62`), public, cloned to `~/dev/dts-website`, the TypeScript
+    standards import approved once in the terminal; the three files copied into its `data/`
+    (fingerprints equal, its `.gitignore` leaving them out). Its own session has not started.
+  - **Gaps found so far** (the list this step keeps):
+    1. **A new site merges Dependabot's plugin updates without checks until `main` is
+       protected.** Minutes after `dts-website` was created, Dependabot opened its first plugin
+       update (Simple History 5.37.0 to 5.37.1, Yoast SEO 28.9 to 29.0), and the tools'
+       plugin-updates workflow squash-merged it 17 seconds later, while its checks were still
+       running (#1, 2026-12-02 14:03 UTC). Cause, confirmed: its `main` had no protection
+       (GitHub: "Branch not protected"), so `gh pr merge --auto` had nothing to wait for, while
+       the workflow's own comment says "the required checks still decide". The guide sets the
+       protection last (its step 5), but the workflows and Dependabot run from the first commit.
+       The merged update itself passed `check / dev-site`. Fix: tools 0.8.2's item 2 (below), and
+       the guide setting the protection right after the repository is created (the starter's
+       next change).
+    2. **A new advisory against the shared tools.** That run's `check / check` failed on one check
+       only, "npm security audit (the scripts' checker)": `cross-spawn` 7.0.6, critical,
+       GHSA-ghv9-86vm-4v8m (command injection on Windows when spawning batch files; first patched
+       version 7.1.0; published 2026-12-01 02:58 UTC). It comes with ESLint (`^7.0.6`) in the
+       tools' `tools/js-check/`; tools `1b11ae3` and this site's installed tools pin the same
+       7.0.6, so this site and the starter fail the same check at their next run. Not a gap of
+       the template, only timing; fixed by tools 0.8.2's item 1 and each site's raise.
+    3. **Designing locally before a host exists** (the user, 2026-12-02: the site designed and
+       seen locally first, the host chosen later). The handbook (chapter 7: the dev site at step
+       4, the host at step 5) and the guide (steps 1 to 6 local, the host at step 7) already
+       allow it: the theme names no domain, and the dev site has stand-in Turnstile keys and its
+       own mail inbox. Two gaps: the guide's "Before starting" asks for the webmaster address,
+       which only the live site's accounts need (correctly: before step 7); and
+       `FIRST_CONTENT.md` builds the real content at the host, while `bin/dev-site` starts from an
+       empty database each run, so pages typed into the dev site are lost at the next rebuild.
+       Settled in the `dts-website` session before real pages are written, the user choosing:
+       the real pages as the dev site's test pages (`tests/dev-content/`, public, rebuilt every
+       run; the About details only with the user's yes), or pages built in the dev site's editor
+       and exported to `data/` before each rebuild, imported at launch like the guide's temporary
+       preview (H102). The instructions (the starter's guides; perhaps one handbook line, with the
+       user's approval) are written after `dts-website` has done it, in the starter's next
+       release.
+  - **The order agreed** (the user, 2026-12-02): (1) tools 0.8.2 in its own session, from the
+    brief below; (2) this site raised to 0.8.2 here, its pull request also carrying
+    `docs/record-2.4-done`'s commits; (3) the starter raised to 0.8.2 from a short brief written
+    here, with the guide's protection-first change; (4) the `dts-website` session: raise to 0.8.2,
+    set its GitHub settings with the branch protection first, then the guide from step 1.3.
+  - **Tools 0.8.2's brief** (the user, 2026-12-02: in its own session in `~/dev/dts-site-tools`).
+    The session works as 2.4e's fixes' brief says ("How the session works", "When its tag is
+    pushed", "No pause in a fix session"), with tag `v0.8.2`. Line numbers are those of tools
+    `1b11ae3` (`v0.8.1`). Order: item 1, then item 2.
+    - Item 1, `cross-spawn`: `tools/js-check/package-lock.json` moves to `cross-spawn` 7.1.0 or
+      a later 7.x (ESLint's range `^7.0.6` allows it), the lock file only, installed the way the
+      tools already install that folder (install scripts off); `package.json` changes only if
+      the lock cannot move otherwise, reported to the user first. Done when the audit passes and
+      the theme-script lint still runs on the self-check's examples. Any other advisory found by
+      then is reported to the user, not fixed on its own.
+    - Item 2, no auto-merge on an unprotected `main`: in `.github/workflows/site-plugin-updates.yml`,
+      the step "Switch on auto-merge" (86-102) first reads `repos/$REPOSITORY/branches/main` and
+      switches auto-merge on only when its `protection.required_status_checks.contexts` holds both
+      `check / check` and `check / dev-site`; otherwise it says that `main` requires no checks yet,
+      so the pull request waits for the user. Checked first, not assumed: that the workflow's
+      token (its `contents: write`, `pull-requests: write`) can read that endpoint; read with the
+      user's login it gives `protected` and the required contexts (2026-12-02), and the starter's
+      `docs/GITHUB_SETTINGS.md` sets branch protection, not a ruleset. Proposed to the user
+      first: whether the job then fails (Claude's recommendation: yes, so the run shows red on the
+      pull request) or ends without merging, and how the decision is tested (for example moved
+      into a small script the self-check runs, shown failing on a planted fault first). The
+      header comment (7-8) says what the step now checks.
+    - Done when: the self-check passes, `CHANGELOG.md` has a 0.8.2 entry (a patch: no new
+      `site.json` field, nothing a site renames), the pull request's check passes, merged, tag
+      `v0.8.2`.
+    - Then, in this project (Claude): the report checked against the tools' git and recorded
+      here; this site raised to 0.8.2 (`composer.json`, the lock, `bin/tools-pin`); `bin/check`;
+      a pull request with `docs/record-2.4-done`'s commits. No deploy: the tools never reach the
+      site. Then the starter's brief.
+
+    | # | When | Who | What |
+    |---|---|---|---|
+    | 1 | First | The user | Opens `~/dev/dts-site-tools` in its own window (a new session) and types the line below. |
+    | 2 | During | The user and that session | Items 1 and 2, to tag `v0.8.2`; the user keeps its report. |
+    | 3 | After `v0.8.2` | The user | In `~/dev/hbMusic_wp_site`: pastes the report (after `resume` if this session was cleared). |
+    | 4 | Then | Claude, in this project | The report checked and recorded, this site's raise, its checks, a pull request; then the starter's brief. |
+
+    The line: `Read the tools 0.8.2 brief in ~/dev/hbMusic_wp_site/docs/planning/template-plan.md (I'm asking you to read it) and do it.`
